@@ -256,10 +256,45 @@ function f_talk {
    f_rc
 }
 
+function f_DG {
+   # 'Dot Green'
+   echo -n "🟢 "
+}
 
+function f_DR {
+   # 'Dot Green'
+   echo -n "🔴 "
+}
 
+function f_DB {
+   # 'Dot Green'
+   echo -n "🔵 "
+}
 
+function f_DY {
+   # 'Dot Green'
+   echo -n "🟡 "
+}
 
+function f_DP {
+   # 'Dot Green'
+   echo -n "🟣 "
+}
+
+function f_DO {
+   # 'Dot Green'
+   echo -n "🟠 "
+}
+
+function f_Db {
+   # 'Dot Green'
+   echo -n "⚫ "
+}
+
+function f_Dw {
+   # 'Dot Green'
+   echo -n "⚪ "
+}
 
 
 
