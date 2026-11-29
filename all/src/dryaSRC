@@ -19,10 +19,9 @@
 
 
 # uDev: $HOME on WSL2 must go to $HOME on windows
-# uDev: renomear 'config-bash-alias' pra 'dryaRC' e '.dryarc' para '.dryaRC_host'
 # uDev: fix dependency bugs (in case DRYa is running on a fresh install of some new OS)
 # uDev: if doom emacs is installed, export it's PATH
-        # Paste "w32tm /resync" inside a cmd with admin privileges to sync time and date
+# uDev: Paste "w32tm /resync" inside a cmd with admin privileges to sync time and date
 
 
 
@@ -77,7 +76,6 @@ function f_escape_time_at_terminal_startup {
    fi
 }
 
-
 function f_demi_fake_pin {
    # Demi-fake pin (to complicate function that do not need much safety)
    # Used during some menus (scare away curious people). 
@@ -101,17 +99,6 @@ function f_startup_lock_DRYa {
 
 function f_test {
    alias test-alias='echo "Testing sourcing alias inside functions, result: also works!"'
-}
-
-function f_drya_libs {
-   # Note: Includes an fx for debugging: `db` 
-   
-   # uDev: Rename better
-   v_lib1=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-1*    # Sourcing DRYa Library nr 1
-   v_lib2=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-2*    # Sourcing DRYa Library nr 2
-   v_lib3=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-3*    # Sourcing DRYa Library nr 3
-   v_lib4=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-4*    # Sourcing DRYa Library nr 4
-   export v_lib1 v_lib2 v_lib3 v_lib4
 }
 
 function f_drya_msgs_init {
@@ -557,11 +544,9 @@ function f_alias_to_enforce {
 function f_DRYa_config_01__variables {
    # Repository: DRYa (internal files - (1/2) )
 
-   __dryaROOT__=$__RC_OS__/DRYa                       export __dryaROOT__     # Variable pointing to a directory. The root directory of the main Script DRYa
-   __dryaHOOKS__=$__RC_OS__/DRYa/all/src/dryaHOOKS;   export __dryaHOOKS__    # Variable pointing to a file to re-read before starting specific tasks like automatically clone Repositories (for automation) in case we are working on a trusted device or working on limited time
+     __dryaROOT__=$__RC_OS__/DRYa                       export __dryaROOT__     # Variable pointing to a directory. The root directory of the main Script DRYa
+    __dryaHOOKS__=$__RC_OS__/DRYa/all/src/dryaHOOKS;   export __dryaHOOKS__    # Variable pointing to a file to re-read before starting specific tasks like automatically clone Repositories (for automation) in case we are working on a trusted device or working on limited time
    __dryaCONFIG__=~/.config/h.h/;                     export __dryaCONFIG__   # Variable pointing to a directory. To determine where certain config files live on the host system (according to user session) 
-
-   f_demi_fake_pin 
 
    # Include this file name in a variable
      v_name_dryaSRC="$__name__"
@@ -575,7 +560,7 @@ function f_DRYa_config_01__variables {
      v_path_dryarc=~/.config/h.h/drya/$v_name_dryarc
      # Exemplos: Quando em um PC especifico, um comando especifico da erro, pode ser usado .dryarc para overwrite desse comando. Por exemplo para facilitar outros utilizadores
 
-     v_name_drya_script="drya.sh"
+     v_name_drya_script="DRYa.sh"
      v_path_drya_script=$__RC_OS__/DRYa/$v_name_drya_script
 
      v_cfg="$HOME/.config/h.h/drya"
@@ -595,6 +580,15 @@ function f_DRYa_config_01__variables {
      touch    $v_file_fzf_H $v_drya_fzf_menu_hist
      export    v_file_fzf_H  v_drya_fzf_menu_hist Lz4
 
+   # DRYa libraies
+      # Note: Includes an fx for debugging: `db` 
+      # uDev: Rename better
+      v_lib1=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-1*    # Sourcing DRYa Library nr 1
+      v_lib2=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-2*    # Sourcing DRYa Library nr 2
+      v_lib3=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-3*    # Sourcing DRYa Library nr 3
+      v_lib4=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-4*    # Sourcing DRYa Library nr 4
+      export v_lib1 v_lib2 v_lib3 v_lib4
+
    # Main alias for the most important DRYa files of all. For safety this may overwrite some other repos configs
       f_alias_to_enforce
 
@@ -606,8 +600,6 @@ function f_DRYa_config_01__variables {
       v_snd_1=$v_snd/example-sound-completion-bell.wav
       v_snd_2=$v_snd/DBZ-Instant_Transmission.wav 
 
-   # Basic Alias
-      alias ls="ls -p --color=auto"
 }
 
 function f_internal_drya_files_nr_3 {
@@ -674,8 +666,9 @@ function f_internal_drya_files_nr_4 {
 function f_GPG {
    # Managing Encryption and Private files: Providing env variables for usage in .../DRYa-GnuPG.sh
 
-   v_DRYa_GnuPG=$__RC_OS__/DRYa/all/bin/drya-GnuPG.sh
-   export v_DRYa_GnuPG
+   # Main in-built script to manage encryption and compression
+      v_DRYa_GnuPG=$__RC_OS__/DRYa/all/bin/drya-GnuPG.sh
+      export v_DRYa_GnuPG
 
    # Default directory for Decrypted files (unsafe for the web, unsafe on repositories)
       #uDev: Change to v_dryaGPG_exposed
@@ -1175,10 +1168,10 @@ function f_exec {
 
    # Config Internal scripts and settings
       f_escape_time_at_terminal_startup
+      f_demi_fake_pin 
      #f_startup_lock_DRYa
       f_DRYa_config_01__variables
      #f_check_missing_dependencies
-      f_drya_libs  
       f_drya_ssms_start
      #f_drya_perm_ssms_config  # uDev: config a file on the host to info/register significant changes
       f_drya_fzf_history
