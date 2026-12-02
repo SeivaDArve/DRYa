@@ -58,6 +58,8 @@ alias hi="echo hello!"  # Used as test
    alias    sv="bash $__RC_OS__/DRYa/all/bin/no-tes.sh sv"
    alias    Sv="bash $__RC_OS__/DRYa/all/bin/no-tes.sh sv"
 
+   alias    pf=printf
+
    alias data="bash $__RC_OS__/DRYa/all/bin/data.sh"  # Fx `data` already exists at .../DRYa/bin/data.sh and this is an abreviation
    alias    d="bash $__RC_OS__/DRYa/all/bin/data.sh"  # Fx `data` already exists at .../DRYa/bin/data.sh and this is an abreviation
 
@@ -241,6 +243,7 @@ function f_drya-messages {
 # joke:
    alias research="mkdir -p ~/.tmp; tree / > ~/.tmp/research ;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;sleep 2; tree /;tree /";
 
+alias    R="cd $__RC_OS__ && ls -p"
 
 alias tc="touch"
 alias ls="ls -p --color=auto"
