@@ -81,6 +81,7 @@ function f_default_variables {
 
    # OmniLOG repo
       v_file_omni=$__RC_OS__/omniLOG/legacy-omniLOG.org
+      v_indice=$__RC_OS__/omniLOG/all/indice/indice.org
 
    # wikiD repo
       v_file_wikiD=$__RC_OS__/drya-wikiD/wikiD.org
@@ -4896,6 +4897,11 @@ elif [ $1 == "P" ] || [ $1 == "default-presentation" ] || [ $1 == "default-logo"
 elif [ $1 == "create-windows-bootable-USB-cmd" ] || [ $1 == "cwusb" ]; then 
    f_create_live_usb 
 
+elif [ $1 == "indice" ] || [ $1 == "ind" ]; then 
+   # A file that works as index to file the other files. It starts as Private, so it is alocated at a private repo already
+   # file: omniLOG/all/indice/indice.org
+   bash e $v_indice
+
 elif [ $1 == "wiki" ] || [ $1 == "wd" ]; then 
    # Menu to edit locally, visualize in the browser, etc...
    # File used: $v_file_wikiD, wikiD.org
@@ -5414,7 +5420,6 @@ elif [ $1 == "boilerplate" ] || [ $1 == "boil" ] ; then
                  echo   
    
       # Rename file @host
-         # uDev: create a while loop  if file already exists, to preent beeing overwriten
          f_talk; echo "Type new name if needed:"
                  echo " > Defaut: $v_file"
          read -p      " > " v_ans
@@ -5422,6 +5427,8 @@ elif [ $1 == "boilerplate" ] || [ $1 == "boil" ] ; then
       # If text was given as an answer, rename file @host
          if [[ -n $v_ans  ]]; then
             
+            # uDev: while loop Testing if already name exists (prevent overrwitting)
+
             mv $v_file $v_ans  
             [[ -f $v_ans ]] && echo " > Renamed" 
          fi
