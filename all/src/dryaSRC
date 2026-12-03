@@ -1,27 +1,31 @@
 #!/bin/bash
 # Title: dryaSRC 
 
-# Description: 
-#     This file "dryaSRC":
-#        > is Called|Loaded|Sourced by "~/.bashrc" which is the first file the "Terminal" loads at startup. (Either Terminal emulator or Terminal TTY)
+# Description (About this file "dryaSRC"):
+#    1. is Called|Loaded|Sourced by "~/.bashrc" which is the first file the "Terminal" loads at startup. (Either Terminal emulator or Terminal TTY)
 #        
-#        > is the 1st DRYa's file to run. 
+#    2. is the 1st DRYa's file to run. 
 #
-#        > initializes all other files|apps|scripts and may initiate persistent functions in the future (daemons).
+#    3. initializes all other files|apps|scripts and may initiate persistent functions in the future (daemons).
 #        
-#        > is a file meant to work like "On|Off" for anything under DRYa (scripts, alias, side repositories, ... , Use it for debugging)
+#    4. is a file meant to work like "On|Off" for anything under DRYa (scripts, alias, side repositories, ... , Use it for debugging)
 #
-#     You (the new DRYa developer) will find '# uDev: ...' everywhere, listing "to do" tasks under development, written down so that the human mind stays clear and relaxed outside development process
+#    5. You (the new DRYa developer) will find '# uDev: ...' everywhere, listing "to do" tasks under development, written down so that the human mind stays clear and relaxed outside development process
 
-# File vars
+# File's variables:
    __name__="dryaSRC"            # Name of the current file. "dryaSRC" = "DRYa Source"
    __repo__="$__RC_OS__/DRYa"    # Variable $__RC_OS__ should come from ~/.bashrc where DRYa is usually installed
-
 
 # uDev: $HOME on WSL2 must go to $HOME on windows
 # uDev: fix dependency bugs (in case DRYa is running on a fresh install of some new OS)
 # uDev: if doom emacs is installed, export it's PATH
 # uDev: Paste "w32tm /resync" inside a cmd with admin privileges to sync time and date
+
+
+
+
+
+
 
 
 
@@ -722,10 +726,21 @@ function f__dryaSRC_lib_2__asking_to_clone {
 
 }
 
+function f_repository_VARIABLE_NAMES {
+   # Example on good practices to set variable names for each repo (according to the likings of Seiva's):
+      
+   v_REPO_Seiva_cd=$__RC_OS__/SeivaDArve                          # Path to the repository/directory
+   v_REPO_Seiva_ex=$v_REPO_Seiva/README.md                        # Main script or file inside each repo
+   v_REPO_Seiva_nm="SeivaDArve"                                   # Name set at github.com
+   v_REPO_Seiva_vb="Seiva-Github-Profile"                         # Name for Verbose text output
+   v_REPO_Seiva_gh="https://github.com/SeivaDArve/SeivaDArve.git" # Link of 'origin' used with 'git'
+   export v_REPO_Seiva_cd v_REPO_Seiva_ex v_REPO_Seiva_nm v_REPO_Seiva_vb v_REPO_Seiva_gh
+}
+
 function f_repository_dWiki {
    # Repository: dWiki
 
-   alias     dwiki="bash $__RC_OS__/dWiki/dwiki.sh"
+   alias dwiki="bash $__RC_OS__/dWiki/dwiki.sh"
    alias dw="dwiki"
       
    # App under TODO-apps:
@@ -771,6 +786,8 @@ function f_repository_moedaz {
    # Repository: moedaz
    # uDev: Put all files to be open under menuFAV F   
 
+   # v_REPO_moedaz=$__RC_OS__/moedaz;    v_REPO_moedaz__file=$v_REPO_moedaz/moedaz;    v_REPO_moedaz__name="moedaz"; export v_REPO_moedaz v_REPO_moedaz__file  v_REPO_moedaz__name
+
    v_moedazREPO=$__RC_OS__/DRYa-moedaz
 
    [[ -n $v_hzl ]] && echo $v_hzl || echo "------- v_hzl -------"
@@ -793,10 +810,12 @@ function f_repository_upk {
    # Repository: upK 
    # --- when `upk` called on the terminal without argument, it will edit "upK-diario-Dv.org" if existent
 
+   # v_REPO_upk=$__RC_OS__/upk;          v_REPO_upk__file=$v_REPO_upk/upk.sh;          v_REPO_upk__name="upk";    export v_REPO_upk    v_REPO_upk__file     v_REPO_upk__name
+
    source $__RC_OS__/DRTa-upK/all/source-all-upk-files 2>/dev/null
 
    # Open with github sync
-   alias      upk="bash $__RC_OS__/DRYa-upK/upk.sh"
+   alias      upk="bash $__RC_OS__/upk/upk.sh"
    alias Upk="upk" 
    alias UPK="upk"
 
@@ -804,6 +823,11 @@ function f_repository_upk {
 
 function f_repository_upk_dv {
    # Repository: upK-diario-Dv
+
+         v_REPO_upkd=$__RC_OS__/upk-Dv
+   v_REPO_upkd__file=$v_REPO_upkd/dailyLog.org
+   v_REPO_upkd__name="upk-Dv"
+   export v_REPO_upkd   v_REPO_upkd__file    v_REPO_upkd__name
 
    # Open without github sync
       # Note: It is recommended not to open this way since the alias "upk" with no arguments will open this file already git pulling info first and git pushing info afterwards
@@ -922,7 +946,7 @@ function f_repository_dota_2 {
 function f_repository_Subeat {
    # App: Agenda, Notifications, Calendar
 
-   v_Subeat="$__RC_OS__/DRYa-subeat"                     # Path to repo
+   v_Subeat="$__RC_OS__/DRYa-subeat"                       # Path to repo
    v_subeat_feed=~/.config/h.h/Subeat/concat-all-tasks.sh  # Before feeding Candendar App called "Subeat", it will recursively search all repos to find a file "feed-subeat" and concant into a temporary file. This file will then be sourced as valid bash with valid Events:
 
    alias    subeat="bash $v_Subeat/subeat.sh" 
@@ -1182,6 +1206,9 @@ function f_exec {
      #f__dryaSRC_lib_2__asking_to_clone
 
    # Loading repositories (some have their .../source.../ files)
+
+      f_repository_VARIABLE_NAMES   
+
       f_repository_dWiki   
       f_repository_scratch-paper 
       f_repository_ezGIT   
@@ -1198,7 +1225,7 @@ function f_exec {
       f_repository_3_sticks_alpha_bravo
       f_repository_jarve  
       f_repository_dota_2
-     #f_repository_Subeat
+      f_repository_Subeat
       f_repository_luxam
       
    # Default DRYa configs 

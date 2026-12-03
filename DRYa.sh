@@ -84,7 +84,7 @@ function f_default_variables {
       v_indice=$__RC_OS__/omniLOG/all/indice/indice.org
 
    # wikiD repo
-      v_file_wikiD=$__RC_OS__/drya-wikiD/wikiD.org
+      v_file_wikiD=$__RC_OS__/wikiD/wikiD.org
 
    # File for DRYa dependencies (readable format in org-mode)
       v_dependencies_1st=$__RC_OS__/DRYa/all/src/iu/install.uninstall/populate-machines/level+1/1st.org
@@ -731,7 +731,7 @@ function f_clone_repos {
       }
 
       function f_clone_repos_upk-dv {
-         echo "Cloning: upK-diario-Dv"; git clone https://github.com/SeivaDArve/upK-diario-Dv.git
+         echo "Cloning: $v_REPO_upkd__name"; git clone https://github.com/SeivaDArve/upK-diario-Dv.git
       }
 
       function f_clone_repos_shiva {
@@ -3752,22 +3752,27 @@ elif [ $1 == "p" ] || [ $1 == "presentation" ] || [ $1 == "logo" ]; then
 elif [ $1 == "ls" ] || [ $1 == "ls-OS" ]; then 
    # List storage specifically about this Project
 
-   if [ -z $2 ]; then
-      clear 
-      figlet "Yaksha-OS"
-      echo -n 'Parent directory: '
-      tree $__REPOS_CENTER__ -aL 2 --dirsfirst      \
-         | sed   -e 's/DRYa/\x1b[1;31m&\x1b[0m/g'   \
-                 -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' 
-      echo
-      echo 'uDev: use \`watch\` here to help track changes to files'
-   
+   v_secs=3  # Time interal for the loop to cycle
+
+   while true; do
+      if [ -z $2 ]; then
+         clear 
+         figlet "Yaksha-OS"
+         echo -n 'Parent directory: '
+         tree $__REPOS_CENTER__ -aL 2 --dirsfirst      \
+            | sed   -e 's/DRYa/\x1b[1;31m&\x1b[0m/g'   \
+                    -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' 
+         echo
+         echo 'uDev: use \`watch\` here to help track changes to files'
+      
 
 
-   else
-      echo "uDev: help"
+      else
+         echo "uDev: help"
 
-fi
+      fi
+      sleep $v_secs
+   done
 
 elif [ $1 == "edit" ] || [ $1 == "e" ]; then 
    case $2 in
