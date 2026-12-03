@@ -756,12 +756,6 @@ function f_repository_ezGIT {
       alias ezgit="ezGIT"
       alias     G="ezGIT"
 
-
-      alias    R="cd $__RC_OS__ && ls -p"
-      alias   RR="clear; figlet SvP-OS; echo -n 'Parent directory: '; tree ~/Repositories/ -aL 2 --dirsfirst; echo; echo 'uDev: use \`watch\` here to help track changes to files'"
-         # uDev: try: `RR | sed   -e 's/drya/\x1b[1;31m&\x1b[0m/g'   -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' to change colors in the output
-      alias   .R="rrrr=$__RC_OS__/../.Repositories/ ; [[ -n $rrrr ]] && mkdir -p $rrrr && cd $rrrr && ls -p "
-
    # Nota: No startup do terminal, ja existe uma fx que em background procura updates vindos do github
    #       `f_async__ezGIT_pull_All__at_startup`
 }

@@ -914,6 +914,39 @@ function f_vb_checklist_how_to_stay_annonymous {
 
 
 
+function f_GnuPG_main_menu {
+   # Menu Principal GnuPG
+
+   f_deny_empty_vars 
+
+   # Apresentacao do menu: ASCII, mencionar vars relevantes, corpo/texto do menu
+      f_header
+      f_talk; echo "Opening Menu GPG"
+              echo " (for encryption and decription ops)"
+              echo
+              echo ' Note: Print menu to std output: `D gpg m`'
+              echo '       Open menu with `fzf`:     `D gpg fzf'
+              echo
+              echo " ... (Any key to open Menu"
+              echo "      in 'Less' text editor)"
+              echo
+      read -sn1 
+
+      #f_vb_testing_drya_defaults
+      f_main_menu_text | less
+
+   # Perguntar ao user: qual o numero da opcao que quer? (depois essa opcao, se tiver maiusculas, é convertido para minusculas)
+      #f_talk; echo -n "Escolha uma opção: "
+      #read -r v_ans
+      
+      #v_ans=${v_ans,,}   # Nota: Em bash, as virgulas dentro de ${var,,} servem para converter o texto em minusculas
+                          #       Exemplo:  `case "${v_ans,,}" in ... esac`
+
+   # Take action on the option choosen and given as answer
+      #f_GnuPG_main_menu__take_action 
+
+}
+
 function f_main_menu_text {
    echo " | opc | fx (all with info, except if \$1 is 'v')"
    echo ' | Arg | Descricao da fx (+ info  || `v` for no info)'
@@ -960,10 +993,12 @@ function f_main_menu_text {
    echo ' | 27  | hjSplit > divide (uDev)'
    echo ' | 28  | hjSplit > join (uDev)' 
    f_hline
-   echo ' | 29  | Decrypt [file.txt.gpg to tmp.file.txt] > Edit > Encrypt'
-   echo ' | td  | Decrypt [repo:omnilog:<td.org.gpg>] > Edit > Encrypt'
-   echo ' | 30  | Checklist: How to become annonymous; Avoid Spyware'
+   echo ' | 29  | File [file.txt.gpg to tmp.file.txt]: Decrypt > Edit > Encrypt'
+   echo ' | td  | File [repo:omnilog:<td.org.gpg>]:    Decrypt > Edit > Encrypt'
+   echo ' | 31  | File X decrypt to   scratch paper'
+   echo ' | 31  | File X decrypt from scratch paper'
    f_hline
+   echo ' | 30  | Checklist: How to become annonymous; Avoid Spyware'
    echo ' | led | Ledger: Software the REGISTO de dividas (moeda alt)'
    f_hline
    echo " |  h  | Instucoes Base"
@@ -971,39 +1006,6 @@ function f_main_menu_text {
 }
 
 
-
-function f_GnuPG_main_menu {
-   # Menu Principal GnuPG
-
-   f_deny_empty_vars 
-
-   # Apresentacao do menu: ASCII, mencionar vars relevantes, corpo/texto do menu
-      f_header
-      f_talk; echo "Opening Menu GPG"
-              echo " (for encryption and decription ops)"
-              echo
-              echo ' Note: Print menu to std output: `D gpg m`'
-              echo '       Open menu with `fzf`:     `D gpg fzf'
-              echo
-              echo " ... (Any key to open Menu"
-              echo "      in 'Less' text editor)"
-              echo
-      read -sn1 
-
-      #f_vb_testing_drya_defaults
-      f_main_menu_text | less
-
-   # Perguntar ao user: qual o numero da opcao que quer? (depois essa opcao, se tiver maiusculas, é convertido para minusculas)
-      #f_talk; echo -n "Escolha uma opção: "
-      #read -r v_ans
-      
-      #v_ans=${v_ans,,}   # Nota: Em bash, as virgulas dentro de ${var,,} servem para converter o texto em minusculas
-                          #       Exemplo:  `case "${v_ans,,}" in ... esac`
-
-   # Take action on the option choosen and given as answer
-      #f_GnuPG_main_menu__take_action 
-
-}
 
 
 
