@@ -4900,6 +4900,7 @@ elif [ $1 == "create-windows-bootable-USB-cmd" ] || [ $1 == "cwusb" ]; then
 elif [ $1 == "indice" ] || [ $1 == "ind" ]; then 
    # A file that works as index to file the other files. It starts as Private, so it is alocated at a private repo already
    # file: omniLOG/all/indice/indice.org
+   source $__dryaHOOKS__ && f_talk && echo "Sourced __dryaHOOKS__" || echo "Not sourced: __dryaHOOKS__"
    bash e $v_indice
 
 elif [ $1 == "wiki" ] || [ $1 == "wd" ]; then 
