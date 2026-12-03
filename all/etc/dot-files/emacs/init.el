@@ -224,7 +224,7 @@
 
 
 
-;; Attempting to config org-agenda
+;;; Attempting to config org-agenda
    (when (eq system-type' windows-nt)  ;; If OS type is Windows, then echo out a message
          (setq org-agenda-files '("c:/Repositories/moedaz/all/")))
          ;; omni-log/all/org-agenda
@@ -278,8 +278,10 @@
       
 
 
-
-
+      ;; Creating interactive fx to add current file to org-agenda files
+;;       (defun dv-org-agenda-add-current-file ()
+;;	         (interactive)
+;;          (insert "uDev"))
 
 
 
