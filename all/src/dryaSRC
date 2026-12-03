@@ -827,7 +827,8 @@ function f_repository_upk_dv {
          v_REPO_upkd=$__RC_OS__/upk-Dv
    v_REPO_upkd__file=$v_REPO_upkd/dailyLog.org
    v_REPO_upkd__name="upk-Dv"
-   export v_REPO_upkd   v_REPO_upkd__file    v_REPO_upkd__name
+      v_REPO_upkd_gh=https://github.com/SeivaDArve/upk-Dv.git
+   export v_REPO_upkd v_REPO_upkd__file v_REPO_upkd__name v_REPO_upkd_gh
 
    # Open without github sync
       # Note: It is recommended not to open this way since the alias "upk" with no arguments will open this file already git pulling info first and git pushing info afterwards

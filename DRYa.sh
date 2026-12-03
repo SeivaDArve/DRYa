@@ -726,12 +726,11 @@ function f_clone_repos {
       }
 
       function f_clone_repos_upk {
-         echo "cloning: upK"
-         git clone https://github.com/SeivaDArve/upK.git
+         echo "cloning: upk"; git clone https://github.com/SeivaDArve/upk.git
       }
 
-      function f_clone_repos_upk-dv {
-         echo "Cloning: $v_REPO_upkd__name"; git clone https://github.com/SeivaDArve/upK-diario-Dv.git
+      function f_clone_repos_upk_dv {
+         echo "cloning: $v_REPO_upkd__name"; git clone $v_REPO_upkd_gh 
       }
 
       function f_clone_repos_shiva {
@@ -887,7 +886,7 @@ function f_clone_repos {
       ;;
 
       upk-dv | upkd)   
-         f_clone_repos_upk-dv
+         f_clone_repos_upk_dv
       ;;
 
       3-sticks-alpha-bravo | 3sab)  
@@ -1777,6 +1776,9 @@ function f_win_to_linux_pwd {
 
          sed -i 's#E:\\#/mnt/e/#g'  $v_file  # Convert E:\ into /mnt/e
          sed -i 's#e:\\#/mnt/e/#g'  $v_file  # Convert e:\ into /mnt/e
+
+         sed -i 's#F:\\#/mnt/f/#g'  $v_file  # Convert E:\ into /mnt/e
+         sed -i 's#f:\\#/mnt/f/#g'  $v_file  # Convert e:\ into /mnt/e
 
          sed -i 's#G:\\#/mnt/g/#g'  $v_file  # Convert G:\ into /mnt/e
          sed -i 's#g:\\#/mnt/g/#g'  $v_file  # Convert g:\ into /mnt/e
@@ -4978,7 +4980,7 @@ elif [ $1 == "quit" ] || [ $1 == "q" ]; then
       v_sc="scratch-paper"; v_SC="sc"
       v_om="omniLOG"
       v_mo="moedaz"
-      v_dv="upK-diario-Dv"
+      v_dv="$v_REPO_upkd__name"  # variable set at dryaSRC
       v_rc=".netrc"
 
       f_greet
