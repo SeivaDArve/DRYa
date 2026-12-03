@@ -4900,8 +4900,12 @@ elif [ $1 == "create-windows-bootable-USB-cmd" ] || [ $1 == "cwusb" ]; then
 elif [ $1 == "indice" ] || [ $1 == "ind" ]; then 
    # A file that works as index to file the other files. It starts as Private, so it is alocated at a private repo already
    # file: omniLOG/all/indice/indice.org
+<<<<<<< Updated upstream
    source $__dryaHOOKS__ && f_talk && echo "Sourced __dryaHOOKS__" || echo "Not sourced: __dryaHOOKS__"
    bash e $v_indice
+=======
+   [[ -f $v_indice ]] && bash e $v_indice || ( f_talk; echo "File does not exist, omniLOG repo not cloned" )
+>>>>>>> Stashed changes
 
 elif [ $1 == "wiki" ] || [ $1 == "wd" ]; then 
    # Menu to edit locally, visualize in the browser, etc...
