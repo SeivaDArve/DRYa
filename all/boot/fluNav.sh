@@ -39,7 +39,8 @@
         v_dryaRC=$__RC_OS__/DRYa/all/src/dryaRC
    v_REPO_moedaz=$__RC_OS__/moedaz
     v_REPO_ezGIT=$__RC_OS__/ezGIT
-     v_REPO_upkd=$__RC_OS__/upK-diario-Dv
+     v_REPO_upkd=$__RC_OS__/upk-Dv
+      v_REPO_upk=$__RC_OS__/upk
 
      v_init_file="$__RC_OS__/DRYa/all/etc/dot-files/emacs/init.el"
 
@@ -1148,11 +1149,11 @@ function V {
          
 
       elif [ $1 == "upk" ]; then
-         cd $__RC_OS__/$v_REPO_moedaz 2>/dev/null && ls -p || f_error_cd
+         cd $v_REPO_upk 2>/dev/null && ls -p || f_error_cd
          
 
       elif [ $1 == "upk-dv" ] || [ $1 == "upkd" ]; then
-         cd $__RC_OS__/$v_REPO_upkd && f_greet && f_talk; echo -e "\`V upk-dv\`\n" 2>/dev/null && ls -p || f_error_cd
+         cd $v_REPO_upkd 2>/dev/null && ls -p || f_error_cd
          
 
       elif [[ $1 == "ss" ]] || [ $1 == "112" ]; then
