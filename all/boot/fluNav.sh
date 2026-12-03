@@ -34,7 +34,8 @@
 
 
 
-# Variables
+# Variables 
+   # Note: Some variables were defined previously at dryaSRC
        v_dryaSRC=$__RC_OS__/DRYa/all/src/dryaSRC
         v_dryaRC=$__RC_OS__/DRYa/all/src/dryaRC
    v_REPO_moedaz=$__RC_OS__/moedaz
@@ -42,7 +43,7 @@
      v_REPO_upkd=$__RC_OS__/upk-Dv
       v_REPO_upk=$__RC_OS__/upk
 
-     v_init_file="$__RC_OS__/DRYa/all/etc/dot-files/emacs/init.el"
+     v_initEL_file="$__RC_OS__/DRYa/all/etc/dot-files/emacs/init.el"
 
 
 
@@ -267,7 +268,7 @@ function f_edit__init_file_emacs {
    # This way we know we can easily upload the file
 
    # First we edit the original/centralized file with our favourite text editor
-      bash e $v_init_file 
+      bash e $v_initEL_file 
 
    # After edition, independently of the text editor (read Note*1), some changes are same. Therefore, to
    # avoid duplication, we create a function to keep it simple and avoid spaghetti code
@@ -334,7 +335,7 @@ function f_manage_init_and_libraries_after_mod {
 
    f_greet
    f_talk; echo "Edited file is now closed:"
-           echo " > $v_init_file"
+           echo " > $v_initEL_file"
            echo
    f_talk; echo "Do you want to apply these changes imediatly?"
    read -p 	" > Please enter (y/N): " v_apply
@@ -1112,8 +1113,8 @@ function V {
          #       3. Pedir um pin, depois clonar
          #       4. Verificar a existencia de algum dot-file (uDev) que faca o bypass as perguntas e que clone logo (uso direto)
 
-         if   [ -z $2         ]; then cd $__RC_OS__/DRYa-moedaz 2>/dev/null && ls -p || echo "fluNav: repo moedaz nao clonado"
-         elif [    $2 == "cv" ]; then cd $__RC_OS__/DRYa-moedaz/all/real-documents/CV 2>/dev/null && ls -p
+         if   [ -z $2         ]; then cd $v_REPO_moedaz 2>/dev/null && ls -p || echo "fluNav: repo moedaz nao clonado"
+         elif [    $2 == "cv" ]; then cd $v_REPO_moedaz/all/real-documents/CV 2>/dev/null && ls -p
          else f_error_cd
          fi
 
@@ -1465,7 +1466,7 @@ function f_action {
    elif [ $v_nm == "init" ]; then
       f_greet
       f_talk; echo "Opening init.el @DRYa with text editor \`e\`"
-      bash e $v_init_file 
+      bash e $v_initEL_file 
       f_manage_init_and_libraries_after_mod 
 
    elif [ $v_nm == "tmux" ]; then
