@@ -1211,7 +1211,7 @@ function V {
 
 
       elif [ $1 == "subeat" ] || [ $1 == "S" ] || [ $1 == "s" ] || [ $1 == "calendar" ]; then
-         cd $__RC_OS__/subeat 2>/dev/null && ls || f_error_cd
+         cd $__RC_OS__/subeat 2>/dev/null && ls -p || f_error_cd
 
       elif [ $1 == "tmp" ]; then
          mkdir -p ~/.tmp
