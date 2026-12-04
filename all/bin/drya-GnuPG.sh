@@ -280,13 +280,47 @@ function f_export_private_key {
    fi
 }
 
+function f_symmetric_encrypt__part_01_ask_input_file_interactively {
+    # Asking during execution for an input file
+
+    f_talk; echo "Ficheiro a encriptar: "
+    read -erp " > " v_infile
+    [[ ! -f "$v_infile" ]] && echo " > Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
+                             echo
+}
+
+function f_symmetric_encrypt__part_02_rename_output_file_if_needed {
+  # Asking if the user wants to rename the output file
+  f_talk; echo "Novo nome do ficheiro de saída: "
+          echo " > Default: $v_infile.gpg" 
+  read    -erp " > " v_outfile
+          echo
+
+    v_outfile=${v_outfile:-"${v_infile}.gpg"}
+}
+
+function f_symmetric_encrypt__part_03_takeAction_encrypting {
+  # Finally encrypt in the end (all previous data collected)
+  
+  f_talk; echo -n "Encrypting... "
+          echo 
+
+  $GPG --enable-progress-filter \
+        --symmetric \
+        --cipher-algo AES256 \
+        --output "$v_outfile" \
+        "$v_infile" \
+        && echo " > Encription with passphrase to $v_outfile" ||  " > Encryption not successfull"
+}
+
 function f_symmetric_encrypt {
    # Criptografia simetrica: encriptar
    # -c ou --symetric 
 
-   f_header
-   f_talk; echo "D gpg 7"
-   f_hline
+   # Verbose presentation
+      f_header
+      f_talk; echo "D gpg 7"
+      f_hline
 
    # Verbose help
       f_vb_symmetric_store
@@ -294,32 +328,17 @@ function f_symmetric_encrypt {
    # List storage
       f_ls
 
-   # Input file (for encryption)
-      f_talk; echo "Ficheiro a encriptar: "
-      read -erp " > " infile
-      [[ ! -f "$infile" ]] && echo " > Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
-                              echo
+   # Input file interactivbelly (for encryption)
+      f_symmetric_encrypt__part_01_ask_input_file_interactively 
 
    # Rename output file (if needed)
-      f_talk; echo "Novo nome do ficheiro de saída: "
-              echo " > Default: $infile.gpg" 
-      read    -erp " > " outfile
-              echo
+      f_symmetric_encrypt__part_02_rename_output_file_if_needed 
 
-      outfile=${outfile:-"${infile}.gpg"}
+   # Confirm if user wrote the extentions or not ( .tar.gz.gpg )
+      # uDev
 
-   # uDev: Confirm if user wrote the extentions or not ( .tar.gz.gpg )
-
-   # Take action
-      f_talk; echo -n "Encrypting... "
-              echo 
-
-      $GPG --enable-progress-filter \
-           --symmetric \
-           --cipher-algo AES256 \
-           --output "$outfile" \
-           "$infile" \
-           && echo " > Encription with passphrase to $outfile" ||  " > Encryption not successfull"
+   # Take action (encrypting)
+      f_symmetric_encrypt__part_03_takeAction_encrypting 
 }
 
 function f_symmetric_decrypt {
@@ -948,55 +967,57 @@ function f_GnuPG_main_menu {
 }
 
 function f_main_menu_text {
-   echo " | opc | fx (all with info, except if \$1 is 'v')"
-   echo ' | Arg | Descricao da fx (+ info  || `v` for no info)'
+   echo " | opc  | fx (all with info, except if \$1 is 'v')"
+   echo ' | Arg  | Descricao da fx (+ info  || `v` for no info)'
    f_hline
-   echo " |  0  | Status > DRYa default settings"
-   echo " | 18  | Status > Reset package 'gnupg' (MUITO CUIDADO)"
-   echo " | 19  | Status > Describing all contents at ~/.gnupg"
+   echo " |  0   | Status > DRYa default settings"
+   echo " | 18   | Status > Reset package 'gnupg' (MUITO CUIDADO)"
+   echo " | 19   | Status > Describing all contents at ~/.gnupg"
    f_hline
-   echo " |  1  | Chaves > Listar as públicas / verificar existência"
-   echo " |  2  | Chaves > Listar as privadas / verificar existência"
-   echo " |  3  | Chaves > Gerar nova (interativo)"
-   echo " |  4  | Chaves > Importar"
-   echo " |  5  | Chaves > Exportar pública"
-   echo " |  6  | Chaves > Exportar privada (cuidado)"
-   echo " | 12  | Chaves > Mudar passphrase"
-   echo " | 13  | Chaves > Apagar"
-   echo " | 14  | Chaves > Backup de todas"
-   echo " | 15  | Chaves > Restaurar"
+   echo " |  1   | Chaves > Listar as públicas / verificar existência"
+   echo " |  2   | Chaves > Listar as privadas / verificar existência"
+   echo " |  3   | Chaves > Gerar nova (interativo)"
+   echo " |  4   | Chaves > Importar"
+   echo " |  5   | Chaves > Exportar pública"
+   echo " |  6   | Chaves > Exportar privada (cuidado)"
+   echo " | 12   | Chaves > Mudar passphrase"
+   echo " | 13   | Chaves > Apagar"
+   echo " | 14   | Chaves > Backup de todas"
+   echo " | 15   | Chaves > Restaurar"
    f_hline
-   echo " | 20  | Convert > text/file to OpenPGP   (no encription)"
-   echo " | 21  | Convert > OpenPGP   to text/file (no encription)"
+   echo " | 20   | Convert > text/file to OpenPGP   (no encription)"
+   echo " | 21   | Convert > OpenPGP   to text/file (no encription)"
    f_hline
-   echo " |  7  | Encrypt > simétrica (com passphrase)"
-   echo " | 17  | Decrypt > simétrica (com passphrase)"
-   echo " | 25  | Encrypt > simétrica (com passphrase, fornecida como arg)"
-   echo " | 26  | Decrypt > simétrica (com passphrase, fornecida como arg)"
+   echo " |  7   | Encrypt > simétrica (com passphrase)"
+   echo " | 17   | Decrypt > simétrica (com passphrase)"
+   echo " | 25   | Encrypt > simétrica (com passphrase, fornecida como arg)"
+   echo " | 26   | Decrypt > simétrica (com passphrase, fornecida como arg)"
    f_hline
-   echo " |  7- | Same as '7'  but also deletes original file (uDev)"
-   echo " | 17- | Same as '17' but also deletes original file (uDev)"
-   echo " | 25- | Same as '25' but also deletes original file (uDev)"
-   echo " | 26- | Same as '26' but also deletes original file (uDev)"
+   echo " |  7-  | Same as '7'  but also deletes original file (uDev)"
+   echo " | 17-  | Same as '17' but also deletes original file (uDev)"
+   echo " | 25-  | Same as '25' but also deletes original file (uDev)"
+   echo " | 26-  | Same as '26' but also deletes original file (uDev)"
    f_hline
-   echo " |  8  | Encrypt > assimetrica para destinatário (chave pública)"
-   echo " |  9  | Decrypt > ficheiro"
+   echo " |  8   | Encrypt > assimetrica para destinatário (chave pública)"
+   echo " |  9   | Decrypt > ficheiro"
    f_hline
-   echo " | 10  | Assinaturas > Assinar ficheiro"
-   echo " | 11  | Assinaturas > Verificar assinatura"
-   echo " | 16  | Mostrar fingerprints (Testar chaves e seus donos)"
+   echo " |  10  | Assinaturas > Assinar ficheiro"
+   echo " |  11  | Assinaturas > Verificar assinatura"
+   echo " |  16  | Mostrar fingerprints (Testar chaves e seus donos)"
    f_hline
-   echo " | 22  | Compress     (zip) "
-   echo " | 23  | Decompress   (unzip) "
-   echo ' | 24  | Dependencias (uDev: `D iu dp`)'
+   echo " |  22  | Compress     (zip) "
+   echo " |  23  | Decompress   (unzip) "
+   echo ' |  24  | Dependencias (uDev: `D iu dp`)'
    f_hline
-   echo ' | 27  | hjSplit > divide (uDev)'
-   echo ' | 28  | hjSplit > join (uDev)' 
+   echo ' |  27  | hjSplit > divide (uDev)'
+   echo ' |  28  | hjSplit > join (uDev)' 
    f_hline
-   echo ' | 29  | File [file.txt.gpg to tmp.file.txt]: Decrypt > Edit > Encrypt'
-   echo ' | td  | File [repo:omnilog:<td.org.gpg>]:    Decrypt > Edit > Encrypt'
-   echo ' | 31  | File X decrypt to   scratch paper'
-   echo ' | 31  | File X decrypt from scratch paper'
+   echo ' |  29  | File [file.txt.gpg to tmp.file.txt]: Decrypt > Edit > Encrypt'
+   echo ' |  td  | File [repo:omnilog:<td.org.gpg>]:    Decrypt > Edit > Encrypt'
+   echo ' |  31  | File X decrypt to   scratch paper'
+   echo ' |  31  | File X decrypt from scratch paper'
+   echo ' | upk  | Encrcrypt (if folder exists); Decrypt (if file exists)'
+   echo ' | upkd | Encrcrypt (if folder exists); Decrypt (if file exists)'
    f_hline
    echo ' | 30  | Checklist: How to become annonymous; Avoid Spyware'
    echo ' | led | Ledger: Software the REGISTO de dividas (moeda alt)'
@@ -1353,6 +1374,36 @@ elif [ $1 == "24" ] || [ $1 == "List-Metadata" ]; then
    #[[ -n $v_ans ]] && gpg --list-packets --verbose $v_ans || echo " > Nao selecionou nenhum ficheiro"
 
    [[ -n $v_ans ]] && gpg --list-packets --quiet $v_ans || echo " > Nao selecionou nenhum ficheiro"
+
+elif [ $1 == "upk" ]; then
+    # Act on "switch" and "switch back" for a specific folder
+    # Actions for upk (private repository, will sit at a public PC)
+
+    v_file=$__RC_OS__/upk.tar.gz.gpg 
+    v_dir=$__RC_OS__/upk
+
+    if [[ -f $v_file ]]; then
+      echo "Going to decrypt"
+    fi
+
+    if [[ -d $v_dir ]]; then
+      echo "Going to encrypt"
+    fi
+
+elif [ $1 == "upkd" ]; then
+    # Act on "switch" and "switch back" for a specific folder
+    # Actions for upk-Dv (private repository, will sit at a public PC)
+
+    v_file=$__RC_OS__/upk-Dv.tar.gz.gpg 
+    v_dir=$__RC_OS__/upk-Dv
+
+    if [[ -f $v_file ]]; then
+      echo "Going to decrypt"
+    fi
+
+    if [[ -d $v_dir ]]; then
+      echo "Going to encrypt"
+    fi
 
 elif [ $1 == "crack" ] || [ $1 == "bruteforce-crack" ]; then
    # Developing a tool to test cracking delays (simetric with passphrase)"
