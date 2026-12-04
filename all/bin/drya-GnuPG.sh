@@ -1379,30 +1379,32 @@ elif [ $1 == "upk" ]; then
     # Act on "switch" and "switch back" for a specific folder
     # Actions for upk (private repository, will sit at a public PC)
 
+    unset v_file v_dir
     v_file=$__RC_OS__/upk.tar.gz.gpg 
     v_dir=$__RC_OS__/upk
 
     if [[ -f $v_file ]]; then
-      echo "Going to decrypt"
+      echo "File detected. Going to decrypt next. Proceed? (uDev)"
     fi
 
     if [[ -d $v_dir ]]; then
-      echo "Going to encrypt"
+      echo "Folder detected. Going to encrypt next. Proceed? (uDev)"
     fi
 
 elif [ $1 == "upkd" ]; then
     # Act on "switch" and "switch back" for a specific folder
     # Actions for upk-Dv (private repository, will sit at a public PC)
 
+    unset v_file v_dir
     v_file=$__RC_OS__/upk-Dv.tar.gz.gpg 
     v_dir=$__RC_OS__/upk-Dv
 
     if [[ -f $v_file ]]; then
-      echo "Going to decrypt"
+      echo "File detected. Going to decrypt next. Proceed? (uDev)"
     fi
 
     if [[ -d $v_dir ]]; then
-      echo "Going to encrypt"
+      echo "Folder detected. Going to encrypt next. Proceed? (uDev)"
     fi
 
 elif [ $1 == "crack" ] || [ $1 == "bruteforce-crack" ]; then
