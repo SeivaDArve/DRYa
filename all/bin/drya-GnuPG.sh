@@ -342,6 +342,13 @@ function f_symmetric_encrypt {
       f_symmetric_encrypt__part_03_takeAction_encrypting 
 }
 
+function f_symmetric_decrypt__part_01_ask_input_file_interactively {
+  # Asking during execution for an input file
+  f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
+  [[ ! -f "$v_infile" ]] && echo "Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
+  f_hline
+}
+
 function f_symmetric_decrypt {
    # Criptografia simetrica: desencriptar
    # -d ou --decrypt
@@ -357,32 +364,31 @@ function f_symmetric_decrypt {
    # List storage
       f_ls
 
-   # Input file (for decryption)
-      f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
-      [[ ! -f "$v_infile" ]] && echo "Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
-      f_hline
+   # Input file interactivbelly (for decryption)
+      f_symmetric_decrypt__part_01_ask_input_file_interactively 
 
    # Rename file (if needed)
       f_talk; echo "Novo nome do ficheiro de saída: "
               echo " > Default: $v_infile.gpg" 
-      read    -erp " > " outfile
+      read    -erp " > " v_outfile
    
    # Confirm if user removed the extentions or not ( .tar.gz.gpg )
       # uDev
   
    # Take action
-      if [ -z "$outfile" ]; then
+      if [ -z "$v_outfile" ]; then
          echo "Nenhum nome introduzido. Vai ser so imprimido no terminal" 
          f_hline
-         $GPG --quiet --batch -d $v_infile  # --batch indica que o programa deve funcionar em modo não interativo (batch mode) 
+        #$GPG --quiet --batch -d $v_infile  # --batch indica que o programa deve funcionar em modo não interativo (batch mode) 
+         $GPG --quiet -d $v_infile  
 
       else
 
          f_talk; echo -n "Decrypting... "
                  echo 
 
-         $GPG -o $outfile  \
-              -d $v_infile \
+         $GPG -o $v_outfile  \
+              -d $v_infile   \
               && echo " > Decryption Sucessfull"  \
               || echo " > Decryption not successfull"
       fi
