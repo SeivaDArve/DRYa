@@ -1028,6 +1028,9 @@ function f_main_menu_text {
    echo ' | upk  | Encrcrypt (if folder exists); Decrypt (if file exists)'
    echo ' | upkd | Encrcrypt (if folder exists); Decrypt (if file exists)'
    f_hline
+   echo " | 22+7  | Compress     (zip) + Encrypt   (uDev)"
+   echo " | 23+17 | Decompress (unzip) + Decrypt   (uDev)" 
+   f_hline
    echo ' | 30  | Checklist: How to become annonymous; Avoid Spyware'
    echo ' | led | Ledger: Software the REGISTO de dividas (moeda alt)'
    f_hline
