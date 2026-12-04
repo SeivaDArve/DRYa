@@ -306,11 +306,12 @@ function f_symmetric_encrypt__part_03_takeAction_encrypting {
           echo 
 
   $GPG --enable-progress-filter \
-        --symmetric \
-        --cipher-algo AES256 \
-        --output "$v_outfile" \
-        "$v_infile" \
-        && echo " > Encription with passphrase to $v_outfile" ||  " > Encryption not successfull"
+        --symmetric             \
+        --cipher-algo AES256    \
+        --output "$v_outfile"   \
+        "$v_infile"             \
+        && echo " > Encription with passphrase to $v_outfile" \
+        || echo " > Encryption not successfull"
 }
 
 function f_symmetric_encrypt {
@@ -345,9 +346,10 @@ function f_symmetric_decrypt {
    # Criptografia simetrica: desencriptar
    # -d ou --decrypt
 
-   f_header
-   f_talk; echo "D gpg 17"
-   f_hline
+   # Verbose presentation
+      f_header
+      f_talk; echo "D gpg 17"
+      f_hline
 
    # Verbose help
       f_vb_symmetric_decrypt 
@@ -356,32 +358,33 @@ function f_symmetric_decrypt {
       f_ls
 
    # Input file (for decryption)
-      f_talk; read -erp "Ficheiro de entrada (a desencriptar): " infile
-      [[ ! -f "$infile" ]] && echo "Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
-
+      f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
+      [[ ! -f "$v_infile" ]] && echo "Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
       f_hline
 
    # Rename file (if needed)
       f_talk; echo "Novo nome do ficheiro de saída: "
-              echo " > Default: $infile.gpg" 
-      read -erp    " > " outfile
-
-
+              echo " > Default: $v_infile.gpg" 
+      read    -erp " > " outfile
    
+   # Confirm if user removed the extentions or not ( .tar.gz.gpg )
+      # uDev
+  
    # Take action
       if [ -z "$outfile" ]; then
          echo "Nenhum nome introduzido. Vai ser so imprimido no terminal" 
          f_hline
-         $GPG --quiet --batch -d $infile  # --batch indica que o programa deve funcionar em modo não interativo (batch mode) 
+         $GPG --quiet --batch -d $v_infile  # --batch indica que o programa deve funcionar em modo não interativo (batch mode) 
 
       else
 
          f_talk; echo -n "Decrypting... "
                  echo 
 
-         $GPG -o $outfile     \
-              -d $infile      \
-              && echo " > Decryption Sucessfull"  ||  " > Decryption not successfull"
+         $GPG -o $outfile  \
+              -d $v_infile \
+              && echo " > Decryption Sucessfull"  \
+              || echo " > Decryption not successfull"
       fi
 
    pause
