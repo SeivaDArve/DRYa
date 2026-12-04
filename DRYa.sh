@@ -84,7 +84,7 @@ function f_default_variables {
       v_indice=$__RC_OS__/omniLOG/all/indice/indice.org
 
    # wikiD repo
-      v_file_wikiD=$__RC_OS__/drya-wikiD/wikiD.org
+      v_file_wikiD=$__RC_OS__/wikiD/wikiD.org
 
    # File for DRYa dependencies (readable format in org-mode)
       v_dependencies_1st=$__RC_OS__/DRYa/all/src/iu/install.uninstall/populate-machines/level+1/1st.org
@@ -726,12 +726,11 @@ function f_clone_repos {
       }
 
       function f_clone_repos_upk {
-         echo "cloning: upK"
-         git clone https://github.com/SeivaDArve/upK.git
+         echo "cloning: upk"; git clone https://github.com/SeivaDArve/upk.git
       }
 
-      function f_clone_repos_upk-dv {
-         echo "Cloning: upK-diario-Dv"; git clone https://github.com/SeivaDArve/upK-diario-Dv.git
+      function f_clone_repos_upk_dv {
+         echo "cloning: $v_REPO_upkd__name"; git clone $v_REPO_upkd_gh 
       }
 
       function f_clone_repos_shiva {
@@ -887,7 +886,7 @@ function f_clone_repos {
       ;;
 
       upk-dv | upkd)   
-         f_clone_repos_upk-dv
+         f_clone_repos_upk_dv
       ;;
 
       3-sticks-alpha-bravo | 3sab)  
@@ -1777,6 +1776,9 @@ function f_win_to_linux_pwd {
 
          sed -i 's#E:\\#/mnt/e/#g'  $v_file  # Convert E:\ into /mnt/e
          sed -i 's#e:\\#/mnt/e/#g'  $v_file  # Convert e:\ into /mnt/e
+
+         sed -i 's#F:\\#/mnt/f/#g'  $v_file  # Convert E:\ into /mnt/e
+         sed -i 's#f:\\#/mnt/f/#g'  $v_file  # Convert e:\ into /mnt/e
 
          sed -i 's#G:\\#/mnt/g/#g'  $v_file  # Convert G:\ into /mnt/e
          sed -i 's#g:\\#/mnt/g/#g'  $v_file  # Convert g:\ into /mnt/e
@@ -3752,22 +3754,27 @@ elif [ $1 == "p" ] || [ $1 == "presentation" ] || [ $1 == "logo" ]; then
 elif [ $1 == "ls" ] || [ $1 == "ls-OS" ]; then 
    # List storage specifically about this Project
 
-   if [ -z $2 ]; then
-      clear 
-      figlet "Yaksha-OS"
-      echo -n 'Parent directory: '
-      tree $__REPOS_CENTER__ -aL 2 --dirsfirst      \
-         | sed   -e 's/DRYa/\x1b[1;31m&\x1b[0m/g'   \
-                 -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' 
-      echo
-      echo 'uDev: use \`watch\` here to help track changes to files'
-   
+   v_secs=3  # Time interal for the loop to cycle
+
+   while true; do
+      if [ -z $2 ]; then
+         clear 
+         figlet "Yaksha-OS"
+         echo -n 'Parent directory: '
+         tree $__REPOS_CENTER__ -aL 2 --dirsfirst      \
+            | sed   -e 's/DRYa/\x1b[1;31m&\x1b[0m/g'   \
+                    -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' 
+         echo
+         echo 'uDev: use \`watch\` here to help track changes to files'
+      
 
 
-   else
-      echo "uDev: help"
+      else
+         echo "uDev: help"
 
-fi
+      fi
+      sleep $v_secs
+   done
 
 elif [ $1 == "edit" ] || [ $1 == "e" ]; then 
    case $2 in
@@ -4973,7 +4980,7 @@ elif [ $1 == "quit" ] || [ $1 == "q" ]; then
       v_sc="scratch-paper"; v_SC="sc"
       v_om="omniLOG"
       v_mo="moedaz"
-      v_dv="upK-diario-Dv"
+      v_dv="$v_REPO_upkd__name"  # variable set at dryaSRC
       v_rc=".netrc"
 
       f_greet
