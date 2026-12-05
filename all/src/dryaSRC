@@ -788,7 +788,7 @@ function f_repository_moedaz {
 
    # v_REPO_moedaz=$__RC_OS__/moedaz;    v_REPO_moedaz__file=$v_REPO_moedaz/moedaz;    v_REPO_moedaz__name="moedaz"; export v_REPO_moedaz v_REPO_moedaz__file  v_REPO_moedaz__name
 
-   v_moedazREPO=$__RC_OS__/DRYa-moedaz
+   v_moedazREPO=$__RC_OS__/moedaz
 
    [[ -n $v_hzl ]] && echo $v_hzl || echo "------- v_hzl -------"
    source $v_moedazREPO/all/moedazSRC 2>/dev/null
