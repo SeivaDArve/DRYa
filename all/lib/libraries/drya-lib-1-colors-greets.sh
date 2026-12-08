@@ -29,6 +29,8 @@
 
 
 
+
+
 # uDev: fix dependencies bugs (in case DRYa is running on a fresh install of some new OS)
 # uDev: Center text Horizontally + vertically
 # uDev: add fx to test if a given variable is number, letter or others
@@ -46,6 +48,7 @@
 
 
 
+
 function f_test_dependency_tput {
    # Testar a existencia de ncurses-utils
 
@@ -54,7 +57,6 @@ function f_test_dependency_tput {
    v_status=1
    v_status=0
 }
-
 
 function f_c1 {	
    # Text Color 1
@@ -232,7 +234,6 @@ function f_tk {
 
    fi
 }
-
 
 function f_tk_x2 {
    # Colorfull text to preceed any text of any important text line
@@ -413,20 +414,6 @@ function f_suc4 {
       v_suc=1
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 function f_done {
    # Use this after all precesses are finished
 
@@ -481,6 +468,12 @@ function f_anyK {
            f_rc; echo -e "\r\033[K > A Continuar..."
 
    fi
+}
+
+function f_anyC {
+   # Press any key to continue
+   read -sn1 -p " ... [ Any key to Continue ] "
+   echo
 }
 
 function f_prsD {
@@ -597,7 +590,6 @@ function f_prsYN {
       echo 
 }
 
-
 function f_hzl {
    # Prints an horizontal line according to the amount to line existent in the current terminal
    # This fx exists also at .../boot/horizontal-line.sh
@@ -627,8 +619,6 @@ function f_horizline {
          echo -ne "-" 
       done
 }
-
-
 
 function f_verticline {
 	v_lines=$(tput lines)
@@ -743,3 +733,5 @@ function f_pin {
 # -----------------------------------------------------------------------------------------
 # --+-- Above: functions for '__main__' scripts                                     --+--  
 # -----------------------------------------------------------------------------------------
+
+# Libraries should not have arguments

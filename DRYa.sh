@@ -98,6 +98,9 @@ function f_default_variables {
 
    # Libraries
       v_libs=$__RC_OS__/DRYa/all/lib/libraries
+
+   # Binaries .../DRYa/all/bin/*
+      v_drya_zip_unzip=$__repo__/all/bin/drya-zip-unzip.sh
 }
 
 
@@ -1842,6 +1845,14 @@ function f_drya_help {
            echo "   and after used, upload changes and"
            echo "   delete again from the host system"
            echo
+           echo " > Never this project is finished!"
+           echo "   There is a quote that says in PT-PT:"
+           echo '   "A necessidade aguça o engenho"'
+           echo '   It translates to EN as:'
+           echo '   "Necessity sharpens the device"'
+           echo '   And this project is so versatile that is may be'
+           echo '   needed to add something today and remove tomorrow'
+           echo
            echo " > WIP Releases:"
            echo "   New versions come in the 'work in progress' model"
            echo "   Sometimes the file changes made to a"
@@ -2432,7 +2443,7 @@ function f_drya_fzf_MM_Toolbox {
          [[   $v_list =~ "23. " ]] && echo "Press CTRL-X to open Alternative Keyboard (DRYa Emergency Keyboard)"  # uDev: Precisa de 2x failsafe: tem a dependencia FZF para CTRL-X e tambem para este menu que pode nem sequer surgir
          [[   $v_list =~ "22. " ]] && f_kill_process_by_PID
          [[   $v_list =~ "21. " ]] && bash $__RC_OS__/DRYa/all/bin/drya-GnuPG.sh
-         [[   $v_list =~ "20. " ]] && f_zip_unzip
+         [[   $v_list =~ "20. " ]] && bash $v_drya_zip_unzip $@
          [[   $v_list =~ "19. " ]] && bash $__RC_OS__/DRYa/all/bin/data.sh .
          [[   $v_list =~ "18. " ]] && read -p 'Enter youtube link to download: ' v_ans && yt-dlp $v_ans
          [[   $v_list =~ "17. " ]] && echo "uDev"
@@ -2783,10 +2794,6 @@ function f_drya_get_all_repo_names_private_public {
       # Novo resultado em nova var
          #cat $v_tmp > $v_combine
          #rm  $v_tmp
-}
-
-function f_zip_unzip {
-   bash $__repo__/all/bin/drya-zip-unzip.sh $*
 }
 
 function f_guide_install_garudaOS {
@@ -4066,6 +4073,7 @@ elif [ $1 == "clone" ] || [ $1 == "cln" ]; then
 
    # uDev: Test if Repos Center is set. If is not, just mention the command to mimic on the prompt
 
+   
    if [ -z "$2" ]; then
       # If nothing was specified to clone, show an fzf menu
       f_clone_main_menu
@@ -5290,11 +5298,20 @@ elif [ $1 == "hush" ]; then
    # Ligar/Desligar o output verboso do Termux. 
    f_toggle_termux_hushlogin 
 
-elif [ $1 == "zp" ] ; then 
+elif [ $1 == "zip" ] || [ $1 == "zp" ]; then 
    # Menu for 'zip' and 'unzip' commands
 
-   shift
-   f_zip_unzip $*
+   if [ -z $2 ]; then
+      shift
+      bash $v_drya_zip_unzip $@
+
+   elif [ $2 == "." ]; then
+      bash e $v_drya_zip_unzip
+
+   else
+      shift
+      bash $v_drya_zip_unzip $@
+   fi
 
 #
 #

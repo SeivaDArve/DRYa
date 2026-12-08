@@ -56,8 +56,14 @@ function f_permitir_variaveis_vazias {
 }
 
 function f_deny_empty_vars {
-   # Desliga/Rejeita erros silenciosos (a falta de inicializacao de variaveis)
-   # Uma boa prática: faz com que qualquer variável não inicializada cause erro imediatamente — evita bugs silenciosos.
+   # Em Bash, `set -u` é uma boa pratica, ativa o modo nounset: faz com que o script termine com erro quando tenta utilizar uma variável que não foi definida (evita bugs silenciosos)
+
+   # Para evitar erros, podemos tambem usar a syntax do bash para definir automaticamente valores de variaveis padrao caso um valor extra na seja definido pelo utilizador
+   #     
+   #   Definir um valor Standard/Pre-definido caso o utilizador nao introduza nenhum valor valido:
+   #   `echo "Olá ${nome:-Visitante}"`
+   #
+
    set -u  
 }
 
@@ -281,37 +287,39 @@ function f_export_private_key {
 }
 
 function f_symmetric_encrypt__part_01_ask_input_file_interactively {
-    # Asking during execution for an input file
+   # Asking during execution for an input file
 
-    f_talk; echo "Ficheiro a encriptar: "
-    read -erp " > " v_infile
-    [[ ! -f "$v_infile" ]] && echo " > Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
+   # uDev: Se em vez de um ficheiro for encontrada uma pasta, neste passo pergunta se quer compactar
+
+   f_talk; echo "Ficheiro a encriptar: "
+   read -erp " > " v_infile
+   [[ ! -f "$v_infile" ]] && echo " > Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
                              echo
 }
 
 function f_symmetric_encrypt__part_02_rename_output_file_if_needed {
-  # Asking if the user wants to rename the output file
-  f_talk; echo "Novo nome do ficheiro de saída: "
-          echo " > Default: $v_infile.gpg" 
-  read    -erp " > " v_outfile
-          echo
+   # Asking if the user wants to rename the output file
+   f_talk; echo "Novo nome do ficheiro de saída: "
+           echo " > Default: $v_infile.gpg" 
+   read    -erp " > " v_outfile
+           echo
 
-    v_outfile=${v_outfile:-"${v_infile}.gpg"}
+   v_outfile=${v_outfile:-"${v_infile}.gpg"}
 }
 
 function f_symmetric_encrypt__part_03_takeAction_encrypting {
-  # Finally encrypt in the end (all previous data collected)
-  
-  f_talk; echo -n "Encrypting... "
-          echo 
+   # Finally encrypt in the end (all previous data collected)
 
-  $GPG --enable-progress-filter \
-        --symmetric             \
-        --cipher-algo AES256    \
-        --output "$v_outfile"   \
-        "$v_infile"             \
-        && echo " > Encription with passphrase to $v_outfile" \
-        || echo " > Encryption not successfull"
+   f_talk; echo -n "Encrypting... "
+           echo 
+
+   $GPG --enable-progress-filter \
+         --symmetric             \
+         --cipher-algo AES256    \
+         --output "$v_outfile"   \
+         "$v_infile"             \
+         && echo " > Encription with passphrase to $v_outfile" \
+         || echo " > Encryption not successfull"
 }
 
 function f_symmetric_encrypt {
@@ -329,7 +337,7 @@ function f_symmetric_encrypt {
    # List storage
       f_ls
 
-   # Input file interactivbelly (for encryption)
+   # Input file interactivelly (for encryption)
       f_symmetric_encrypt__part_01_ask_input_file_interactively 
 
    # Rename output file (if needed)
@@ -343,10 +351,26 @@ function f_symmetric_encrypt {
 }
 
 function f_symmetric_decrypt__part_01_ask_input_file_interactively {
-  # Asking during execution for an input file
-  f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
-  [[ ! -f "$v_infile" ]] && echo "Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
-  f_hline
+   # Asking during execution for an input file
+
+   f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
+
+   if [[ ! -f "$v_infile" ]]; then
+      echo "'Ficheiro' não encontrado" 
+
+      if [[ -d "$v_infile" ]]; then
+         echo      "'Pasta' encontrada... Quer comprimir primeiro? "
+         bash $v_script_zp compac $v_infile
+         read -snp " > uDev"
+      fi
+   fi
+
+   if [[ ! -f "$v_infile" ]]; then
+      echo "'Ficheiro' não encontrado novamente" 
+      return    # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
+   fi 
+
+   f_hline
 }
 
 function f_symmetric_decrypt {
@@ -364,7 +388,7 @@ function f_symmetric_decrypt {
    # List storage
       f_ls
 
-   # Input file interactivbelly (for decryption)
+   # Input file interactivelly (for decryption)
       f_symmetric_decrypt__part_01_ask_input_file_interactively 
 
    # Rename file (if needed)
@@ -1115,9 +1139,11 @@ elif [ $1 == "6" ]; then
    f_export_private_key     
 
 elif [ $1 == "7" ]; then
-   f_symmetric_encrypt        
+   [[ -n $2 ]] && v_arg2=$2 
+   f_symmetric_encrypt
 
 elif [ $1 == "17" ]; then
+   [[ -n $2 ]] && v_arg2=$2 
    f_symmetric_decrypt      
 
 elif [ $1 == "25" ]; then

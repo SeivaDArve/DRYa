@@ -220,20 +220,83 @@ function f_ls {
    # Usa simplesmente o comando `ls` para facilitar o autocomplete nos momentos em que algum menu pede um nome de um ficheiro de entrada
 
    f_hzl
-   f_talk; echo "Comando \`ls\` para facilitar:" 
+   f_talk; echo "Comando List Storage \`ls\` para facilitar:" 
    echo
    ls -pA
    f_hzl
 }
 
+function f_test_dependency_existence__tar {
+   # Testar se o software de comapctacao 'tar' existe
+
+   v_cmd=tar
+
+   f_hzl
+   f_talk; echo "Testar se '$v_cmd' existe"
+
+   if [[ -n $(command -v $v_cmd) ]]; then
+      echo " > $v_cmd existe no sistema"
+   else
+      echo " > $v_cmd nao existe no sistema" 
+      echo
+      v_txt="Instalar '$v_cmd'"
+      f_anyK && pk + $v_cmd 
+   fi
+}
+
+function f_test_dependency_existence__gzip {
+   # Testar se o software de comapctacao 'tar' existe
+
+   v_cmd=gzip
+
+   f_hzl
+   f_talk; echo "Testar se '$v_cmd' existe"
+
+   if [[ -n $(command -v $v_cmd) ]]; then
+      echo " > $v_cmd existe no sistema"
+   else
+      echo " > $v_cmd nao existe no sistema" 
+      echo
+      v_txt="Instalar '$v_cmd'"
+      f_anyK && pk + $v_cmd 
+   fi
+}
+
+function f_help_how_to_manually_compac_with_tar_gz {
+   # Info: How to manually compact with 'tar' and 'gzip'
+   
+   #   tar -czf arquivo.tar.gz nome_da_pasta/
+   #       `-c` create  (cria um novo arquivo tar)
+   #       `-z` gzip    (comprime usando gzip, gerando .tar.gz)
+   #       `-f` file    (indica o nome do arquivo de saída)
+   #       `-v` verbose (mostra cada ficheiro manipulado)
+   
+   f_hzl
+   f_talk; echo "Info: como Compactar manualmente:" 
+           echo ' > `tar -czvf <novo-arquivo-de-saida.tar.gz> <pasta-de-entrada>`'
+}
+
+function f_input_directory_to_compact {
+   f_ls # Listar `ls` os ficheiros e pastas existentes no local do prompt atual
+
+   if [[ -n $v_arg ]]; then
+      # Nao interativo. Se no prompt ja foi dado um argumento a indicar o nome do ficheiro
+      f_talk; echo "Argumento dado como input: $v_arg" 
+      f_anyC
+      v_dir=$v_arg
+
+   else
+      # Interativo. Se no prompt nao foi dado um argumento a indicar o nome do ficheiro
+      f_talk; echo "Escolha uma pasta para compactar"   
+      read     -ep " > " v_dir
+   fi
+}
+
 function f_compac {
    # tar é o nome do pacote a instalar (`sudo apt install tar gzip`)
 
-   #tar -czf arquivo.tar.gz nome_da_pasta/
-   #     `-c` create  (cria um novo arquivo tar)
-   #     `-z` gzip    (comprime usando gzip, gerando .tar.gz)
-   #     `-f` file    (indica o nome do arquivo de saída)
-   #     `-v` verbose (mostra cada ficheiro manipulado)
+   # Info: How to manually compact with 'tar' and 'gzip'
+   #     f_help_how_to_manually_compac_with_tar_gz
 
    f_greet
    f_talk; echo "Comprimir"   
@@ -245,95 +308,73 @@ function f_compac {
       f_talk; echo "Escolha qual formato para 'Compactar'"
               echo "         (dependencias serao instaladas)"
               echo "         (default: \`1\` \`tar.gz\`)"
+      read -p      " > " v_formt
 
-      read -p " > " v_formt
-      v_formt=${v_formt:-"tar"}  # Se nada for introduzido no `read`, pre-definir a a variavel com um valor fixo
+      # Se nada for introduzido no `read`, pre-definir a a variavel com um valor fixo
+         v_formt=${v_formt:-"tar"}  
 
       echo " > Selecionado: $v_formt (outros formatos: uDev)"
 
 
    # Testar se 'tar' existe no sistema. Instalar se nao existir
-      f_hzl
-      v_cmd=tar
-              echo
-      f_talk; echo "Testar se '$v_cmd' existe"
-
-      if [[ -n $(command -v $v_cmd) ]]; then
-         echo " > $v_cmd existe no sistema"
-      else
-         echo " > $v_cmd nao existe no sistema" 
-         echo
-         v_txt="Instalar '$v_cmd'"
-         f_anyK && pk + $v_cmd 
-      fi
+      f_test_dependency_existence__tar
 
    # Testar se 'gzip' existe no sistema. Instalar se nao existir
-      f_hzl
-      v_cmd=gzip
-              echo
-      f_talk; echo "Testar se '$v_cmd' existe"
+      f_test_dependency_existence__gzip
 
-      if [[ -n $(command -v $v_cmd) ]]; then
-         echo " > $v_cmd existe no sistema"
-      else
-         echo " > $v_cmd nao existe no sistema" 
-         echo
-         v_txt="Instalar '$v_cmd'"
-         f_anyK && pk + $v_cmd 
-      fi
-
-   # Listar `ls` os ficheiros a introduzir para descompactar
-      f_ls
-      f_talk; echo "Escolha uma pasta para compactar"   
-      read -ep " > " v_dir
+   # Input de pasta para descompactar. O ficheiro de input sera $v_dir
+      f_input_directory_to_compact
 
    # Testar se foi dada uma pasta valida
       if [[ -d $v_dir ]]; then
          # Se o nome correspondente existir no formato 'pasta'
+         echo " > Confirmado, é pasta" 
          
-         v_saida=$(basename $v_dir).tar.gz  # Nome default de saida do ficheiro zipado
+         # Nome default de saida do ficheiro zipado
+            v_saida=$(basename $v_dir).tar.gz  
 
-                 echo " > Confirmado, é pasta" 
+         # Info: How to manually compact with 'tar' and 'gzip'
+            f_help_how_to_manually_compac_with_tar_gz
+
          f_hzl
-         f_talk; echo "Info: como Compactar manualmente:" 
-                 echo ' > `tar -czvf <novo-arquivo-de-saida.tar.gz> <pasta-de-entrada>`'
-         f_hzl
-                 unset v_ans
-                 echo    "Novo nome para ficheiro zipado de saida"
+                 unset   v_ans
+         f_talk; echo    "Novo nome para ficheiro zipado de saida"
                  echo    " > Default: $v_saida"
                  read -p " > " v_ans
         
-         if [[ -z $v_ans ]]; then
-            # Se nao foi dado nenhum nome para renomear
+         # Testar se foi dado algum nome novo 
+            if [[ -z $v_ans ]]; then
+               # Se nao foi dado nenhum nome para renomear
 
-                    echo " > (a manter nome original)"
-                    echo 
-            f_talk; echo "A compactar..."
+                       echo " > (a manter nome original)"
+                       echo 
+               f_talk; echo "A compactar..."
 
-            tar -czvf $v_saida $v_dir
+               tar -czvf $v_saida $v_dir
 
-         else
-            # Se foi dado algum nome para renomear
-            # uDev: o nome pode ja existir, é necessario criar aqui um 'while' loop
-            v_saida="${v_ans}.tar.gz"
-                    echo " > Renomeado: $v_saida"
-                    echo 
-            f_talk; echo "A compactar..."
-            tar -czvf $v_saida $v_dir
-         fi
+            else
+               # Se foi dado algum nome para renomear
+               # uDev: o nome pode ja existir, é necessario criar aqui um 'while' loop para decidir se quer 'overwrite'
+               v_saida="${v_ans}.tar.gz"
+                       echo " > Renomeado: $v_saida"
+                       echo 
+               f_talk; echo "A compactar..."
+               tar -czvf $v_saida $v_dir
+            fi
 
       else 
          echo " > Rejeitado, Nao é pasta"
       fi
 
-   # Last Verbose
-      echo
-      f_talk; echo "Concluido"
-      echo
-   
-   # uDev: ask to Remove Original
-}
+   # uDev: Test if the result was successfull or not (to abort the rest of this script)
 
+   # uDev: Ask if User want to clean|remove the uncompressed original directory|folder and keep only the result
+   
+   # Last verbose message to inform it is finished
+      f_ls
+      f_talk; echo "Concluido"
+              echo
+}
 
 function f_decompac {
    # tar é o nome do pacote a instalar
@@ -452,6 +493,8 @@ function f_decompac {
 
 
 
+
+
 # -------------------------------------------
 # -- Functions above --+-- Arguments Below --
 # -------------------------------------------
@@ -464,7 +507,7 @@ function f_decompac {
 
 
 
-if [ -z $* ]; then
+if [[ -z $* ]]; then
    f_talk; echo "uDev: Menu + Info se ZIP esta instalado"
 
 elif [ $1 == "." ] || [ $1 == "edit-self" ]; then
@@ -482,7 +525,10 @@ elif [ $1 == "test-dp" ] || [ $1 == "test-dependencies" ]; then
    f_test_existent_compression_dependencies 
 
 elif [ $1 == "compac" ] || [ $1 == "zip" ]; then
-   f_compac
+   [[ -n $2 ]] && v_arg=$2
+   echo $v_arg
+
+   f_compac $v_arg
 
 elif [ $1 == "decompac" ] || [ $1 == "unzip" ]; then
    f_decompac
