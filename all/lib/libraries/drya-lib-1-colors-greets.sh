@@ -259,42 +259,56 @@ function f_talk {
 
 function f_DG {
    # 'Dot Green'
-   echo -n "🟢 "
+   v_DG="🟢"
+   echo -n "$v_DG "
 }
 
 function f_DR {
-   # 'Dot Green'
-   echo -n "🔴 "
+   # 'Dot Red'
+   v_DR="🔴"
+   echo -n "$v_DR "
 }
 
 function f_DB {
-   # 'Dot Green'
-   echo -n "🔵 "
+   # 'Dot Blue'
+   v_DB="🔵"
+   echo -n "$v_DB "
 }
 
 function f_DY {
-   # 'Dot Green'
-   echo -n "🟡 "
+   # 'Dot Yellow'
+   v_DY="🟡"
+   echo -n "$v_DY "
 }
 
 function f_DP {
-   # 'Dot Green'
-   echo -n "🟣 "
+   # 'Dot Purple'
+   v_DP="🟣"
+   echo -n "$v_DP "
 }
 
 function f_DO {
-   # 'Dot Green'
-   echo -n "🟠 "
+   # 'Dot Orange'
+   v_DO="🟠"
+   echo -n "$v_DO "
 }
 
 function f_Db {
-   # 'Dot Green'
-   echo -n "⚫ "
+   # 'Dot Black'
+   v_Db="⚫"
+   echo -n "$v_Db "
 }
 
 function f_Dw {
-   # 'Dot Green'
-   echo -n "⚪ "
+   # 'Dot White'
+   v_Dw="⚪"
+   echo -n "$v_Dw "
+}
+
+function f_DO {
+   # 'Dot Other' é para ser usado de acordo com a cor do terminal
+   v_Dw="●"
+   echo -n "$v_Dw "
 }
 
 

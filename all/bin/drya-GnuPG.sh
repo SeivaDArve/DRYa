@@ -1391,7 +1391,15 @@ elif [ $1 == "rm" ] || [ $1 == "remove-dryaGPG-dir" ]; then
    f_remove-dryaGPG-dir 
 
 elif [ $1 == "22" ] || [ $1 == "zip" ]; then
-   bash $v_script_zp compac
+   if [[ -n $2 ]]; then
+      shift  # Remove the argument '22'
+      for i in $@; do
+         bash $v_script_zp compac $i
+      done
+
+   else
+      bash $v_script_zp compac
+   fi
 
 elif [ $1 == "23" ] || [ $1 == "unzip" ]; then
    bash $v_script_zp decompac

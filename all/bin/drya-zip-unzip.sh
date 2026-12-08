@@ -10,7 +10,7 @@
 
 
 # Sourcing DRYa Lib 1: Color schemes
-   __name__="example-to-change"  # Change to the name of the script. Example: DRYa.sh, ezGIT.sh, Patuscas.sh (Set this variable at the head of the file, next to title)
+   __name__="drya-zip-unzip.sh"  # Change to the name of the script. Example: DRYa.sh, ezGIT.sh, Patuscas.sh (Set this variable at the head of the file, next to title)
    v_lib1=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-1-colors-greets.sh
    source $v_lib1 2>/dev/null || (read -s -n 1 -p "DRYa libs: $__name__: drya-lib-1 does not exist (error)" && echo )
 
@@ -170,29 +170,26 @@ function f_about_possible_compression_dependencies {
 }
 
 function f_test_existent_compression_dependencies {
+   # Verificador de ferramentas de compactação e criptografia
 
    # uDev: passar isto para DRYa pre-requisitos
 
-   # ===========================================
-   # 🧩 Verificador de ferramentas de compactação e criptografia
-   # ===========================================
-
    # Lista de comandos a verificar
-   comandos=( tar
-              gzip
-              bzip2
-              xz
-              zip
-              unzip
-              rar
-              unrar
-              7z
-              #dar
-              gpg
-              #unar
-              #atool
-              #zstd 
-            )
+      comandos=( tar
+                 gzip
+                 bzip2
+                 xz
+                 zip
+                 unzip
+                 rar
+                 unrar
+                 7z
+                 #dar
+                 gpg
+                 #unar
+                 #atool
+                 #zstd 
+               )
 
    f_talk; echo "A verificar existencia de softwares no sistema..."
            echo " > Ferramentas de compactacao:"
@@ -201,19 +198,41 @@ function f_test_existent_compression_dependencies {
    # Loop pelos comandos
       n=0  # Variavel que conta o numero de loops
 
-      for cmd in "${comandos[@]}"
-      do
-         ((n++))           # Adiciona +1 a variavel n   # Opcao alternativa: `((n += 1))`
+      f_DG &>/dev/null; echo &>/dev/null # Running functions to print colorfull circles (but without output) because the content of those functions also provide the actuall colorfull circle as a variable. In this case $v_DG
+      f_DR &>/dev/null; echo &>/dev/null # Running functions to print colorfull circles (but without output) because the content of those functions also provide the actuall colorfull circle as a variable. In this case $v_DR
+
+      for cmd in "${comandos[@]}"; do
+         ((n++))             # Adiciona +1 a variavel $n ou entao a opcao alternativa: `((n += 1))`  
          #echo -n "(${n}) "  # Adiciona no Verbose/Output o numero do loop sem quebra de linha. Este numero fica in-line com o `if then else` que se segue
 
-         if command -v "$cmd" &> /dev/null; then
-            echo "✅ ($n) $cmd    encontrado em: $(command -v "$cmd")"
-         else
-            echo "❌ ($n) $cmd    não encontrado — instale com: sudo apt install $cmd"
-         fi
+         # Versao com `echo` (legacy)
+         #     if command -v "$cmd" &> /dev/null; then
+         #        echo "✅ ($n) $cmd    encontrado em: $(command -v "$cmd")"
+         #     else
+         #        echo "❌ ($n) $cmd    não encontrado — instale com: sudo apt install $cmd"
+         #     fi
+
+         # Versao com `printf` para que seja formatado o texto como colunas
+            v_col1="9"
+            v_col2="5"
+            v_col3="8"
+            v_col4="8"
+
+            if command -v "$cmd" &> /dev/null; then
+               v_var1="$v_DG ($n)"
+               v_var2="$cmd"
+               v_var3="[   encontrado   ]" 
+               v_var4="em: $(command -v "$cmd")"
+               printf "%-${v_col1}s %-${v_col2}s %-${v_col3}s %-${v_col4}s\n" "$v_var1" "$v_var2" "$v_var3" "$v_var4"
+
+            else
+               v_var1="$v_DR ($n)"
+               v_var2="$cmd"
+               v_var3="[ não encontrado ]"
+               v_var4="instalar: \`sudo apt install $cmd\`"
+               printf "%-${v_col1}s %-${v_col2}s %-${v_col3}s %-${v_col4}s\n" "$v_var1" "$v_var2" "$v_var3" "$v_var4"
+            fi
       done
-
-
 }
 
 function f_ls {
@@ -301,7 +320,9 @@ function f_compac {
    f_greet
    f_talk; echo "Comprimir"   
    f_hzl
-   f_test_existent_compression_dependencies 
+
+   # Test existence of all the software that allow the different types of compressions|decompressons
+      f_test_existent_compression_dependencies 
 
    # Escolha do formato
       f_hzl
@@ -314,7 +335,6 @@ function f_compac {
          v_formt=${v_formt:-"tar"}  
 
       echo " > Selecionado: $v_formt (outros formatos: uDev)"
-
 
    # Testar se 'tar' existe no sistema. Instalar se nao existir
       f_test_dependency_existence__tar
@@ -392,9 +412,9 @@ function f_decompac {
 
    f_greet
    f_talk; echo "Decompress"   
+   f_hzl
 
-   # Testar quais as dependencias de descompacatmento que existem instaladas
-      f_hzl
+   # Test existence of all the software that allow the different types of compressions|decompressons
       f_test_existent_compression_dependencies 
 
    # Escolher o formato para descompactar
@@ -508,7 +528,13 @@ function f_decompac {
 
 
 if [[ -z $* ]]; then
-   f_talk; echo "uDev: Menu + Info se ZIP esta instalado"
+
+   # Test existence of all the software that allow the different types of compressions|decompressons
+      f_test_existent_compression_dependencies 
+      echo
+
+   f_talk; echo "uDev: Menu"
+   grep -v "grep" $__repo__/all/bin/$__name__ | grep --color=auto "elif"
 
 elif [ $1 == "." ] || [ $1 == "edit-self" ]; then
    bash e $__RC_OS__/DRYa/all/bin/drya-zip-unzip.sh
@@ -525,10 +551,16 @@ elif [ $1 == "test-dp" ] || [ $1 == "test-dependencies" ]; then
    f_test_existent_compression_dependencies 
 
 elif [ $1 == "compac" ] || [ $1 == "zip" ]; then
-   [[ -n $2 ]] && v_arg=$2
-   echo $v_arg
 
-   f_compac $v_arg
+   if [[ -n $2 ]]; then
+      shift  # Remove the argument 'compac'
+      for i in $@; do
+         v_arg=$i
+         f_compac $v_arg
+      done
+   else
+      f_compac
+   fi
 
 elif [ $1 == "decompac" ] || [ $1 == "unzip" ]; then
    f_decompac
