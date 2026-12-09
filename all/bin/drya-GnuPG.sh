@@ -1228,11 +1228,11 @@ elif [ $1 == "26" ]; then
 
    echo uDev
 
-#   elif [ $1 == "27" ]; then
-#     # uDev: hjSplit
-#   
-#   elif [ $1 == "28" ]; then
-#     # uDev: hjSplit
+elif [ $1 == "27" ]; then
+  echo "uDev: hjSplit"
+
+elif [ $1 == "28" ]; then
+  echo "uDev: hjSplit"
 
 elif [ $1 == "29" ]; then
    f_decrypt_temporarily_into_file_then_edit_then_encrypt
