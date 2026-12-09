@@ -1142,27 +1142,6 @@ elif [ $1 == "7" ]; then
    [[ -n $2 ]] && v_arg2=$2 
    f_symmetric_encrypt
 
-elif [ $1 == "17" ]; then
-   [[ -n $2 ]] && v_arg2=$2 
-   f_symmetric_decrypt      
-
-elif [ $1 == "25" ]; then
-   #f_symmetric_encrypt__passphrase_given_as_arg
-
-#  Com o gpg podes passar a passphrase diretamente pela linha de comandos, embora isso tenha implicações de segurança (fica visível no histórico do shell e potencialmente em ps).  
-
-   echo "exemplo"
-   echo "gpg --batch --yes --passphrase 'minha_password' -c ficheiro.txt"
-
-#  -c → encriptação simétrica
-#  --batch → modo não interativo
-#  --passphrase → fornece a password inline
-
-elif [ $1 == "26" ]; then
-   #f_symmetric_decrypt__passphrase_given_as_arg
-
-   echo uDev
-
 elif [ $1 == "8" ]; then
    f_encrypt_for_recipient  
 
@@ -1190,6 +1169,10 @@ elif [ $1 == "15" ]; then
 elif [ $1 == "16" ]; then
    f_show_key_fingerprints  
 
+elif [ $1 == "17" ]; then
+   [[ -n $2 ]] && v_arg2=$2 
+   f_symmetric_decrypt      
+
 elif [ $1 == "18" ]; then
    f_reset_GnuPG_like_fresh_install 
 
@@ -1201,6 +1184,50 @@ elif [ $1 == "20" ]; then
 
 elif [ $1 == "21" ]; then
    f_only_convert_content_from_OpenPGP_no_encription 
+
+elif [ $1 == "22" ] || [ $1 == "zip" ]; then
+   if [[ -n $2 ]]; then
+      shift  # Remove the argument '22'
+      for i in $@; do
+         bash $v_script_zp compac $i
+      done
+
+   else
+      bash $v_script_zp compac
+   fi
+
+elif [ $1 == "23" ] || [ $1 == "unzip" ]; then
+   bash $v_script_zp decompac
+
+elif [ $1 == "24" ] || [ $1 == "List-Metadata" ]; then
+   f_header
+   f_talk; echo "Mostrar metadados de um pacote"
+   f_ls
+
+   f_talk; echo "Ficheiro a mostrar os metadados: "
+   read -ep " > " v_ans
+   echo
+
+   #[[ -n $v_ans ]] && gpg --list-packets --verbose $v_ans || echo " > Nao selecionou nenhum ficheiro"
+
+   [[ -n $v_ans ]] && gpg --list-packets --quiet $v_ans || echo " > Nao selecionou nenhum ficheiro"
+
+elif [ $1 == "25" ]; then
+   #f_symmetric_encrypt__passphrase_given_as_arg
+
+#  Com o gpg podes passar a passphrase diretamente pela linha de comandos, embora isso tenha implicações de segurança (fica visível no histórico do shell e potencialmente em ps).  
+
+   echo "exemplo"
+   echo "gpg --batch --yes --passphrase 'minha_password' -c ficheiro.txt"
+
+#  -c → encriptação simétrica
+#  --batch → modo não interativo
+#  --passphrase → fornece a password inline
+
+elif [ $1 == "26" ]; then
+   #f_symmetric_decrypt__passphrase_given_as_arg
+
+   echo uDev
 
 elif [ $1 == "29" ]; then
    f_decrypt_temporarily_into_file_then_edit_then_encrypt
@@ -1390,36 +1417,8 @@ elif [ $1 == "add" ] || [ $1 == "add-dryaGPG-dir" ]; then
 elif [ $1 == "rm" ] || [ $1 == "remove-dryaGPG-dir" ]; then
    f_remove-dryaGPG-dir 
 
-elif [ $1 == "22" ] || [ $1 == "zip" ]; then
-   if [[ -n $2 ]]; then
-      shift  # Remove the argument '22'
-      for i in $@; do
-         bash $v_script_zp compac $i
-      done
-
-   else
-      bash $v_script_zp compac
-   fi
-
-elif [ $1 == "23" ] || [ $1 == "unzip" ]; then
-   bash $v_script_zp decompac
-
 elif [ $1 == "compression-help" ] || [ $1 == "zip-info" ]; then
    bash $v_script_zp zip-info
-
-
-elif [ $1 == "24" ] || [ $1 == "List-Metadata" ]; then
-   f_header
-   f_talk; echo "Mostrar metadados de um pacote"
-   f_ls
-
-   f_talk; echo "Ficheiro a mostrar os metadados: "
-   read -ep " > " v_ans
-   echo
-
-   #[[ -n $v_ans ]] && gpg --list-packets --verbose $v_ans || echo " > Nao selecionou nenhum ficheiro"
-
-   [[ -n $v_ans ]] && gpg --list-packets --quiet $v_ans || echo " > Nao selecionou nenhum ficheiro"
 
 elif [ $1 == "upk" ]; then
     # Act on "switch" and "switch back" for a specific folder
