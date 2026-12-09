@@ -49,6 +49,10 @@
 
 
 
+
+# variables
+   V_dot_green="🟢"
+
 function F_test_dependency_tput {
    # Testar a existencia de ncurses-utils
 
@@ -259,7 +263,7 @@ function F_talk {
 
 function F_DG {
    # 'Dot Green'
-   V_DG="🟢"
+   V_DG="$V_dot_green"
    echo -n "$V_DG "
 }
 
