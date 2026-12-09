@@ -1430,10 +1430,14 @@ elif [ $1 == "upk" ]; then
 
     if [[ -f $v_file ]]; then
       echo "File detected. Going to decrypt next. Proceed? (uDev)"
+      #f_symmetric_decrypt
+      #Decompress from directory
     fi
 
     if [[ -d $v_dir ]]; then
       echo "Folder detected. Going to encrypt next. Proceed? (uDev)"
+      #Compress to directory
+      #f_symmetric_encrypt
     fi
 
 elif [ $1 == "upkd" ]; then
@@ -1446,10 +1450,14 @@ elif [ $1 == "upkd" ]; then
 
     if [[ -f $v_file ]]; then
       echo "File detected. Going to decrypt next. Proceed? (uDev)"
+      #f_symmetric_decrypt
+      #Decompress from directory
     fi
 
     if [[ -d $v_dir ]]; then
       echo "Folder detected. Going to encrypt next. Proceed? (uDev)"
+      #Compress to directory
+      #f_symmetric_encrypt
     fi
 
 elif [ $1 == "crack" ] || [ $1 == "bruteforce-crack" ]; then
