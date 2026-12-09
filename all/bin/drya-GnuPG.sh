@@ -1045,12 +1045,11 @@ function f_main_menu_text {
    echo ' |  27  | hjSplit > divide (uDev)'
    echo ' |  28  | hjSplit > join (uDev)' 
    f_hline
-   echo ' |  29  | File [file.txt.gpg to tmp.file.txt]: Decrypt > Edit > Encrypt'
-   echo ' |  td  | File [repo:omnilog:<td.org.gpg>]:    Decrypt > Edit > Encrypt'
-   echo ' |  31  | File X decrypt to   scratch paper'
-   echo ' |  31  | File X decrypt from scratch paper'
-   echo ' | upk  | Encrcrypt (if folder exists); Decrypt (if file exists)'
-   echo ' | upkd | Encrcrypt (if folder exists); Decrypt (if file exists)'
+   echo ' |  29  | Swap Encryption|<->|Decryption File [file.txt.gpg to tmp.file.txt]'
+   echo ' |  td  | Swap Encryption|<->|Decryption (file-path (repo omnilog (td.org)))'
+   echo ' |  sc  | Swap Encryption|<->|Decryption File X from scratch paper'
+   echo ' | upk  | Swap Encryption|<->|Decryption of File|Repo'
+   echo ' | upkd | Swap Encryption|<->|Decryption of File|Repo'
    f_hline
    echo " | 22+7  | Compress     (zip) + Encrypt   (uDev)"
    echo " | 23+17 | Decompress (unzip) + Decrypt   (uDev)" 
@@ -1228,6 +1227,12 @@ elif [ $1 == "26" ]; then
    #f_symmetric_decrypt__passphrase_given_as_arg
 
    echo uDev
+
+#   elif [ $1 == "27" ]; then
+#     # uDev: hjSplit
+#   
+#   elif [ $1 == "28" ]; then
+#     # uDev: hjSplit
 
 elif [ $1 == "29" ]; then
    f_decrypt_temporarily_into_file_then_edit_then_encrypt
@@ -1431,7 +1436,11 @@ elif [ $1 == "upk" ]; then
     if [[ -f $v_file ]]; then
       echo "File detected. Going to decrypt next. Proceed? (uDev)"
       #f_symmetric_decrypt
-      #Decompress from directory
+      #Confirm escape code 0 && Directory exists
+      #Remove original encrypted file
+      #Decompress from TAR to Directory
+      #Confir Directory exists, remove Tar
+      
     fi
 
     if [[ -d $v_dir ]]; then
