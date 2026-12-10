@@ -1537,7 +1537,8 @@ elif [ $1 == "upkd" ]; then
          # Step 1: Compression (Uses v_switch_stp_3 and renames to v_switch_stp_2)
             v_arg_input="$v_switch_stp_1"
             v_arg_output="$v_switch_stp_2"
-            #Compress to directory
+            #<Compress to directory>
+            #<Compress> && v_code=$? 
        
             # testing 'exit state code' to see if previous step was sucessfull or not
                # part 1: good compression? 
@@ -1555,6 +1556,7 @@ elif [ $1 == "upkd" ]; then
             v_arg_output="$v_switch_stp_1"
             echo "#f_symmetric_encrypt"
             #f_symmetric_encrypt
+            #<encrypt> && v_code=$? 
          
             # testing 'exit state code' to see if previous step was sucessfull or not
                # part 1: good encryption? 
