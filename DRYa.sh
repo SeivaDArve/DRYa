@@ -5298,7 +5298,7 @@ elif [ $1 == "hush" ]; then
    # Ligar/Desligar o output verboso do Termux. 
    f_toggle_termux_hushlogin 
 
-elif [ $1 == "zip" ] || [ $1 == "zp" ]; then 
+elif [ $1 == "zip" ] || [ $1 == "zp" ] || [ $1 == "Z" ]; then 
    # Menu for 'zip' and 'unzip' commands
 
    if [ -z $2 ]; then

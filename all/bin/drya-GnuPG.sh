@@ -67,12 +67,6 @@ function f_deny_empty_vars {
    set -u  
 }
 
-function pause {
-   echo
-   v_tlk=$(f_talk)
-   read -rn 1 -p "${v_tlk}Prima \"Qualquer Tecla\" para continuar..."
-}
-
 function f_header {
    f_permitir_variaveis_vazias
    f_greet  
@@ -215,7 +209,7 @@ function f_run_with_confirm {
      echo "Ação cancelada."
    fi
 
-   pause
+  f_anyC 
 }
 
 function f_generate_key {
@@ -304,6 +298,9 @@ function f_symmetric_encrypt__part_02_rename_output_file_if_needed {
    read    -erp " > " v_outfile
            echo
 
+   # Confirm if user wrote the extentions or not ( .tar.gz.gpg )
+      # uDev
+
    v_outfile=${v_outfile:-"${v_infile}.gpg"}
 }
 
@@ -343,34 +340,73 @@ function f_symmetric_encrypt {
    # Rename output file (if needed)
       f_symmetric_encrypt__part_02_rename_output_file_if_needed 
 
-   # Confirm if user wrote the extentions or not ( .tar.gz.gpg )
-      # uDev
-
    # Take action (encrypting)
       f_symmetric_encrypt__part_03_takeAction_encrypting 
 }
 
-function f_symmetric_decrypt__part_01_ask_input_file_interactively {
-   # Asking during execution for an input file
+function f_symmetric_decrypt__part_01_ask_input_file {
+  # Asking during execution for an input file
 
-   f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
+  # Either input file is previouslly given OR it prompts the user for which file to take in
+    if [[ -n $v_arg_input ]]; then
+      # Avoid Interactivelly asking for input file because we already previouslly knew what file we want
+      # Variable $v_arg_input (given previouslly by other scripts) will assume the name $v_infile for this function to continue
+      v_infile=$v_arg_input
 
-   if [[ ! -f "$v_infile" ]]; then
-      echo "'Ficheiro' não encontrado" 
+    else
+      # Prompt interactive file input as $v_infile
+      f_talk; read -erp "Ficheiro de entrada (a desencriptar): " v_infile
+    fi
 
-      if [[ -d "$v_infile" ]]; then
-         echo      "'Pasta' encontrada... Quer comprimir primeiro? "
-         bash $v_script_zp compac $v_infile
-         read -snp " > uDev"
-      fi
-   fi
+  # Test once if file/directory exists or not
+    if [[ ! -f "$v_infile" ]]; then
+        echo "'Ficheiro' não encontrado" 
 
-   if [[ ! -f "$v_infile" ]]; then
-      echo "'Ficheiro' não encontrado novamente" 
-      return    # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
-   fi 
+        if [[ -d "$v_infile" ]]; then
+          echo      "'Pasta' encontrada... Quer comprimir primeiro? "
+          bash $v_script_zp compac $v_infile
+          read -snp " > uDev"
+        fi
+    fi
+
+  # Test twice if file/directory exists or not. This time the script may abort
+    if [[ ! -f "$v_infile" ]]; then
+        echo "'Ficheiro' não encontrado novamente" 
+        return    # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
+    fi 
 
    f_hline
+}
+
+function f_symmetric_decrypt__part_02_rename_output_file_if_needed {
+  # Renaming output result of decrypted content
+
+  f_talk; echo "Novo nome do ficheiro de saída: "
+          echo " > Default: $v_infile.gpg" 
+  read    -erp " > " v_outfile
+
+   # Confirm if user removed the extentions or not ( .tar.gz.gpg )
+      # uDev
+  
+}
+
+function f_symmetric_decrypt__part_03_takeAction_encrypting {
+  if [ -z "$v_outfile" ]; then
+    echo "Nenhum nome introduzido. Vai ser so imprimido no terminal" 
+    f_hline
+    #$GPG --quiet --batch -d $v_infile  # --batch indica que o programa deve funcionar em modo não interativo (batch mode) 
+    $GPG --quiet -d $v_infile  
+
+  else
+
+    f_talk; echo -n "Decrypting... "
+            echo 
+
+    $GPG -o $v_outfile  \
+          -d $v_infile   \
+          && echo " > Decryption Sucessfull"  \
+          || echo " > Decryption not successfull"
+  fi
 }
 
 function f_symmetric_decrypt {
@@ -389,35 +425,13 @@ function f_symmetric_decrypt {
       f_ls
 
    # Input file interactivelly (for decryption)
-      f_symmetric_decrypt__part_01_ask_input_file_interactively 
+      f_symmetric_decrypt__part_01_ask_input_file 
 
    # Rename file (if needed)
-      f_talk; echo "Novo nome do ficheiro de saída: "
-              echo " > Default: $v_infile.gpg" 
-      read    -erp " > " v_outfile
+      f_symmetric_decrypt__part_02_rename_output_file_if_needed 
    
-   # Confirm if user removed the extentions or not ( .tar.gz.gpg )
-      # uDev
-  
    # Take action
-      if [ -z "$v_outfile" ]; then
-         echo "Nenhum nome introduzido. Vai ser so imprimido no terminal" 
-         f_hline
-        #$GPG --quiet --batch -d $v_infile  # --batch indica que o programa deve funcionar em modo não interativo (batch mode) 
-         $GPG --quiet -d $v_infile  
-
-      else
-
-         f_talk; echo -n "Decrypting... "
-                 echo 
-
-         $GPG -o $v_outfile  \
-              -d $v_infile   \
-              && echo " > Decryption Sucessfull"  \
-              || echo " > Decryption not successfull"
-      fi
-
-   pause
+      f_symmetric_decrypt__part_03_takeAction_encrypting 
 }
 
 function f_encrypt_for_recipient {
@@ -500,7 +514,7 @@ function f_list_public_keys {
    f_header
    f_hline
    f_vb_list_public_keys
-   pause
+   f_anyC 
 
 
    f_hline
@@ -551,7 +565,8 @@ function f_delete_key {
    else
       echo " > Nao existe nenhuma chave para apagar"
    fi
-   pause
+
+   f_anyC 
 }
 
 function f_backup_all_keys {
@@ -620,7 +635,7 @@ function f_reset_GnuPG_like_fresh_install {
    fi
 
    f_hline 
-   pause
+   f_anyC 
 }
 
 function f_explaining_content_of_default_gnupg_directory {
@@ -1109,7 +1124,7 @@ elif [ $1 == "." ] || [ $1 == "edit-self" ]; then
    bash e $__RC_OS__/DRYa/all/bin/drya-GnuPG.sh 
 
 elif [ $1 == "h" ]; then
-   f_header; f_some_help; pause 
+   f_header; f_some_help; f_anyC 
 
 elif [ $1 == "m" ] || [ $1 == "menu" ]; then
    # Permite ver o menu à mesma, caso gpg nao esteja instalado
@@ -1117,7 +1132,7 @@ elif [ $1 == "m" ] || [ $1 == "menu" ]; then
    f_main_menu_text
 
 elif [ $1 == "0" ]; then
-   f_testing_drya_defaults; pause
+   f_testing_drya_defaults; f_anyC 
 
 elif [ $1 == "1" ]; then
    f_list_public_keys       
@@ -1176,7 +1191,7 @@ elif [ $1 == "18" ]; then
    f_reset_GnuPG_like_fresh_install 
 
 elif [ $1 == "19" ]; then
-   f_explaining_content_of_default_gnupg_directory; pause 
+   f_explaining_content_of_default_gnupg_directory; f_anyC 
 
 elif [ $1 == "20" ]; then
    f_only_convert_content_to_OpenPGP_no_encription 
@@ -1429,12 +1444,15 @@ elif [ $1 == "upk" ]; then
     # Act on "switch" and "switch back" for a specific folder
     # Actions for upk (private repository, will sit at a public PC)
 
-    unset v_file v_dir
-    v_file=$__RC_OS__/upk.tar.gz.gpg 
-    v_dir=$__RC_OS__/upk
+    unset v_file  # If file exists it is this one
+          v_file=$__RC_OS__/upk.tar.gz.gpg 
+
+    unset v_dir   # If directory exists it is this one
+          v_dir=$__RC_OS__/upk
 
     if [[ -f $v_file ]]; then
-      echo "File detected. Going to decrypt next. Proceed? (uDev)"
+      f_talk; read -p "File detected. Going to decrypt next. Proceed? (uDev) "; echo
+      v_arg_input="$v_file"
       #f_symmetric_decrypt
       #Confirm escape code 0 && Directory exists
       #Remove original encrypted file
@@ -1444,7 +1462,8 @@ elif [ $1 == "upk" ]; then
     fi
 
     if [[ -d $v_dir ]]; then
-      echo "Folder detected. Going to encrypt next. Proceed? (uDev)"
+      f_talk; read -p "Folder detected. Going to encrypt next. Proceed? (uDev) "; echo
+      v_arg_input="$v_dir"
       #Compress to directory
       #f_symmetric_encrypt
     fi
@@ -1453,25 +1472,42 @@ elif [ $1 == "upkd" ]; then
     # Act on "switch" and "switch back" for a specific folder
     # Actions for upk-Dv (private repository, will sit at a public PC)
 
-    unset v_file v_dir
-    v_file=$__RC_OS__/upk-Dv.tar.gz.gpg 
-    v_dir=$__RC_OS__/upk-Dv
+    # If file exists it takes these steps 1,2,3. And if directory exists it tekes thses steps 3,2,1
+      unset v_switch_stp_1  v_switch_stp_2  v_switch_stp_3  
+
+      v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
+      v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
+      v_switch_stp_3=$__RC_OS__/upk-Dv
 
     if [[ -f $v_file ]]; then
-      echo "File detected. Going to decrypt next. Proceed? (uDev)"
-      #f_symmetric_decrypt
-      #Decompress from directory
+      # switch from Encrypted to Decrypted
+
+      v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
+      v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
+      v_switch_stp_3=$__RC_OS__/upk-Dv
+
+      f_talk; read -p "File detected. Going to decrypt next. Proceed? (uDev) "; echo
+
+      # Step 1: Decryption  (Uses v_switch_stp_1 and renames to v_switch_stp_2)
+        v_arg_input="$v_switch_stp_1"
+        f_symmetric_decrypt && echo "hit: decrypted correct" && f_anyC
+
+      # Step 2: Decompression (Uses v_switch_stp_2 and renames to v_switch_stp_3)
+        v_arg_out_2="upk-Dv"
+        #Decompress from directory
     fi
 
     if [[ -d $v_dir ]]; then
-      echo "Folder detected. Going to encrypt next. Proceed? (uDev)"
+      # switch from Decrypted to Encrypted 
+      f_talk; read -p "Folder detected. Going to encrypt next. Proceed? (uDev) "; echo
+      v_arg_input="$v_dir"
       #Compress to directory
       #f_symmetric_encrypt
     fi
 
 elif [ $1 == "crack" ] || [ $1 == "bruteforce-crack" ]; then
    # Developing a tool to test cracking delays (simetric with passphrase)"
-   f_talk; echo "uDev: Bruteforce attack on symmetric"
+   f_talk; echo "uDev: Bruteforce attack on symmetric";
 
 elif [[ $1 == "f" ]] || [ $1 == "fzf" ] || [ $1 == "force-fzf" ]; then
    # Opens main menu in fzf mode

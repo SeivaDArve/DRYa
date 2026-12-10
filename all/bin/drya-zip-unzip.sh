@@ -192,7 +192,7 @@ function f_test_existent_compression_dependencies {
                )
 
    f_talk; echo "A verificar existencia de softwares no sistema..."
-           echo " > Ferramentas de compactacao:"
+           echo " > Ferramentas de compactacao (Zip|Unzip):"
            echo 
 
    # Loop pelos comandos
@@ -223,14 +223,14 @@ function f_test_existent_compression_dependencies {
                v_var2="$cmd"
                v_var3="[   encontrado   ]" 
                v_var4="em: $(command -v "$cmd")"
-               printf "%-${v_col1}s %-${v_col2}s %-${v_col3}s %-${v_col4}s\n" "$v_var1" "$v_var2" "$v_var3" "$v_var4"
+               printf " %-${v_col1}s %-${v_col2}s %-${v_col3}s %-${v_col4}s\n" "$v_var1" "$v_var2" "$v_var3" "$v_var4"
 
             else
                v_var1="$v_DR ($n)"
                v_var2="$cmd"
                v_var3="[ não encontrado ]"
                v_var4="instalar: \`sudo apt install $cmd\`"
-               printf "%-${v_col1}s %-${v_col2}s %-${v_col3}s %-${v_col4}s\n" "$v_var1" "$v_var2" "$v_var3" "$v_var4"
+               printf " %-${v_col1}s %-${v_col2}s %-${v_col3}s %-${v_col4}s\n" "$v_var1" "$v_var2" "$v_var3" "$v_var4"
             fi
       done
 }
@@ -530,6 +530,7 @@ function f_decompac {
 if [[ -z $* ]]; then
 
    # Test existence of all the software that allow the different types of compressions|decompressons
+      f_greet
       f_test_existent_compression_dependencies 
       echo
 
