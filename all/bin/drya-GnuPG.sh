@@ -999,6 +999,36 @@ function f_GnuPG_main_menu {
 
 }
 
+function f_test_and_validate_compression_integrity_tar_gz {
+   # os comandos são apenas de leitura e não modificam o ficheiro .tar.gz, nem extraem o seu conteúdo.   
+
+   f_header
+   f_ls
+
+   if [[ -z $v_infile ]]; then
+      f_talk; echo "Ficheiro a testar se é valido '.tar.gz': "
+      unset v_infile
+      read    -erp " > " v_infile
+   fi
+
+
+   if [[ -f "$v_infile" ]]; then
+      echo " > Ficheiro encontrado ($v_infile)."
+      echo
+
+      f_talk; echo "Resultado"
+
+      if tar -tzf "$v_infile" > /dev/null 2>&1; then
+         echo -n " "; f_DG; echo "Ficheiro introduzido: é TAR.GZ válido"
+      else
+         echo -n " "; f_DR; echo "Ficheiro introduzido: nao é TAR.GZ válido"
+      fi
+
+   else
+      echo " > Ficheiro não encontrado ($v_infile)"
+   fi
+}
+
 function f_main_menu_text {
    echo " | opc  | fx (all with info, except if \$1 is 'v')"
    echo ' | Arg  | Descricao da fx (+ info  || `v` for no info)'
@@ -1038,6 +1068,7 @@ function f_main_menu_text {
    echo " |  11  | Assinaturas > Verificar assinatura"
    echo " |  16  | Mostrar fingerprints (Testar chaves e seus donos)"
    f_hline
+   echo " |  33  | Test Valid/Invalid .tar.gz"
    echo " |  22  | Compress     (zip) "
    echo " |  23  | Decompress   (unzip) "
    echo ' |  24  | Dependencias (uDev: `D iu dp`)'
@@ -1468,6 +1499,27 @@ elif [ $1 == "upkd" ]; then
       #Compress to directory
       #f_symmetric_encrypt
     fi
+
+
+
+
+
+
+
+elif [ $1 == "test-TAR-GZ-integrity" ] || [ $1 == "33" ]; then
+
+
+   if [ -z $2 ]; then
+      f_test_and_validate_compression_integrity_tar_gz
+
+   else
+      for i in $@
+      do
+         v_infile=$i
+         read -p "$v_infile"
+         f_test_and_validate_compression_integrity_tar_gz
+      done
+   fi
 
 elif [ $1 == "crack" ] || [ $1 == "bruteforce-crack" ]; then
    # Developing a tool to test cracking delays (simetric with passphrase)"
