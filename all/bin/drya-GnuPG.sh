@@ -1469,41 +1469,110 @@ elif [ $1 == "upk" ]; then
     fi
 
 elif [ $1 == "upkd" ]; then
-    # Act on "switch" and "switch back" for a specific folder
-    # Actions for upk-Dv (private repository, will sit at a public PC)
+   # Act on "switch" and "switch back" for a specific folder; Switch from Decrypted to Encrypted and vice-versa
+   # This one is specific to $__RC_OS__/upk-Dv (private repository, will sit at a public PC)
 
-    # If file exists it takes these steps 1,2,3. And if directory exists it tekes thses steps 3,2,1
+   # If file exists it takes these steps 1,2,3. And if directory exists it tekes thses steps 3,2,1
       unset v_switch_stp_1  v_switch_stp_2  v_switch_stp_3  
 
-      v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
-      v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
-      v_switch_stp_3=$__RC_OS__/upk-Dv
+   v_wallet_file="$v_pin"  # Variable exported to `printenv` as a fake but usefull pin
 
-    if [[ -f $v_file ]]; then
-      # switch from Encrypted to Decrypted
+   v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
+   v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
+   v_switch_stp_3=$__RC_OS__/upk-Dv
 
-      v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
-      v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
-      v_switch_stp_3=$__RC_OS__/upk-Dv
+   if [[ -f $v_switch_stp_1 ]]; then
+      # If file does exist, switch from Encrypted to Decrypted
 
-      f_talk; read -p "File detected. Going to decrypt next. Proceed? (uDev) "; echo
+      # Verbose Title
+         f_talk; read -p "File detected. Going to decrypt next. Proceed? (uDev) "; echo
 
       # Step 1: Decryption  (Uses v_switch_stp_1 and renames to v_switch_stp_2)
         v_arg_input="$v_switch_stp_1"
-        f_symmetric_decrypt && echo "hit: decrypted correct" && f_anyC
+        v_arg_output="$v_switch_stp_2"
+        f_symmetric_decrypt && v_code=$? 
+      
+         # Testing 'exit state code' to see if previous step was sucessfull or not
+            # Part 1: Good decryption? 
+               [[ $v_code == "0" ]] && echo "hit: decrypted successfull"   && f_anyC
+               [[ $v_code == "1" ]] && echo "hit: decrypted unsuccessfull" && f_anyC
 
+            # Part 2: Test existence of valid Compacted Directory
+               # uDev:
+
+            # Part 3: If both previous steps were successfull, remove the original encrypted file
+               # uDev:
+              
       # Step 2: Decompression (Uses v_switch_stp_2 and renames to v_switch_stp_3)
-        v_arg_out_2="upk-Dv"
-        #Decompress from directory
-    fi
+        v_arg_input="$v_switch_stp_2"
+        v_arg_output="$v_switch_stp_3"  # Variable name to feed the function of Decompression and bypass input name manually interactivelly
+        echo "#Decompress from directory"
 
-    if [[ -d $v_dir ]]; then
-      # switch from Decrypted to Encrypted 
-      f_talk; read -p "Folder detected. Going to encrypt next. Proceed? (uDev) "; echo
-      v_arg_input="$v_dir"
-      #Compress to directory
-      #f_symmetric_encrypt
-    fi
+         # Testing 'exit state code' to see if previous step was sucessfull or not
+            # Part 1: Good decompression? 
+               [[ $v_code == "0" ]] && echo "Decompression successfull"   && f_anyC
+               [[ $v_code == "1" ]] && echo "Decompression unsuccessfull" && f_anyC
+
+            # Part 2: Test existence of valid Compacted Directory
+               # uDev:
+
+            # Part 3: If both previous steps were successfull, remove the original encrypted file
+               # uDev:
+               
+   elif [[ -f $v_switch_stp_2 ]]; then
+      # If the file is not found, but .tar.gz exists
+      # uDev: add steps to come out THIS MIDDLE STAGE
+      echo "An half step was found"
+      f_anyC
+
+   else
+      # If file does not exist, it is either a directory or inexistent
+      
+      if [[ -d $v_switch_stp_3 ]]; then
+         # If directory exists, switch from compressed to decompressed
+
+         # Verbose Title
+            f_talk; read -p "Folder detected. Going to encrypt next. Proceed? (uDev) "; echo
+
+         # Step 1: Compression (Uses v_switch_stp_3 and renames to v_switch_stp_2)
+            v_arg_input="$v_switch_stp_1"
+            v_arg_output="$v_switch_stp_2"
+            #Compress to directory
+       
+            # testing 'exit state code' to see if previous step was sucessfull or not
+               # part 1: good compression? 
+                  [[ $v_code == "0" ]] && echo "compression successfull"   && f_anyc
+                  [[ $v_code == "1" ]] && echo "compression unsuccessfull" && f_anyc
+
+               # part 2: test existence of valid compacted directory
+                  # udev:
+
+               # part 3: if both previous steps were successfull, remove the original encrypted file
+                  # udev:
+                  
+         # Step 2: Encryption (Uses v_switch_stp_2 and renames to v_switch_stp_1)
+            v_arg_input="$v_switch_stp_2"
+            v_arg_output="$v_switch_stp_1"
+            echo "#f_symmetric_encrypt"
+            #f_symmetric_encrypt
+         
+            # testing 'exit state code' to see if previous step was sucessfull or not
+               # part 1: good encryption? 
+                  [[ $v_code == "0" ]] && echo "Encryption successfull"   && f_anyc
+                  [[ $v_code == "1" ]] && echo "Encryption unsuccessfull" && f_anyc
+
+               # part 2: test existence of valid compacted directory
+                  # udev:
+
+               # part 3: if both previous steps were successfull, remove the original encrypted file
+                  # udev:
+                  
+      else
+         # If file is non-existent, search $__dryaHOOKS__ to see if we clone repository: upk-Dv
+         f_talk; echo "File do not exist"
+                 echo " > uDev: search \$__dryaHOOKS__ to see repo:upk-Dv is automatically cloned"
+      fi
+   fi
 
 elif [ $1 == "crack" ] || [ $1 == "bruteforce-crack" ]; then
    # Developing a tool to test cracking delays (simetric with passphrase)"
@@ -1522,5 +1591,4 @@ elif [ $1 == "q" ] || [ $1 == "Q" ]; then
 
 else
    f_talk; echo "Opcao desconhecida"
-
 fi
