@@ -285,23 +285,40 @@ function f_symmetric_encrypt__part_01_ask_input_file_interactively {
 
    # uDev: Se em vez de um ficheiro for encontrada uma pasta, neste passo pergunta se quer compactar
 
-   f_talk; echo "Ficheiro a encriptar: "
-   read -erp " > " v_infile
-   [[ ! -f "$v_infile" ]] && echo " > Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
-                             echo
+  if [[ -n $v_arg_input ]]; then
+    # Avoid Interactivelly asking for inputi file because we already previouslly knew what file we want
+    # Variable $v_arg_input (given previouslly by other scripts) will assume the name $v_infile for this function to continue
+    v_infile=$v_arg_input
+
+  else
+    # Prompt interactive file input $v_infile
+    f_talk; echo "Ficheiro a encriptar: "
+    read -erp " > " v_infile
+    [[ ! -f "$v_infile" ]] && echo " > Ficheiro não existe." && return  # uDev: Quando o ficheiro nao existe, sugerir comprimir primeiro
+                              echo
+  fi
 }
 
 function f_symmetric_encrypt__part_02_rename_output_file_if_needed {
    # Asking if the user wants to rename the output file
-   f_talk; echo "Novo nome do ficheiro de saída: "
-           echo " > Default: $v_infile.gpg" 
-   read    -erp " > " v_outfile
-           echo
 
-   # Confirm if user wrote the extentions or not ( .tar.gz.gpg )
-      # uDev
+  if [[ -n $v_arg_output ]]; then
+    # Avoid Interactivelly asking for output file because we already previouslly knew what file we want
+    # Variable $v_arg_output (given previouslly by other scripts) will assume the name $v_outfile for this function to continue
+    v_outfile=$v_arg_output
 
-   v_outfile=${v_outfile:-"${v_infile}.gpg"}
+  else
+    # Prompt interactive file output $v_outfile
+    f_talk; echo "Novo nome do ficheiro de saída: "
+            echo " > Default: $v_infile.gpg" 
+    read    -erp " > " v_outfile
+            echo
+
+    # Confirm if user wrote the extentions or not ( .tar.gz.gpg )
+       # uDev
+
+    v_outfile=${v_outfile:-"${v_infile}.gpg"}
+  fi
 }
 
 function f_symmetric_encrypt__part_03_takeAction_encrypting {
@@ -314,7 +331,7 @@ function f_symmetric_encrypt__part_03_takeAction_encrypting {
          --symmetric             \
          --cipher-algo AES256    \
          --output "$v_outfile"   \
-         "$v_infile"             \
+                  "$v_infile"    \
          && echo " > Encription with passphrase to $v_outfile" \
          || echo " > Encryption not successfull"
 }
@@ -381,13 +398,20 @@ function f_symmetric_decrypt__part_01_ask_input_file {
 function f_symmetric_decrypt__part_02_rename_output_file_if_needed {
   # Renaming output result of decrypted content
 
-  f_talk; echo "Novo nome do ficheiro de saída: "
-          echo " > Default: $v_infile.gpg" 
-  read    -erp " > " v_outfile
+  if [[ -n $v_arg_output ]]; then
+    # Avoid Interactivelly asking for output file because we already previouslly knew what file we want
+    # Variable $v_arg_output (given previouslly by other scripts) will assume the name $v_outfile for this function to continue
+    v_outfile=$v_arg_output
+
+  else
+    # Prompt interactive file output $v_outfile
+    f_talk; echo "Novo nome do ficheiro de saída: "
+            echo " > Default: $v_infile.gpg" 
+    read    -erp " > " v_outfile
+  fi
 
    # Confirm if user removed the extentions or not ( .tar.gz.gpg )
       # uDev
-  
 }
 
 function f_symmetric_decrypt__part_03_takeAction_encrypting {
@@ -403,9 +427,9 @@ function f_symmetric_decrypt__part_03_takeAction_encrypting {
             echo 
 
     $GPG -o $v_outfile  \
-          -d $v_infile   \
-          && echo " > Decryption Sucessfull"  \
-          || echo " > Decryption not successfull"
+         -d $v_infile   \
+         && echo " > Decryption Sucessfull"    \
+         || echo " > Decryption not successfull"
   fi
 }
 
@@ -424,6 +448,7 @@ function f_symmetric_decrypt {
    # List storage
       f_ls
 
+    read -p "Debug: $v_arg_input : $v_arg_output"
    # Input file interactivelly (for decryption)
       f_symmetric_decrypt__part_01_ask_input_file 
 
@@ -1014,6 +1039,55 @@ function f_GnuPG_main_menu {
 
 }
 
+function f_test_on__switch_upkd_step1_from_Encrypted_to_Tar {
+  # Testing 'exit state code' to see if previous step was sucessfull or not
+    # Part 1: Good decryption? 
+        [[ $v_code == "0" ]] && echo "hit: decrypted successfull"   && f_anyC
+        [[ $v_code == "1" ]] && echo "hit: decrypted unsuccessfull" && f_anyC
+
+    # Part 2: Test existence of valid Compacted Directory
+        # uDev:
+
+    # Part 3: If both previous steps were successfull, remove the original encrypted file
+        # uDev:
+}
+function f_test_on__switch_upkd_step2_from_Tar_to_Decrypted {
+# Testing 'exit state code' to see if previous step was sucessfull or not
+    # Part 1: Good decompression? 
+      [[ $v_code == "0" ]] && echo "Decompression successfull"   && f_anyC
+      [[ $v_code == "1" ]] && echo "Decompression unsuccessfull" && f_anyC
+
+    # Part 2: Test existence of valid Compacted Directory
+      # uDev:
+
+    # Part 3: If both previous steps were successfull, remove the original encrypted file
+      # uDev:
+}
+function f_test_on__switch_upkd_step3_from_Decrypted_to_Tar {
+  # testing 'exit state code' to see if previous step was sucessfull or not
+    # part 1: good compression? 
+        [[ $v_code == "0" ]] && echo "compression successfull"   && f_anyc
+        [[ $v_code == "1" ]] && echo "compression unsuccessfull" && f_anyc
+
+    # part 2: test existence of valid compacted directory
+        # udev:
+
+    # part 3: if both previous steps were successfull, remove the original encrypted file
+        # udev:
+}
+function f_test_on__switch_upkd_step4_from_Tar_to_Encrypted {
+  # testing 'exit state code' to see if previous step was sucessfull or not
+    # part 1: good encryption? 
+        [[ $v_code == "0" ]] && echo "Encryption successfull"   && f_anyc
+        [[ $v_code == "1" ]] && echo "Encryption unsuccessfull" && f_anyc
+
+    # part 2: test existence of valid compacted directory
+        # udev:
+
+    # part 3: if both previous steps were successfull, remove the original encrypted file
+        # udev:
+}
+
 function f_main_menu_text {
    echo " | opc  | fx (all with info, except if \$1 is 'v')"
    echo ' | Arg  | Descricao da fx (+ info  || `v` for no info)'
@@ -1475,11 +1549,13 @@ elif [ $1 == "upkd" ]; then
    # If file exists it takes these steps 1,2,3. And if directory exists it tekes thses steps 3,2,1
       unset v_switch_stp_1  v_switch_stp_2  v_switch_stp_3  
 
-   v_wallet_file="$v_pin"  # Variable exported to `printenv` as a fake but usefull pin
+   # Taking IN either a file with passwords or a variable with one password
+      v_wallet_file="$v_pin"  # Variable exported to `printenv` as a fake but usefull pin
 
-   v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
-   v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
-   v_switch_stp_3=$__RC_OS__/upk-Dv
+   # Variable names for all the stages of this switch forwards and switch back
+      v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
+      v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
+      v_switch_stp_3=$__RC_OS__/upk-Dv
 
    if [[ -f $v_switch_stp_1 ]]; then
       # If file does exist, switch from Encrypted to Decrypted
@@ -1488,42 +1564,29 @@ elif [ $1 == "upkd" ]; then
          f_talk; read -p "File detected. Going to decrypt next. Proceed? (uDev) "; echo
 
       # Step 1: Decryption  (Uses v_switch_stp_1 and renames to v_switch_stp_2)
-        v_arg_input="$v_switch_stp_1"
+        f_talk && echo "Step 1: Decrypt"; f_anyC
+         v_arg_input="$v_switch_stp_1"
         v_arg_output="$v_switch_stp_2"
-        f_symmetric_decrypt && v_code=$? 
-      
-         # Testing 'exit state code' to see if previous step was sucessfull or not
-            # Part 1: Good decryption? 
-               [[ $v_code == "0" ]] && echo "hit: decrypted successfull"   && f_anyC
-               [[ $v_code == "1" ]] && echo "hit: decrypted unsuccessfull" && f_anyC
-
-            # Part 2: Test existence of valid Compacted Directory
-               # uDev:
-
-            # Part 3: If both previous steps were successfull, remove the original encrypted file
-               # uDev:
+        f_symmetric_decrypt # && v_code=$? 
+        #f_test_on__switch_upkd_step1_from_Encrypted_to_Tar
               
       # Step 2: Decompression (Uses v_switch_stp_2 and renames to v_switch_stp_3)
-        v_arg_input="$v_switch_stp_2"
+        f_talk && echo "Step 2: Decompress"; f_anyC
+         v_arg_input="$v_switch_stp_2"
         v_arg_output="$v_switch_stp_3"  # Variable name to feed the function of Decompression and bypass input name manually interactivelly
-        echo "#Decompress from directory"
-
-         # Testing 'exit state code' to see if previous step was sucessfull or not
-            # Part 1: Good decompression? 
-               [[ $v_code == "0" ]] && echo "Decompression successfull"   && f_anyC
-               [[ $v_code == "1" ]] && echo "Decompression unsuccessfull" && f_anyC
-
-            # Part 2: Test existence of valid Compacted Directory
-               # uDev:
-
-            # Part 3: If both previous steps were successfull, remove the original encrypted file
-               # uDev:
+        bash $v_script_zp decompac $v_switch_stp_2 # && v_code=$? 
+        #f_test_on__switch_upkd_step2_from_Tar_to_Decrypted
                
    elif [[ -f $v_switch_stp_2 ]]; then
       # If the file is not found, but .tar.gz exists
-      # uDev: add steps to come out THIS MIDDLE STAGE
-      echo "An half step was found"
-      f_anyC
+
+      # Verbose Title
+        f_talk; echo "Compressin found (the unfinished middle step). "
+
+      # Asking the user which direction to go (forwards to encryption or decryption)
+        echo "Next? Decrypt or Encrypt? (uDev) "
+        f_anyC
+        # uDev: add steps to come out THIS MIDDLE STAGE
 
    else
       # If file does not exist, it is either a directory or inexistent
@@ -1534,44 +1597,23 @@ elif [ $1 == "upkd" ]; then
          # Verbose Title
             f_talk; read -p "Folder detected. Going to encrypt next. Proceed? (uDev) "; echo
 
-         # Step 1: Compression (Uses v_switch_stp_3 and renames to v_switch_stp_2)
-            v_arg_input="$v_switch_stp_1"
+         # Step 3: Compression (Uses v_switch_stp_3 and renames to v_switch_stp_2)
+            f_talk && echo "Step 3: Compress"; f_anyC
+             v_arg_input="$v_switch_stp_1"
             v_arg_output="$v_switch_stp_2"
-            #<Compress to directory>
-            #<Compress> && v_code=$? 
-       
-            # testing 'exit state code' to see if previous step was sucessfull or not
-               # part 1: good compression? 
-                  [[ $v_code == "0" ]] && echo "compression successfull"   && f_anyc
-                  [[ $v_code == "1" ]] && echo "compression unsuccessfull" && f_anyc
-
-               # part 2: test existence of valid compacted directory
-                  # udev:
-
-               # part 3: if both previous steps were successfull, remove the original encrypted file
-                  # udev:
+            bash $v_script_zp compac $v_switch_stp_1 # && v_code=$? 
+            #f_test_on__switch_upkd_step3_from_Decrypted_to_Tar
                   
-         # Step 2: Encryption (Uses v_switch_stp_2 and renames to v_switch_stp_1)
-            v_arg_input="$v_switch_stp_2"
+         # Step 4: Encryption (Uses v_switch_stp_2 and renames to v_switch_stp_1)
+            f_talk && echo "Step 4: Encrypt"; f_anyC
+             v_arg_input="$v_switch_stp_2"
             v_arg_output="$v_switch_stp_1"
-            echo "#f_symmetric_encrypt"
-            #f_symmetric_encrypt
-            #<encrypt> && v_code=$? 
-         
-            # testing 'exit state code' to see if previous step was sucessfull or not
-               # part 1: good encryption? 
-                  [[ $v_code == "0" ]] && echo "Encryption successfull"   && f_anyc
-                  [[ $v_code == "1" ]] && echo "Encryption unsuccessfull" && f_anyc
-
-               # part 2: test existence of valid compacted directory
-                  # udev:
-
-               # part 3: if both previous steps were successfull, remove the original encrypted file
-                  # udev:
+            f_symmetric_encrypt # && v_code=$? 
+            #f_test_on__switch_upkd_step4_from_Tar_to_Encrypted
                   
       else
          # If file is non-existent, search $__dryaHOOKS__ to see if we clone repository: upk-Dv
-         f_talk; echo "File do not exist"
+         f_talk; echo "File does not exist"
                  echo " > uDev: search \$__dryaHOOKS__ to see repo:upk-Dv is automatically cloned"
       fi
    fi

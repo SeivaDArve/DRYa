@@ -318,7 +318,7 @@ function f_compac {
    #     f_help_how_to_manually_compac_with_tar_gz
 
    f_greet
-   f_talk; echo "Comprimir"   
+   f_talk; echo "Comprimir"
    f_hzl
 
    # Test existence of all the software that allow the different types of compressions|decompressons
