@@ -1546,47 +1546,56 @@ elif [ $1 == "upkd" ]; then
    # Act on "switch" and "switch back" for a specific folder; Switch from Decrypted to Encrypted and vice-versa
    # This one is specific to $__RC_OS__/upk-Dv (private repository, will sit at a public PC)
 
-   # If file exists it takes these steps 1,2,3. And if directory exists it tekes thses steps 3,2,1
-      unset v_switch_stp_1  v_switch_stp_2  v_switch_stp_3  
+   # Variables 
+      # Name of this action
+         v_action="upkd"
 
-   # Taking IN either a file with passwords or a variable with one password
-      v_wallet_file="$v_pin"  # Variable exported to `printenv` as a fake but usefull pin
+      # Preference in compression method
+         v_method="tar-gz"
 
-   # Variable names for all the stages of this switch forwards and switch back
-      v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
-      v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
-      v_switch_stp_3=$__RC_OS__/upk-Dv
+      # If file exists it takes these steps 1,2,3. And if directory exists it tekes thses steps 3,2,1
+         unset v_switch_stp_1  v_switch_stp_2  v_switch_stp_3  
+
+      # Taking IN either a file with passwords or a variable with one password
+         v_wallet_file="$v_pin"  # Variable exported to `printenv` as a fake but usefull pin
+
+      # Variable names for all the stages of this switch forwards and switch back
+         v_switch_stp_1=$__RC_OS__/upk-Dv.tar.gz.gpg 
+         v_switch_stp_2=$__RC_OS__/upk-Dv.tar.gz
+         v_switch_stp_3=$__RC_OS__/upk-Dv
 
    if [[ -f $v_switch_stp_1 ]]; then
       # If file does exist, switch from Encrypted to Decrypted
 
       # Verbose Title
-         f_talk; read -p "File detected. Going to decrypt next. Proceed? (uDev) "; echo
+         f_header
+         f_greet
+         f_talk; echo    "File '$v_action' detected."
+                 read -p " > Going to decrypt next. Proceed? "; echo
 
       # Step 1: Decryption  (Uses v_switch_stp_1 and renames to v_switch_stp_2)
-        f_talk && echo "Step 1: Decrypt"; f_anyC
+        f_talk && echo "Step 1: Decrypt"; f_anyC; echo
          v_arg_input="$v_switch_stp_1"
         v_arg_output="$v_switch_stp_2"
         f_symmetric_decrypt # && v_code=$? 
         #f_test_on__switch_upkd_step1_from_Encrypted_to_Tar
               
       # Step 2: Decompression (Uses v_switch_stp_2 and renames to v_switch_stp_3)
-        f_talk && echo "Step 2: Decompress"; f_anyC
+        f_talk && echo "Step 2: Decompress"; f_anyC; echo
          v_arg_input="$v_switch_stp_2"
         v_arg_output="$v_switch_stp_3"  # Variable name to feed the function of Decompression and bypass input name manually interactivelly
-        bash $v_script_zp decompac $v_switch_stp_2 # && v_code=$? 
+        bash $v_script_zp upkd decompac $v_method $v_switch_stp_1 $v_switch_stp_2 # && v_code=$? 
         #f_test_on__switch_upkd_step2_from_Tar_to_Decrypted
                
    elif [[ -f $v_switch_stp_2 ]]; then
       # If the file is not found, but .tar.gz exists
 
       # Verbose Title
-        f_talk; echo "Compressin found (the unfinished middle step). "
+         f_talk; echo    "Compression about '$v_action' detected."
+                 read -p " > Encrypt or Decrypt next? "; echo
 
-      # Asking the user which direction to go (forwards to encryption or decryption)
-        echo "Next? Decrypt or Encrypt? (uDev) "
-        f_anyC
-        # uDev: add steps to come out THIS MIDDLE STAGE
+
+      # uDev: add steps to come out THIS MIDDLE STAGE
 
    else
       # If file does not exist, it is either a directory or inexistent
@@ -1595,17 +1604,19 @@ elif [ $1 == "upkd" ]; then
          # If directory exists, switch from compressed to decompressed
 
          # Verbose Title
-            f_talk; read -p "Folder detected. Going to encrypt next. Proceed? (uDev) "; echo
+            f_header
+            f_talk; echo    "Folder '$v_action' detected."
+                    read -p " > Going to encrypt next. Proceed? "; echo
 
          # Step 3: Compression (Uses v_switch_stp_3 and renames to v_switch_stp_2)
-            f_talk && echo "Step 3: Compress"; f_anyC
+            f_talk && echo "Step 3: Compress"; f_anyC; echo
              v_arg_input="$v_switch_stp_1"
             v_arg_output="$v_switch_stp_2"
-            bash $v_script_zp compac $v_switch_stp_1 # && v_code=$? 
+            bash $v_script_zp upkd compac $v_method $v_switch_stp_1 $v_switch_stp_2 # && v_code=$? 
             #f_test_on__switch_upkd_step3_from_Decrypted_to_Tar
                   
          # Step 4: Encryption (Uses v_switch_stp_2 and renames to v_switch_stp_1)
-            f_talk && echo "Step 4: Encrypt"; f_anyC
+            f_talk && echo "Step 4: Encrypt"; f_anyC; echo
              v_arg_input="$v_switch_stp_2"
             v_arg_output="$v_switch_stp_1"
             f_symmetric_encrypt # && v_code=$? 

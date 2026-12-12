@@ -235,6 +235,19 @@ function f_test_existent_compression_dependencies {
       done
 }
 
+function f_choose_compression_method_interactively {
+   f_hzl
+   f_talk; echo "Escolha qual formato para 'Compactar'"
+           echo "         (dependencias serao instaladas)"
+           echo "         (default: \`1\` \`tar.gz\`)"
+   read -p      " > " v_formt
+
+   # Se nada for introduzido no `read`, pre-definir a a variavel com um valor fixo
+      v_formt=${v_formt:-"tar"}  
+
+   echo " > Selecionado: $v_formt (outros formatos: uDev)"
+}
+
 function f_ls {
    # Usa simplesmente o comando `ls` para facilitar o autocomplete nos momentos em que algum menu pede um nome de um ficheiro de entrada
 
@@ -315,26 +328,21 @@ function f_compac {
    # tar é o nome do pacote a instalar (`sudo apt install tar gzip`)
 
    # Info: How to manually compact with 'tar' and 'gzip'
-   #     f_help_how_to_manually_compac_with_tar_gz
+   #       f_help_how_to_manually_compac_with_tar_gz
 
-   f_greet
-   f_talk; echo "Comprimir"
-   f_hzl
+   # Verbose Title
+      f_greet
+      f_talk; echo "Comprimir"
+      f_hzl
 
-   # Test existence of all the software that allow the different types of compressions|decompressons
+   # Test existence of all the software that allows the different types of compressions|decompressons
+
+      # If a method of compression was already choosen before this script runs, then only test the existence only of that compression software
+      [[ -n $v_method ]] && read -p "choosen compression method is $v_method"
       f_test_existent_compression_dependencies 
 
    # Escolha do formato
-      f_hzl
-      f_talk; echo "Escolha qual formato para 'Compactar'"
-              echo "         (dependencias serao instaladas)"
-              echo "         (default: \`1\` \`tar.gz\`)"
-      read -p      " > " v_formt
-
-      # Se nada for introduzido no `read`, pre-definir a a variavel com um valor fixo
-         v_formt=${v_formt:-"tar"}  
-
-      echo " > Selecionado: $v_formt (outros formatos: uDev)"
+      f_choose_compression_method_interactively
 
    # Testar se 'tar' existe no sistema. Instalar se nao existir
       f_test_dependency_existence__tar
@@ -550,6 +558,26 @@ elif [ $1 == "test-dp" ] || [ $1 == "test-dependencies" ]; then
    # Testar se as dependencias para zipara + deszipar existem e estao instaladas
 
    f_test_existent_compression_dependencies 
+
+elif [ $1 == "upkd" ]; then
+   # uDev: using [ $1 == "upkd" ] because this script does not have a getopts parser yet to input variable $v_method --method=<method-of-compression> and others
+   #
+   #     so: the input order of arguments are:
+   #     
+   #     $1: upkd (where `shift` is used to remove it)
+   #     $2: compac|decompac
+   #     $3: method of compression interactive|"tar-gz"
+   #     $4: Input name
+   #     $5: Output name
+   #
+   v_task=$2
+   v_method=$3
+   v_input=$4
+   v_output=$5
+
+   f_talk; echo "helping in manipulationg of 'upkd' "
+           echo " > Positional args: $v_task $v_method $v_input $v_output"
+   f_anyC
 
 elif [ $1 == "compac" ] || [ $1 == "zip" ]; then
 
