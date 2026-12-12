@@ -1989,7 +1989,7 @@ function f_dot_files_list_available {
          "emacs:init.el"               \
          "emacs:lib"                   \
          "emacs:lib:upk"               \
-         "emacs:lib:omniLOG"          \
+         "emacs:lib:omniLOG"           \
          ".gitconfig"                  \
          "xrandr"                      \
          "keyboard:layout"             \
@@ -3528,7 +3528,8 @@ function f_dryaGETOPTS_parse_prompt {
 #f_tst 
 
 # DRYa-getopts with parser here (before de positional arguments $1 $2 $3)
-   f_dryaGETOPTS_parse_prompt
+   #f_dryaGETOPTS_parse_prompt  # Filter all arguments given by the prompt that can be parsed 
+   #set -- "${positional[@]}"   # Set the remaing arguments as correct positions $1 $2 $3
 
 if [ -z "$*" ]; then    # dee:elif-tree
    # Do something if no argument is given at the CLI prompt when this script|file|bash is executed

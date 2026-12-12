@@ -126,12 +126,8 @@ function f_parse_args {
       output=""
       positional=()
 
-
-
    # SPECIAL CASES
       f_parse_special_cases "$@" || return
-
-
 
    # MAIN LOOP
       local initial_argc=$#
@@ -139,33 +135,34 @@ function f_parse_args {
       while [[ $# -gt 0 ]]; do
 
          # LONG OPTIONS
-         f_parse_long_arguments "$@" && {
-            shift "$v_shift"
-            continue
-         }
+            f_parse_long_arguments "$@" && {
+               shift "$v_shift"
+               continue
+            }
 
          # SHORT OPTIONS
-         f_parse_short_arguments "$@" && {
-            shift "$v_shift"
-            continue
-         }
+            f_parse_short_arguments "$@" && {
+               shift "$v_shift"
+               continue
+            }
 
          # END OF OPTIONS
-         if [[ "$1" == "--" ]]; then
-            # Exemplos uteis: `mkdir -- --teste`
-            #                 `cd -- --teste`
+            if [[ "$1" == "--" ]]; then
+               # Exemplos uteis: `mkdir -- --teste`
+               #                 `cd -- --teste`
 
-            shift
-            break
-         fi
+               shift
+               break
+            fi
 
          # POSITIONAL
-         positional+=("$1")
-         shift
+            positional+=("$1")
+            shift
+
+            # Nota: este array está a guardar todos os argumentos que o parser nao detetou. Guarda-os por ordem $1 $2 $3.
+            #       No fim para que eles sejam uteis a um bloco de texto 'if then else fi' precisamos de os colocar novamente como argumentos `set -- "${positional[@]}"`
 
       done
-
-
 
    # OUTPUT
       [[ $verbose == "true" ]] && f_parser_output 
@@ -250,60 +247,58 @@ function f_parse_long_arguments {
    v_shift=0
 
    # FLAGS
+      if [[ "$1" == "--verbose" ]]; then
+         verbose=false
+         v_shift=1
+         return 0
+      fi
 
-   if [[ "$1" == "--verbose" ]]; then
-      verbose=false
-      v_shift=1
-      return 0
-   fi
-
-   if [[ "$1" == "--force" ]]; then
-      force=true
-      v_shift=1
-      return 0
-   fi
+      if [[ "$1" == "--force" ]]; then
+         force=true
+         v_shift=1
+         return 0
+      fi
 
    # INLINE
+      if [[ "$1" == --input=* ]]; then
+         v_input="${1#*=}"
+         v_shift=1
+         return 0
+      fi
 
-   if [[ "$1" == --input=* ]]; then
-      v_input="${1#*=}"
-      v_shift=1
-      return 0
-   fi
-
-   if [[ "$1" == --output=* ]]; then
-      output="${1#*=}"
-      v_shift=1
-      return 0
-   fi
+      if [[ "$1" == --output=* ]]; then
+         output="${1#*=}"
+         v_shift=1
+         return 0
+      fi
 
    # SEPARADO
+      if [[ "$1" == "--input" ]]; then
 
-   if [[ "$1" == "--input" ]]; then
+         if [[ -z "$2" ]]; then
+            echo "erro: --input requer ficheiro"
+            return 1
+         fi
 
-      if [[ -z "$2" ]]; then
-         echo "erro: --input requer ficheiro"
-         return 1
+         v_input="$2"
+         v_shift=2
+         return 0
       fi
 
-      v_input="$2"
-      v_shift=2
-      return 0
-   fi
+      if [[ "$1" == "--output" ]]; then
 
-   if [[ "$1" == "--output" ]]; then
+         if [[ -z "$2" ]]; then
+            echo "erro: --output requer ficheiro"
+            return 1
+         fi
 
-      if [[ -z "$2" ]]; then
-         echo "erro: --output requer ficheiro"
-         return 1
+         output="$2"
+         v_shift=2
+         return 0
       fi
 
-      output="$2"
-      v_shift=2
-      return 0
-   fi
-
-   return 1
+   # All previous code blocks will return 0, if none is successfull, throw error 1
+      return 1
 }
 
 function f_parse_special_cases {
