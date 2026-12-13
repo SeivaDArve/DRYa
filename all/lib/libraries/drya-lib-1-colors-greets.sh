@@ -7,6 +7,8 @@
 #                    v_txt  is V_txt   (for example in drya-lib-4)
 
 
+# Bash passa a nao dar erro caso haja variaveis nao inicializadas
+   set +u
 
 #
 #
@@ -745,7 +747,8 @@ function f_pin {
 # }----------------------------------------------------------------------
 
 
-
+# Bash passa a dar erro caso haja variaveis nao inicializadas
+   set -u  
 
 
 # -----------------------------------------------------------------------------------------

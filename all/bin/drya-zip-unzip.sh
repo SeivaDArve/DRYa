@@ -25,6 +25,9 @@
 
 
 
+# Bash passa a nao dar erro caso haja variaveis nao inicializadas
+   set +u
+
 function f_help {
    echo '
 Argumentos `tar` (compactar + descompactar)
@@ -235,29 +238,6 @@ function f_test_existent_compression_dependencies {
       done
 }
 
-function f_choose_compression_method_interactively {
-   f_hzl
-   f_talk; echo "Escolha qual formato para 'Compactar'"
-           echo "         (dependencias serao instaladas)"
-           echo "         (default: \`1\` \`tar.gz\`)"
-   read -p      " > " v_formt
-
-   # Se nada for introduzido no `read`, pre-definir a a variavel com um valor fixo
-      v_formt=${v_formt:-"tar"}  
-
-   echo " > Selecionado: $v_formt (outros formatos: uDev)"
-}
-
-function f_ls {
-   # Usa simplesmente o comando `ls` para facilitar o autocomplete nos momentos em que algum menu pede um nome de um ficheiro de entrada
-
-   f_hzl
-   f_talk; echo "Comando List Storage \`ls\` para facilitar:" 
-   echo
-   ls -pA
-   f_hzl
-}
-
 function f_test_dependency_existence__tar {
    # Testar se o software de comapctacao 'tar' existe
 
@@ -294,6 +274,29 @@ function f_test_dependency_existence__gzip {
    fi
 }
 
+function f_choose_compression_method_interactively {
+   f_hzl
+   f_talk; echo "Escolha qual formato para 'Compactar'"
+           echo "         (dependencias serao instaladas)"
+           echo "         (default: \`1\` \`tar.gz\`)"
+   read -p      " > " v_formt
+
+   # Se nada for introduzido no `read`, pre-definir a a variavel com um valor fixo
+      v_formt=${v_formt:-"tar"}  
+
+   echo " > Selecionado: $v_formt (outros formatos: uDev)"
+}
+
+function f_ls {
+   # Usa simplesmente o comando `ls` para facilitar o autocomplete nos momentos em que algum menu pede um nome de um ficheiro de entrada
+
+   f_hzl
+   f_talk; echo "Comando List Storage \`ls\` para facilitar:" 
+   echo
+   ls -pA
+   f_hzl
+}
+
 function f_help_how_to_manually_compac_with_tar_gz {
    # Info: How to manually compact with 'tar' and 'gzip'
    
@@ -309,19 +312,59 @@ function f_help_how_to_manually_compac_with_tar_gz {
 }
 
 function f_input_directory_to_compact {
-   f_ls # Listar `ls` os ficheiros e pastas existentes no local do prompt atual
+   # Interactivelly choose one directory to compress
 
-   if [[ -n $v_arg ]]; then
+   if [[ -n $v_arg_input ]]; then
       # Nao interativo. Se no prompt ja foi dado um argumento a indicar o nome do ficheiro
-      f_talk; echo "Argumento dado como input: $v_arg" 
+      f_talk; echo "Argumento dado como input: $v_arg_input" 
       f_anyC
-      v_dir=$v_arg
+      v_dir=$v_arg_input
 
    else
       # Interativo. Se no prompt nao foi dado um argumento a indicar o nome do ficheiro
-      f_talk; echo "Escolha uma pasta para compactar"   
-      read     -ep " > " v_dir
+   
+      # Listar `ls` os ficheiros e pastas existentes no local do prompt atual
+         f_ls 
+
+      # Prompt the user for input
+         f_talk; echo "Escolha uma pasta para compactar"   
+         read     -ep " > " v_dir
    fi
+}
+
+function f_choose_new_name_for_output_directory_to_compact {
+
+   # Nome default de saida do ficheiro zipado
+      v_saida=$(basename $v_dir).tar.gz  
+
+   # Info: How to manually compact with 'tar' and 'gzip'
+      f_help_how_to_manually_compac_with_tar_gz
+
+   f_hzl
+           unset   v_ans
+   f_talk; echo    "Novo nome para ficheiro zipado de saida"
+           echo    " > Default: $v_saida"
+           read -p " > " v_ans
+  
+   # Testar se foi dado algum nome novo 
+      if [[ -z $v_ans ]]; then
+         # Se nao foi dado nenhum nome para renomear
+
+                 echo " > (a manter nome original)"
+                 echo 
+         f_talk; echo "A compactar..."
+
+         tar -czvf $v_saida $v_dir
+
+      else
+         # Se foi dado algum nome para renomear
+         # uDev: o nome pode ja existir, é necessario criar aqui um 'while' loop para decidir se quer 'overwrite'
+         v_saida="${v_ans}.tar.gz"
+                 echo " > Renomeado: $v_saida"
+                 echo 
+         f_talk; echo "A compactar..."
+         tar -czvf $v_saida $v_dir
+      fi
 }
 
 function f_compac {
@@ -336,12 +379,12 @@ function f_compac {
       f_hzl
 
    # Test existence of all the software that allows the different types of compressions|decompressons
-
-      # If a method of compression was already choosen before this script runs, then only test the existence only of that compression software
-      [[ -n $v_method ]] && read -p "choosen compression method is $v_method"
       f_test_existent_compression_dependencies 
 
    # Escolha do formato
+
+      # If a method of compression was already choosen before this script runs, then only test the existence only of that compression software
+      [[ -n $v_method ]] && read -p "choosen compression method is $v_method"
       f_choose_compression_method_interactively
 
    # Testar se 'tar' existe no sistema. Instalar se nao existir
@@ -356,39 +399,9 @@ function f_compac {
    # Testar se foi dada uma pasta valida
       if [[ -d $v_dir ]]; then
          # Se o nome correspondente existir no formato 'pasta'
-         echo " > Confirmado, é pasta" 
+         echo " > Confirmado, é pasta"; f_anyC; echo
          
-         # Nome default de saida do ficheiro zipado
-            v_saida=$(basename $v_dir).tar.gz  
-
-         # Info: How to manually compact with 'tar' and 'gzip'
-            f_help_how_to_manually_compac_with_tar_gz
-
-         f_hzl
-                 unset   v_ans
-         f_talk; echo    "Novo nome para ficheiro zipado de saida"
-                 echo    " > Default: $v_saida"
-                 read -p " > " v_ans
-        
-         # Testar se foi dado algum nome novo 
-            if [[ -z $v_ans ]]; then
-               # Se nao foi dado nenhum nome para renomear
-
-                       echo " > (a manter nome original)"
-                       echo 
-               f_talk; echo "A compactar..."
-
-               tar -czvf $v_saida $v_dir
-
-            else
-               # Se foi dado algum nome para renomear
-               # uDev: o nome pode ja existir, é necessario criar aqui um 'while' loop para decidir se quer 'overwrite'
-               v_saida="${v_ans}.tar.gz"
-                       echo " > Renomeado: $v_saida"
-                       echo 
-               f_talk; echo "A compactar..."
-               tar -czvf $v_saida $v_dir
-            fi
+         f_choose_new_name_for_output_directory_to_compact
 
       else 
          echo " > Rejeitado, Nao é pasta"
@@ -399,8 +412,7 @@ function f_compac {
    # uDev: Ask if User want to clean|remove the uncompressed original directory|folder and keep only the result
    
    # Last verbose message to inform it is finished
-      f_ls
-      f_talk; echo "Concluido"
+      f_talk; echo "Finished: Compression"
               echo
 }
 
@@ -510,7 +522,7 @@ function f_decompac {
 
    # Last Verbose
       echo
-      f_talk; echo "Concluido"
+      f_talk; echo "Finished: Decompression"
       echo
    
    # uDev: ask to Remove Original
@@ -559,7 +571,15 @@ elif [ $1 == "test-dp" ] || [ $1 == "test-dependencies" ]; then
 
    f_test_existent_compression_dependencies 
 
+elif [ $1 == "test-dp-tar" ] || [ $1 == "test-dependencies-only-tar" ]; then
+   f_test_dependency_existence__tar 
+
+elif [ $1 == "test-dp-gz" ] || [ $1 == "test-dependencies-only-gz" ]; then
+   f_test_dependency_existence__gzip 
+
 elif [ $1 == "upkd" ]; then
+   # Switch to compression|<->|decompression of directory upk-Dv
+
    # uDev: using [ $1 == "upkd" ] because this script does not have a getopts parser yet to input variable $v_method --method=<method-of-compression> and others
    #
    #     so: the input order of arguments are:
@@ -570,14 +590,34 @@ elif [ $1 == "upkd" ]; then
    #     $4: Input name
    #     $5: Output name
    #
+
    v_task=$2
-   v_method=$3
+   v_method=$3 ; unset v_method  # Para 'upkd' o metodo vai ser sempre tar-gz
    v_input=$4
    v_output=$5
 
    f_talk; echo "helping in manipulationg of 'upkd' "
            echo " > Positional args: $v_task $v_method $v_input $v_output"
-   f_anyC
+
+   if [ $v_task == "compac" ]; then
+      echo " > Starting compression"
+      read -p " ..."
+      v_arg_input=$v_input
+      v_arg_output=$v_output
+      f_test_dependency_existence__tar 
+      f_test_dependency_existence__gzip 
+      f_compac $v_arg_input $v_arg_output
+
+   elif [ $v_task == "decompac" ]; then
+      echo " > Starting decompression"
+      read -p " ..."
+      v_arg_input=$v_input
+      v_arg_output=$v_output
+      f_test_dependency_existence__tar 
+      f_test_dependency_existence__gzip 
+      f_decompac $v_arg_input $v_arg_output
+
+   fi
 
 elif [ $1 == "compac" ] || [ $1 == "zip" ]; then
 
@@ -597,3 +637,7 @@ elif [ $1 == "decompac" ] || [ $1 == "unzip" ]; then
 else
    echo "Argument not recognized"
 fi
+
+# Bash passa a dar erro caso haja variaveis nao inicializadas
+   set -u  
+

@@ -1571,7 +1571,7 @@ elif [ $1 == "upkd" ]; then
          f_header
          f_greet
          f_talk; echo    "File '$v_action' detected."
-                 read -p " > Going to decrypt next. Proceed? "; echo
+                 read -p " > Going to decompress and decrypt next. Proceed? "; echo
 
       # Step 1: Decryption  (Uses v_switch_stp_1 and renames to v_switch_stp_2)
         f_talk && echo "Step 1: Decrypt"; f_anyC; echo
@@ -1606,7 +1606,7 @@ elif [ $1 == "upkd" ]; then
          # Verbose Title
             f_header
             f_talk; echo    "Folder '$v_action' detected."
-                    read -p " > Going to encrypt next. Proceed? "; echo
+                    read -p " > Going to compress and encrypt next. Proceed? "; echo
 
          # Step 3: Compression (Uses v_switch_stp_3 and renames to v_switch_stp_2)
             f_talk && echo "Step 3: Compress"; f_anyC; echo

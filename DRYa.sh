@@ -3518,6 +3518,7 @@ function f_dryaGETOPTS_parse_prompt {
       #  D +
       # 
 
+
  f_default_variables 
  f_source_drya_lib_0__arg_0 
  f_source_drya_lib_0__verbose_fail
@@ -3527,6 +3528,7 @@ function f_dryaGETOPTS_parse_prompt {
  f_source_drya_lib_4
 #f_tst 
 
+ set +u
 # DRYa-getopts with parser here (before de positional arguments $1 $2 $3)
    #f_dryaGETOPTS_parse_prompt  # Filter all arguments given by the prompt that can be parsed 
    #set -- "${positional[@]}"   # Set the remaing arguments as correct positions $1 $2 $3
