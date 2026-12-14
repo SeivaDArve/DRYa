@@ -95,6 +95,7 @@ function f_break_output_of_complete_date_according_to_terminal_columns_size {
 function f_translate_dia_to_PT_PT {
     # (uDev: Traduzir para PT-PT. Se v_tradutor=0 entao traduz; Se v_tradutor=1 entao nao traduz)
     # v_dia=$(date +'%d' | sed 's/Mon/Seg/g')  
+    echo
 }
 
 function f_complete_date {
