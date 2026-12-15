@@ -31,7 +31,7 @@
    # Podemos tambem alterar para ON  com `set -u` e `set -o nounset` que passa a ON
    # Podemos tambem alterar para OFF com `set +u` e `set +o nounset` que passa a OFF
 
-   set +u  
+   # set +u  
            
 
 function f_list_of_escape_codes {
