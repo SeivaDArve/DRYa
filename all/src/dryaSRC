@@ -24,8 +24,21 @@
 
 
 
+# Expansao de variaveis nao inicializadas (standard = OFF). 
+   # Info/Nota: Esta a definicao que vamos manter no 'Standard' para que variaveis nao inicializadas sejam expandidas para strings vazias. 
+   #
+   # Podemos consultar tudo com `set -o` ou `set -o | grep nounset`
+   # Podemos tambem alterar para ON  com `set -u` e `set -o nounset` que passa a ON
+   # Podemos tambem alterar para OFF com `set +u` e `set +o nounset` que passa a OFF
 
+<<<<<<< Updated upstream
 
+=======
+   set +u  
+           
+           
+           
+>>>>>>> Stashed changes
 
 
 
