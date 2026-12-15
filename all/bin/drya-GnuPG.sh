@@ -3,7 +3,8 @@
 # Description: Menu para operações GnuPG com explicações e confirmacao antes de executar
 
 
-
+set -u
+set +u
 
 # Sourcing DRYa Lib 1: Color schemes
    __name__="drya-GnuPG.sh"  # Change to the name of the script. Example: DRYa.sh, ezGIT.sh, Patuscas.sh (Set this variable at the head of the file, next to title)
@@ -1540,3 +1541,5 @@ else
    f_talk; echo "Opcao desconhecida"
 
 fi
+
+set +u

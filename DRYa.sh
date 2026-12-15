@@ -3524,6 +3524,9 @@ function f_gr_hard_dependencies {
  f_source_drya_lib_4
 #f_tst 
 
+# DRYa-getopts with parser here (before de positional arguments $1 $2 $3)
+   #f_dryaGETOPTS_parse_prompt  # Filter all arguments given by the prompt that can be parsed 
+   #set -- "${positional[@]}"   # Set the remaing arguments as correct positions $1 $2 $3
 
 if [ -z "$*" ]; then    # dee:elif-tree
    # Do something if no argument is given at the CLI prompt when this script|file|bash is executed

@@ -31,17 +31,8 @@
    # Podemos tambem alterar para ON  com `set -u` e `set -o nounset` que passa a ON
    # Podemos tambem alterar para OFF com `set +u` e `set +o nounset` que passa a OFF
 
-<<<<<<< Updated upstream
-
-=======
    set +u  
            
-           
-           
->>>>>>> Stashed changes
-
-
-
 
 function f_list_of_escape_codes {
     L0='# Lista de codigos secretos possiveis'
