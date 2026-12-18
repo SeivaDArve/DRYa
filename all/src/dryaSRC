@@ -1212,23 +1212,23 @@ function f_exec {
 
    # Loading repositories (some have their .../source.../ files)
 
-      f_repository_VARIABLE_NAMES   
+      f_repository_VARIABLE_NAMES
 
-      f_repository_dWiki   
-      f_repository_scratch-paper 
-      f_repository_ezGIT   
+      f_repository_dWiki
+      f_repository_scratch-paper
+      f_repository_ezGIT
       f_repository_wikiD
-      f_repository_moedaz  
+      f_repository_moedaz
       f_repository_patuscas
       f_repository_upk
-      f_repository_upk_dv 
+      f_repository_upk_dv
       f_repository_112_Shiva_Sutras
       f_repository_yoga  # WARNING: GUPTA
       f_repository_Tesoro
       f_repository_row_reader
       f_repository_omniLOG
       f_repository_3_sticks_alpha_bravo
-      f_repository_jarve  
+      f_repository_jarve
       f_repository_dota_2
       f_repository_Subeat
       f_repository_luxam
