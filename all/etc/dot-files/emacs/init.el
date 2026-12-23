@@ -73,7 +73,7 @@
       (global-set-key (kbd "S-<up>") (lambda () (interactive) (scroll-up-command)))
 
 ;;;; Teclas de atalho: 'end-of-line' + 'new line' com Ctrl+Alt+J
-      (global-set-key (kbd "C-M-j") (lambda () (interactive) (progn ((end-of-line)(insert "\n")))
+      (global-set-key (kbd "C-M-j") (lambda () (interactive) (progn ((end-of-line)(insert "\n")))))
 
 ;;;; Tecla de atalho para demote Headers: Tree + Sub-tree
    ;; Usar Alt-Shift-<Left>/<Right>
@@ -274,7 +274,7 @@
         ;; Learn about the ! and more by reading the relevant section of the
         ;; Org manual.  Evaluate: (info "(org) Tracking TODO state changes")
         (setq org-todo-keywords
-              '((sequence "TODO(t)" "WAIT(w!)" "|" "CANCEL(c!)" "DONE(d!)"))))
+              '((sequence "TODO(t)" "WAIT(w!)" "DOING(i)" "|" "CANCEL(c!)" "DONE(d!)"))))
       
 
 
