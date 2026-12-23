@@ -1,7 +1,8 @@
-;;;; Title: init.el (dot-files by Seiva D'Arve)
+;; -*- lexical-binding: t; -*-   ;;; Solving startup problem where buffer *warning* allways shows to declare variable "lexical-binding" either "t" or "nil". This must be the first line in the init.el file
 
-;; Author: David Rodrigues (Seiva D'Arve)
-;; Description: First file of configurations loaded by emacs
+;;;; Title: init.el (dot-files by Seiva D'Arve)
+;;   Author: David Rodrigues (Seiva D'Arve)
+;;   Description: First file of configurations loaded by emacs
 
 ;;;; Title navigation tutorial
     ;; Press 'M-x occur ;;; ' (with a space after the 3 ; )
