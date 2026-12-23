@@ -431,11 +431,6 @@ function f_alias_to_enforce {
       alias  RS="cd ~ ; exec $SHELL"               # substitui a shell atual por uma nova, carregando novamente os ficheiros de configuração e descartando todo o estado em memória da shell anterior. Como se fechassemos e abrissemos a janela do terminal. `exec` permite executar tudo de novo sem abrir um subprocesso.
       alias  f5="cd ~ && source ~/.bashrc"
 
-
-
-
-
-
    # To use in scripts `vim $DRYa/all/.../...`
       DRYa=$__RC_OS__/DRYa  
 
@@ -444,8 +439,8 @@ function f_alias_to_enforce {
        alias DD="cd $__dryaROOT__ && ls"
        alias D.="cd $DRYa && ls"
 
-
-
+   # Open THE FIRST file to read in this Project
+      alias RTFM="bash e $__dryaROOT__/RTFM.org"
 
    function drya {
       # Forced to use fx instead of alias to allowing `cd` in sub-shells (for safety in encryption/decryption of files)
