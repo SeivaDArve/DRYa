@@ -160,7 +160,8 @@ function ee {
       # Lista de opcoes para o menu `fzf`
          Lz1='Saving '; Lz2='ee'; Lz3="$Lz1\`$Lz2\`"; Lz4=$v_drya_fzf_menu_hist
 
-	      L12='12. emacs --daemon  ::  emacsclient -c  (uDev)'
+        #L13='13. Attempt to detect sufix|extention. (if (.org emacs) (Otherwise vim))'
+	       L12='12. emacs --daemon  ::  emacsclient -c  (uDev)'
          L11='11. less --wordwrap'
          L10='10. vim in easy mode `vim -y`' 
 
