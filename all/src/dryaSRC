@@ -1186,19 +1186,19 @@ function f_exec {
 
    # Config Internal scripts and settings
       f_escape_time_at_terminal_startup
-      f_demi_fake_pin 
+      f_demi_fake_pin
      #f_startup_lock_DRYa
       f_DRYa_config_01__variables
      #f_check_missing_dependencies
       f_drya_ssms_start
      #f_drya_perm_ssms_config  # uDev: config a file on the host to info/register significant changes
       f_drya_fzf_history
-      f_traitsID           
-      f_GPG    
-      f_dv_PS1    
+      f_traitsID
+      f_GPG
+      f_dv_PS1
       f_history_size
-      f_config_pkg_figlet  
-      f_drya_welcome_screen  
+      f_config_pkg_figlet
+      f_drya_welcome_screen
       f_test  # Can be deleted, literally a test
    
    # Libs for repositories ::  Libs nao precisam ser executadas. Permitem que os comandos dos scripts dos repos possam ser chamados/executados mesmo que os repos nem existam ainda. Estas libs vao mandar clonar e mantar os comandos pretendidos para os scripts posteriormente. 
