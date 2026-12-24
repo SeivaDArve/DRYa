@@ -39,7 +39,7 @@ function f_list_of_escape_codes {
     L1='| key | Description                                        |'
     L2='|-----+----------------------------------------------------|'
     L3='| l   | Show this code List                                |'
-    L4="| b   | Lock boot with PIN. fx 'f_startup_lock_DRYa'       |"
+    L4="| b   | Lock boot with PIN. fx 'f_DRYa_config_00_startup_lock_DRYa'       |"
     L5='| g   | Load, but without "recursive git pull"             |'
     L6='| d   | Load, but delete all previous env variables        |'
     L7='| k   | Load, but without f_backend                        |'
@@ -53,7 +53,7 @@ function f_list_of_escape_codes {
    echo
 }
 
-function f_escape_time_at_terminal_startup {
+function f_DRYa_config_00_escape_time_at_terminal_startup {
    # Allowing the user to escape DRYa for 1 second
    # It is best to use any key to 'escape' rather than 'Ctrl-C' directly, because 'Ctrl-C' are 2 keys, and 'Ctrl' key might not be enabled on termux "extra keys" at all
 
@@ -84,7 +84,7 @@ function f_escape_time_at_terminal_startup {
    fi
 }
 
-function f_demi_fake_pin {
+function f_DRYa_config_00_demi_fake_pin {
    # Demi-fake pin (to complicate function that do not need much safety)
    # Used during some menus (scare away curious people). 
    # Used for example at: `D cln .` to list private repositories. (If they are encrypted, no problem is found if their superficial name is revealed)
@@ -92,12 +92,12 @@ function f_demi_fake_pin {
    v_pin=0000; export v_pin
 }
 
-function f_startup_lock_DRYa {
+function f_DRYa_config_00_startup_lock_DRYa {
    # On public local devices, one configuration may be kept by the user to temporarilly lock the hability to use DRYa, almost like a Lock Screen but just for one app
     
    # uDev: grep em .dryarc se existe alguma definicao para que esta fx seja ou nao execurada (apesar de que .dryarc vai ser executado por inteiro mais à frente neste script)
 
-   f_demi_fake_pin
+   f_DRYa_config_00_demi_fake_pin
    echo        "DRYa: What is the password to unlock DRYa?"
    read -s -p  " > " v_ans
    echo
@@ -135,7 +135,7 @@ function f_drya_msgs_init {
 }  >> $v_MSGS 2>/dev/null
 
 
-function f_traitsID {
+function f_DRYa_config_00_traitsID {
    # Deteta variaveis de sistema (software e hardware). Permitir a DRYa que se torne cross-platform, adaptando-se ao dispositivo em que está instalada e sabe o que fazer de acordo com esse sistema. Semelhante a `neofetch`
 
    # Para debug (e para aplicacao permanente no futuro)
@@ -187,7 +187,7 @@ function f_traitsID {
    alias trid="bash $trid_script"
 }
 
-function f_dv_PS1 {
+function f_DRYa_config_00_variable_PS1 {
    # Defining the favourite Terminal PS1 variable
    # Also avoiding other Software to take over the prompt astetics with their personal $PROMPT_COMMAND 
    # uDev: whenever a mew PS1 variable is defined, send the old one to ~/.config/h.h/drya/...
@@ -223,7 +223,7 @@ function f_dv_PS1 {
 
 }  >> $v_MSGS
 
-function f_history_size {
+function f_DRYa_config_00_history_size {
    #  History file (size)
    #
    #     | Comando / Configuração | Descrição                                                     |
@@ -256,7 +256,7 @@ function f_drya_msgs_welcome {
       echo
 }  >> $v_MSGS 2>/dev/null
 
-function f_drya_ssms_start {
+function f_DRYa_config_00_drya_ssms_start {
    # File to dump/redirect verbobe output (from 'standard in' to file 'drya-messages')
    # uDev: renomear v_MSGS para v_ssms
 
@@ -369,7 +369,7 @@ function f_drya_ssms_start {
    }
 }
 
-function f_drya_fzf_history {
+function f_DRYa_config_00_drya_fzf_history {
    # Set an history file to be used in all `fzf` menus who need
    # uDev: Eliminar esta fx, ja foi definido o ficheiro $v_drya_fzf_menu_hist antes
    echo  1>/dev/null
@@ -544,7 +544,7 @@ function f_alias_to_enforce {
       alias 10="cd $__RC_OS__ && ls"
 }
 
-function f_DRYa_config_01__variables {
+function f_DRYa_config_00__variables {
    # Repository: DRYa (internal files - (1/2) )
 
      __dryaROOT__=$__RC_OS__/DRYa                       export __dryaROOT__     # Variable pointing to a directory. The root directory of the main Script DRYa
@@ -605,7 +605,7 @@ function f_DRYa_config_01__variables {
 
 }
 
-function f_internal_drya_files_nr_3 {
+function f_DRYa_config_00_export_PATH {
    # Adding .../DRYa/all/bin to the envirnoment variable $PATH so that, script at that .../DRYa/all/bin/ can be automatically recognized by yhe system
 
    v_add=$__RC_OS__/DRYa/all/bin  # Directory DRYa wants to be recognized/added to $PATH
@@ -645,7 +645,7 @@ function f_internal_drya_files_nr_3 {
    f_solve_PATH_after_test 
 }
 
-function f_internal_drya_files_nr_4 {
+function f_DRYa_config_00_bash_logout {
    # Executar bash_logout ao sair de qualquer shell interativa
 
    # Notas: O que isto faz?
@@ -666,7 +666,7 @@ function f_internal_drya_files_nr_4 {
 
 }
 
-function f_GPG {
+function f_DRYa_config_00_GPG {
    # Managing Encryption and Private files: Providing env variables for usage in .../DRYa-GnuPG.sh
 
    # Main in-built script to manage encryption and compression
@@ -684,7 +684,7 @@ function f_GPG {
       
 }
 
-function f_config_pkg_figlet {
+function f_DRYa_config_00_config_pkg_figlet {
    # Configuration for dependency: figlet
 
    # Not every instalation of figlet comes with the same standard font, lets corret that
@@ -697,7 +697,7 @@ function f_config_pkg_figlet {
       # `cd ${__RC_OS__}/DRYa/all/dotFiles/figlet-fonts`
 }
 
-function f_drya_welcome_screen {
+function f_DRYa_config_00_drya_welcome_screen {
    bash $__dryaROOT__/DRYa.sh welcome-screen standard
 }
 
@@ -726,6 +726,8 @@ function f__dryaSRC_lib_2__asking_to_clone {
 }
 
 function f_repository_VARIABLE_NAMES {
+   # Load Repository: "SeivaDArve" (description: uDev)
+
    # Example on good practices to set variable names for each repo (according to the likings of Seiva's):
       
    v_REPO_Seiva_cd=$__RC_OS__/SeivaDArve                          # Path to the repository/directory
@@ -747,7 +749,7 @@ function f_repository_dWiki {
 }
 
 function f_repository_scratch-paper {
-   # Repository: scratch-paper
+   # Load Repository: scratch-paper
 
    # Scratch Paper Repo (variable)
       v_spr="$__RC_OS__/scratch-paper"
@@ -759,7 +761,7 @@ function f_repository_scratch-paper {
 }
 
 function f_repository_ezGIT {
-   # Repository: ezGIT
+   # Load Repository: ezGIT (description: uDev)
 
    # Load all alternative git alias:
       source $__RC_OS__/ezGIT/all/src/ezGIT_src 2>/dev/null  # Sending to dev null because ezGIT may not be installed yet
@@ -775,10 +777,10 @@ function f_repository_ezGIT {
 }
    
 function f_repository_wikiD {
+   # Load repository: wikiD (Kind of Public repository. Anybody can read)
 
-  v_repo_wikiD=$__RC_OS__/wikiD
-
-  source $v_repo_wikiD/all/src/wikiD_src.sh 2>/dev/null
+   v_wdREPO=$__RC_OS__/wikiD
+   source $v_wdREPO/all/src/wikiD_src.sh 2>/dev/null
 }
 
 function f_repository_moedaz {
@@ -787,15 +789,15 @@ function f_repository_moedaz {
 
    # v_REPO_moedaz=$__RC_OS__/moedaz;    v_REPO_moedaz__file=$v_REPO_moedaz/moedaz;    v_REPO_moedaz__name="moedaz"; export v_REPO_moedaz v_REPO_moedaz__file  v_REPO_moedaz__name
 
-   v_moedazREPO=$__RC_OS__/moedaz
+   v_moREPO=$__RC_OS__/moedaz
 
    [[ -n $v_hzl ]] && echo $v_hzl || echo "------- v_hzl -------"
-   source $v_moedazREPO/all/moedazSRC 2>/dev/null
+   source $v_moREPO/all/moedazSRC 2>/dev/null
 
-   alias    mo="bash $v_moedazREPO/moedaz.sh" ## Alias also exists inside 'source-all-moedaz-files'
+   alias    mo="bash $v_moREPO/moedaz.sh" ## Alias also exists inside 'source-all-moedaz-files'
    alias M="mo"
 
-   alias  todo="bash $v_moedazREPO/moedaz.sh todo"  # Tambem esta presente em: source-all-moedaz-files
+   alias  todo="bash $v_moREPO/moedaz.sh todo"  # Tambem esta presente em: source-all-moedaz-files
 }
 
 function f_repository_patuscas {
@@ -822,6 +824,8 @@ function f_repository_upk {
 
 function f_repository_upk_dv {
    # Repository: upK-diario-Dv
+
+   # uDev: rename to v_upkdREPO
 
          v_REPO_upkd=$__RC_OS__/upk-Dv
    v_REPO_upkd__file=$v_REPO_upkd/dailyLog.org
@@ -855,13 +859,13 @@ function f_repository_112_Shiva_Sutras {
 function f_repository_yoga {
    # Repository: DRYa--GUPTa-yoga
 
-   v_path=$__RC_OS__/DRYa--GUPTa-yoga
+   v_ygREPO=$__RC_OS__/DRYa--GUPTa-yoga
 
    alias t-stop="termux-media-player stop"  # Existe duplicado em config-bash-alias
 
-   alias sadhguru-presence="$v_path/sadhguru-presence.sh"
-   alias                 Y="$v_path/yoga.sh"
-   source                  "$v_path/all/source-all-yoga-files" 2>/dev/null
+   alias sadhguru-presence="$v_ygREPO/sadhguru-presence.sh"
+   alias                 Y="$v_ygREPO/yoga.sh"
+   source                  "$v_ygREPO/all/source-all-yoga-files" 2>/dev/null
 }
 
 function f_repository_Tesoro {
@@ -963,7 +967,7 @@ function f_repository_luxam {
    alias    L="bash $v_luxam"
 }
 
-function f_internal_drya_files_nr_2 {
+function f_DRYa_config_00_source_boot_etc {
    # Loading Boot scripts  ::  rm ~/.tmp
 
    # uDev: Load alias AGAIN, forcing safety (example: alias: ,.)
@@ -1088,13 +1092,20 @@ function f_async__ezGIT_pull_All__at_startup {
       fi
    }
 
+   function f_when_recursive_git_pull_is_not_allowed {
+      # Declaring a message and printing both places. SDTOUT and ssms
+             v_msg="'git pull' was not allowed" 
+      echo "$v_msg" 
+      echo "$v_msg" >> v_ssms
+   }
+
    if [[ $v_escape_code =~ "g" ]] || [[ $v_escape_code =~ "G" ]]; then
-      echo "Git pull not allowed this time" 
-      echo "Git pull not allowed this time" >> v_ssms
+      f_when_recursive_git_pull_is_not_allowed 
+
    else
       f_when_recursive_git_pull_is_allowed 
    fi
-} 
+}
 
 function f_fun_memorize_sutras {
    # Temporary fx
@@ -1185,55 +1196,57 @@ function f_exec {
    # Running all functions by sequence 
 
    # Config Internal scripts and settings
-      f_escape_time_at_terminal_startup
-      f_demi_fake_pin
-     #f_startup_lock_DRYa
-      f_DRYa_config_01__variables
-     #f_check_missing_dependencies
-      f_drya_ssms_start
-     #f_drya_perm_ssms_config  # uDev: config a file on the host to info/register significant changes
-      f_drya_fzf_history
-      f_traitsID
-      f_GPG
-      f_dv_PS1
-      f_history_size
-      f_config_pkg_figlet
-      f_drya_welcome_screen
-      f_test  # Can be deleted, literally a test
+      f_DRYa_config_00_escape_time_at_terminal_startup  #
+      f_DRYa_config_00_demi_fake_pin                    #
+     #f_DRYa_config_00_startup_lock_DRYa                # Enable the possibility to lock|encrypt DRYa only for the user (uDev)
+      f_DRYa_config_00__variables                       #
+     #f_DRYa_config_00_check_missing_dependencies       #
+      f_DRYa_config_00_drya_ssms_start                  # uDev: config a file on the host to info/register significant changes
+      f_DRYa_config_00_drya_fzf_history                 #
+      f_DRYa_config_00_traitsID                         #
+      f_DRYa_config_00_GPG                              #
+      f_DRYa_config_00_variable_PS1                     #
+      f_DRYa_config_00_history_size                     #
+      f_DRYa_config_00_config_pkg_figlet                #
+      f_DRYa_config_00_drya_welcome_screen              #
+      f_test                                            # Can be deleted, literally a test
    
    # Libs for repositories ::  Libs nao precisam ser executadas. Permitem que os comandos dos scripts dos repos possam ser chamados/executados mesmo que os repos nem existam ainda. Estas libs vao mandar clonar e mantar os comandos pretendidos para os scripts posteriormente. 
      #f__dryaSRC_lib_1__after_clonning
      #f__dryaSRC_lib_2__asking_to_clone
 
    # Loading repositories (some have their .../source.../ files)
+      # To add another repository: 
 
-      f_repository_VARIABLE_NAMES
+      # Example of all the variable names to set for EACH repository in order to enable SYSTEM WIDE names@variables (Centralizing variable names here). 
+        f_repository_VARIABLE_NAMES  # Example used with the profile repository of the author
 
-      f_repository_dWiki
-      f_repository_scratch-paper
-      f_repository_ezGIT
-      f_repository_wikiD
-      f_repository_moedaz
-      f_repository_patuscas
-      f_repository_upk
-      f_repository_upk_dv
-      f_repository_112_Shiva_Sutras
-      f_repository_yoga  # WARNING: GUPTA
-      f_repository_Tesoro
-      f_repository_row_reader
-      f_repository_omniLOG
-      f_repository_3_sticks_alpha_bravo
-      f_repository_jarve
-      f_repository_dota_2
-      f_repository_Subeat
-      f_repository_luxam
+      # Repositories to load
+        f_repository_dWiki
+        f_repository_scratch-paper
+        f_repository_ezGIT
+        f_repository_wikiD
+        f_repository_moedaz
+        f_repository_patuscas
+        f_repository_upk
+        f_repository_upk_dv
+        f_repository_112_Shiva_Sutras
+        f_repository_yoga  # WARNING: GUPTA
+        f_repository_Tesoro
+        f_repository_row_reader
+        f_repository_omniLOG
+        f_repository_3_sticks_alpha_bravo
+        f_repository_jarve
+        f_repository_dota_2
+        f_repository_Subeat
+        f_repository_luxam
       
    # Default DRYa configs 
-      f_internal_drya_files_nr_2  # Source '$__repo__/all/boot' and 'dryaRC' :: Remove ~/.tmp 
-      f_internal_drya_files_nr_3  # Exporting $PATH
-      f_internal_drya_files_nr_4  # Workaround 'Bash Login Shell' to `Remove ~/.tmp`; Remove private repos; Remove ~/.netrc 
+      f_DRYa_config_00_source_boot_etc  # Source '$__repo__/all/boot' and 'dryaRC' :: Remove ~/.tmp 
+      f_DRYa_config_00_export_PATH      # Exporting $PATH
+      f_DRYa_config_00_bash_logout      # Workaround 'Bash Login Shell' to `Remove ~/.tmp`; Remove private repos; Remove ~/.netrc 
 
-   # Start loading background tasks (jarve)
+   # Start loading background tasks (jarve, daemons)
       # (DRYa:  foreground tasks, once.       (at startup and on command))
       # (Jarve: Background tasks, on a loop.  (permanent))
       #
