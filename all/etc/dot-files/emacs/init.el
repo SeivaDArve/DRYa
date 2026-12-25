@@ -2000,5 +2000,57 @@ This is used only for \"tipo:\""
    (insert "Gazol: " v-time " " v_litros " " v_posto " " v_preco " " v_km " " v_tipo_comb " " v_preco-pr-litro " " v_dia))
 
 
+;;; Fx para ativar|desativar mouse-1 (click esquerdo do rato) para que ao clicar no asterisco dos headers org-mode faca org-cycle e que o header abra|feche. Esta funcao pode ser ativada|desativada com 'C-c M-r' ou com 'M-x ...'
+   (progn
+     (require 'org)
+
+     ;; Função para abrir/fechar cabeçalhos com o botão central
+     (defun org-middle-click-toggle-heading (event)
+       (interactive "e")
+       (let ((position (posn-point (event-start event))))
+         (when (integer-or-marker-p position)
+           (save-excursion
+             (goto-char position)
+             (beginning-of-line)
+             (if (and (looking-at "\\(\\*+\\) ")
+                      (< position (match-end 1)))
+                 (org-cycle)
+               (message "Clica diretamente nos asteriscos do cabeçalho."))))))
+
+     ;; Modo menor para controlar a funcionalidade
+     (defvar org-middle-click-toggle-mode-map
+       (let ((map (make-sparse-keymap)))
+         (define-key map [mouse-1]
+           #'org-middle-click-toggle-heading)
+         map))
+
+     (define-minor-mode org-middle-click-toggle-mode
+       "Alterna cabeçalhos Org com o botão central do rato."
+       :lighter " MiddleClick"
+       :keymap org-middle-click-toggle-mode-map)
+
+     ;; Ativação/desativação interativa
+     (defun dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers ()
+       (interactive)
+       (if (not (derived-mode-p 'org-mode))
+           (message "Esta função só funciona em Org-mode.")
+         (org-middle-click-toggle-mode
+          (if org-middle-click-toggle-mode -1 1))
+         (message "Middle-click: %s"
+                  (if org-middle-click-toggle-mode
+                      "ATIVADO"
+                    "DESATIVADO"))))
+
+     ;; Atalho de teclado
+     (with-eval-after-load 'org
+       (define-key org-mode-map
+         (kbd "C-c M-r")
+         #'dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers))
+
+     (add-hook 'org-mode-hook #'org-middle-click-toggle-mode)
+
+     (message "Org Middle Click configurado com sucesso."))
+
+
 
 (message "DRYa: init.el: File ended loading")
