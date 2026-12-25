@@ -2000,7 +2000,7 @@ This is used only for \"tipo:\""
    (insert "Gazol: " v-time " " v_litros " " v_posto " " v_preco " " v_km " " v_tipo_comb " " v_preco-pr-litro " " v_dia))
 
 
-;;; Fx para ativar|desativar mouse-1 (click esquerdo do rato) para que ao clicar no asterisco dos headers org-mode faca org-cycle e que o header abra|feche. Esta funcao pode ser ativada|desativada com 'C-c M-r' ou com 'M-x ...'
+;;; Fx para ativar|desativar mouse-1 (click esquerdo do rato) para que ao clicar no asterisco dos headers org-mode faca org-cycle e que o header abra|feche. Esta funcao pode ser ativada|desativada com 'C-c M-r' ou com 'M-x dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers' These click will do to the header the sabe TAB does (opens and closes)
    (progn
      (require 'org)
 
