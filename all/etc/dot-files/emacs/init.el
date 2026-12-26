@@ -4,6 +4,7 @@
 ;;   Author: David Rodrigues (Seiva D'Arve)
 ;;   Description: First file of configurations loaded by emacs
 
+;; uDev: Para que este ficheiro seja inteiramente criado em org-mode: https://www.youtube.com/watch?v=Dkoy3NrLN9g
 ;;;; Title navigation tutorial
     ;; Press 'M-x occur ;;; ' (with a space after the 3 ; )
     ;;   to navigate this file by titles (using emacs)
