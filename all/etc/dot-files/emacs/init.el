@@ -4,42 +4,28 @@
 ;; Author: David Rodrigues (Seiva D'Arve)
 ;; Description: First file of configurations loaded by emacs (but tangled from init.org)
 
-;; Title navigation tutorial
-;;
-;;    Press 'M-x occur ;;; ' (with a space after the 3 ; )
-;;      to navigate this file by titles (using emacs)
-;;      Otherwise, if you view this file as org-mode, just [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
-;;      To activate org-mode, just type "Alt-x org-mode"
-;;      ';;; End'  Means the end of such title
-
 ;;  Example of interactive "Hello World"
- ;;    (defun say-hello ()
- ;;          (interactive)
- ;;          (message "hello Dv"))
-
- ;; Example function
- (defun dv-hello ()
-   "Hello World and you can call it via M-x hello."
-   (interactive)
-   (message "Hello World!"))
+(defun dv-say-hello ()
+  "Hello World and you can call it via M-x hello."
+  (interactive)
+  (message "Hello World!"))
 
 ;; Example of valid function name
- (defun hw/valid/Hello-World-name ()
-   "Hello World and you can call it via M-x hello."
-   (interactive)
-   (message "Hello World!"))
+(defun hw/valid/Hello-World-name ()
+  "Hello World and you can call it via M-x hello."
+  (interactive)
+  (message "Hello World!"))
 
-
- ;; This is a comment 
- (defun my-hello-world-function ()
- "This is an example of self documentation"
-   (interactive)
-   (setq var_name (read-string "What is your name? "))
-   (insert "Hello World\n")
-   (insert "and Hello to you ")(insert var_name)
-   ;; adding a smile at the end of "world" word:
-   (previous-line)(end-of-line)(insert ";)")
-   (message "Script finished:)"))
+;; This is a comment 
+  (defun my-hello-world-function ()
+  "This is an example of self documentation"
+    (interactive)
+    (setq var_name (read-string "What is your name? "))
+    (insert "Hello World\n")
+    (insert "and Hello to you ")(insert var_name)
+    ;; adding a smile at the end of "world" word:
+    (previous-line)(end-of-line)(insert ";)")
+    (message "Script finished:)"))
 
 ;;; testing buttons 1:
     (defun wh/help-hello-world ()
@@ -132,52 +118,57 @@
      (interactive)
      (message \\wsl$\Ubuntu-22.04\home\dv-wsl-ubuntu\.tmp))
 
-;;; Definir nomes corretos para cada dia da semana (variaveis existem no emacs como Default)
+;; Definir nomes corretos para cada dia da semana (variaveis existem no emacs como Default)
     (setq calendar-week-start-day 0
-          calendar-day-name-array ["Domingo" "Segunda" "Terca" "Quarta" 
-                                   "Quinta" "Sexta" "Sabado"]
-          calendar-month-name-array ["Janeiro" "Fevereiro" "Marco" "Abril"
-                                     "Maio" "Junho" "Julho" "Agosto"
-                                     "Setembro" "Outubro" "Novembro" "Dezembro"]
-          calendar-day-abbrev-array ["Dom" "Seg" "Ter" "Qua" "Qui" "Sex" "Sab"])
+	  
+	  calendar-day-name-array   ["Domingo" "Segunda" "Terca" "Quarta" 
+				     "Quinta" "Sexta" "Sabado"]
+	  
+	  calendar-month-name-array ["Janeiro" "Fevereiro" "Marco" "Abril"
+				     "Maio" "Junho" "Julho" "Agosto"
+				     "Setembro" "Outubro" "Novembro" "Dezembro"]
+	  
+	  calendar-day-abbrev-array ["Dom" "Seg" "Ter" "Qua" "Qui" "Sex" "Sab"])
 
 ;; Disable Dialog box when executing elisp code:
    (setq org-confirm-elisp-link-function nil)
 
-;;;; Making use of Termux "Touch Keyboard" keys
-   ;; Assegurar vertical scroll no termux usando touch screen: (mouse-wheel-mode &optional ARG
-        (mouse-wheel-mode  1)  ;; To enable  scroll
-      ;;(mouse-wheel-mode -1)  ;; To disable scroll
+;; Making use of Termux "Touch Keyboard" keys
 
-   ;; Criar horizontal scroll
-      ;; Pesquisa: If your mouse’s wheel can be tilted, or if your touchpad supports it, then you can also enable horizontal scrolling by customizing the variable mouse-wheel-tilt-scroll to a non-nil value
-      ;; source: https://www.gnu.org/software/emacs/manual/html_node/emacs/Mouse-Commands.html
-      ;;(setq mouse-wheel-tilt-scroll t)
+;;; Assegurar vertical scroll no termux usando touch screen: (mouse-wheel-mode &optional ARG)
+    (mouse-wheel-mode -1)  ;; To disable scroll  ; Last line with variable is the one that is set 
+    (mouse-wheel-mode  1)  ;; To enable  scroll  ; Last line with variable is the one that is set 
 
-      ;; Mouse para terminal
-         ;; source: https://www.reddit.com/r/emacs/comments/yj1wzd/mouse_mode_disables_scrolling/
-         ;;(xterm-mouse-mode t)
+;;; Usando F8 e F9 nas teclas do termux (uDev: Mudar para teclas mais rebuscadas) 
+    (global-set-key (kbd "<f8>") (lambda () (interactive) (scroll-right 6)))
+    (global-set-key (kbd "<f9>") (lambda () (interactive) (scroll-left 6)))
+    ;; uDev: em vez de usar um valor constante, usar uma variavel para se poder ajustar
+    ;; uDev: criar a funcao dv-scroll-help para ensinar a alterar dv-scroll-amount
+    ;; uDev: nessa funcao dv-scroll-help pode ser tambem inserida a instrucao de como installar uma tecla no termux pra fazer isso e qual a tecla de atalho do teclado para se usar tanto no termux quanto no PC
 
-      ;; Usar Ctrl-Alt-MouseWheel para horizontal scroll
+;; Criar horizontal scroll
+;;;    Pesquisa: If your mouse’s wheel can be tilted, or if your touchpad supports it, then you can also enable horizontal scrolling by customizing the variable mouse-wheel-tilt-scroll to a non-nil value
+;;;    source: https://www.gnu.org/software/emacs/manual/html_node/emacs/Mouse-Commands.html
+;;;    (setq mouse-wheel-tilt-scroll t)
+
+;;;    Mouse para terminal
+;;;       source: https://www.reddit.com/r/emacs/comments/yj1wzd/mouse_mode_disables_scrolling/
+;;;       (xterm-mouse-mode t)
+
+;;;    Usar Ctrl-Alt-MouseWheel para horizontal scroll
          (global-set-key (kbd "C-M-<wheel-up>") (lambda () (interactive) (scroll-right 6)))
          (global-set-key (kbd "C-M-<wheel-down>") (lambda () (interactive) (scroll-left 6)))
 
-      ;; Usando F8 e F9 nas teclas do termux (uDev: Mudar para teclas mais rebuscadas) 
-         (global-set-key (kbd "<f8>") (lambda () (interactive) (scroll-right 6)))
-         (global-set-key (kbd "<f9>") (lambda () (interactive) (scroll-left 6)))
-            ;; uDev: em vez de usar um valor constante, usar uma variavel para se poder ajustar
-            ;; uDev: criar a funcao dv-scroll-help para ensinar a alterar dv-scroll-amount
-            ;; uDev: nessa funcao dv-scroll-help pode ser tambem inserida a instrucao de como installar uma tecla no termux pra fazer isso e qual a tecla de atalho do teclado para se usar tanto no termux quanto no PC
 
-;;;; (uDev: Bug) Teclas de atalho: 'Scroll Up' + 'Scroll Down' de uma pagina inteira com 'Shift + Up' e 'Shift + Down'
-   ;; Desligar o uso de Shift para a ferramenta de selecao de texto
+;; (uDev: Bug, unfinished) Teclas de atalho: 'Scroll Up' + 'Scroll Down' de uma pagina inteira com 'Shift + Up' e 'Shift + Down'
+;;;   Desligar o uso de Shift para a ferramenta de selecao de texto
       (setq shift-select-mode nil)  
 
-   ;; (global-set-key (kbd "S-<down>") #'scroll-up-command)
-      (global-set-key (kbd "S-<down>") (lambda () (interactive) (scroll-down-command)))
+;;;   (global-set-key (kbd "M-S-<down>") #'scroll-up-command)
+      (global-set-key (kbd "M-S-<down>") (lambda () (interactive) (scroll-down-command)))
 
-   ;; (global-set-key (kbd "S-<up>")   #'scroll-down-command)   
-      (global-set-key (kbd "S-<up>") (lambda () (interactive) (scroll-up-command)))
+;;;   (global-set-key (kbd "M-S-<up>")   #'scroll-down-command)   
+      (global-set-key (kbd "M-S-<up>") (lambda () (interactive) (scroll-up-command)))
 
 ;;;; Teclas de atalho: 'end-of-line' + 'new line' com Ctrl+Alt+J
       (global-set-key (kbd "C-M-j") (lambda () (interactive) (progn ((end-of-line)(insert "\n")))))
@@ -541,15 +532,12 @@
       (interactive)
       (shell-command-to-string "am start --user 0 -a andrppoid.intent.action.MAIN -n com.google.android.keep/"))
 
-;;; Attempting to play sound
+;; Attempting to play sound
    (defun dv-sound-test ()
       (interactive)
       ;; We can use Shell command M-! termux-media-player play <file>
       ;; To play/stop music, better send a message to *Messages* buffer to help
       (play-sound-file (concat v-home Repositories/DRYa/all/etc/example-sound.wav)))
-
-;;; Sound sample: Testing sound
-    ;; uDev
 
 ;;; Creating blocks for source code
     (defun dv-code-block ()

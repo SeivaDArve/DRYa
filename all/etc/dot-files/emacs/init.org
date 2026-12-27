@@ -5,9 +5,9 @@
 
 - Settings
 :PROPERTIES:
-#+STARTUP: overview
-#+STARTUP: hidestars
-#+STARTUP: indent
+#+STARTUP:  overview
+#+STARTUP:  hidestars
+#+STARTUP:  indent
 #+property: header-args :tangle "init.el"
 
 
@@ -34,7 +34,7 @@
 
 ** Instructions
 
-*** Create from scratch
+*** How to Create tangle from scratch
 Create "source code blocks" using shortcuts
 - Instructions to go from pure 1 file init.el into 2 files, where init.org tangles itself into init.el
 - [[https://www.youtube.com/watch?v=Dkoy3NrLN9g][Tutorial]]
@@ -47,64 +47,54 @@ Step 5: Tangle (this is the 'file wide' configuration, using '#+property:' at th
 Step 6: Save and `M-x org-mode-restart` so that org-mode reads the property
 Step 7: `M-x org-babel-tangle`
 
-*** Tangle from terminal command
-  ;; Note: How to Tangle init.org into init.el (from the terminal... to automate via bash
-     ;; source: https://emacs.stackexchange.com/questions/27126/is-it-possible-to-org-bable-tangle-an-org-file-from-the-command-line 
-     ;; emacs --batch --eval "(require 'org)" --eval '(org-babel-tangle-file "file-to-tangle.org")'
+*** How to Tangle files from terminal commands
+How to Tangle init.org into init.el (from the terminal... to automate via bash
+source: [[https://emacs.stackexchange.com/questions/27126/is-it-possible-to-org-bable-tangle-an-org-file-from-the-command-line][emacs.stackexchange.com/questions/27126]]
+
+;; emacs --batch --eval "(require 'org)" --eval '(org-babel-tangle-file "file-to-tangle.org")'
+
+*** How to use `M-x occur` and find multiple instances of same word
+
+Navigation tutorial to search ';;;' (syntax previously was used @ init.el)
+
+- Press 'M-x occur ;;; ' 
+- Or, if current view of this file is org-mode [[elisp:(funcall-interactively 'occur ";;;; ")][[Automatic search ;;; with occur]​]]
+- Or, to activate org-mode `M-x org-mode RET`
 
 ** Blocks for init.el
-
 *** Variable lexical-binding-  
 
 Solving startup problem where buffer *warning* allways shows to declare variable "lexical-binding" either "t" or "nil". This must be the first line in the init.el file
 
 #+begin_src emacs-lisp
     ;; -*- lexical-binding: t; -*-  
+
 #+end_src
 
 *** Title 
 #+begin_src emacs-lisp
+
   ;; Title: init.el 
   ;; Author: David Rodrigues (Seiva D'Arve)
   ;; Description: First file of configurations loaded by emacs (but tangled from init.org)
-#+end_src
-
-*** Tutorial for `M-x occur`
-#+begin_src emacs-lisp
-
-;; Title navigation tutorial
-;;
-;;    Press 'M-x occur ;;; ' (with a space after the 3 ; )
-;;      to navigate this file by titles (using emacs)
-;;      Otherwise, if you view this file as org-mode, just [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
-;;      To activate org-mode, just type "Alt-x org-mode"
-;;      ';;; End'  Means the end of such title
 
 #+end_src
 
 *** Tutorial for Interactive functions
-
 #+begin_src emacs-lisp
+  ;;  Example of interactive "Hello World"
+  (defun dv-say-hello ()
+    "Hello World and you can call it via M-x hello."
+    (interactive)
+    (message "Hello World!"))
 
-    ;;  Example of interactive "Hello World"
-    ;;    (defun say-hello ()
-    ;;          (interactive)
-    ;;          (message "hello Dv"))
+  ;; Example of valid function name
+  (defun hw/valid/Hello-World-name ()
+    "Hello World and you can call it via M-x hello."
+    (interactive)
+    (message "Hello World!"))
 
-    ;; Example function
-    (defun dv-hello ()
-      "Hello World and you can call it via M-x hello."
-      (interactive)
-      (message "Hello World!"))
-
-   ;; Example of valid function name
-    (defun hw/valid/Hello-World-name ()
-      "Hello World and you can call it via M-x hello."
-      (interactive)
-      (message "Hello World!"))
-
-
-    ;; This is a comment 
+  ;; This is a comment 
     (defun my-hello-world-function ()
     "This is an example of self documentation"
       (interactive)
@@ -115,10 +105,9 @@ Solving startup problem where buffer *warning* allways shows to declare variable
       (previous-line)(end-of-line)(insert ";)")
       (message "Script finished:)"))
 
-
 #+end_src        
 
-*** Tutorial for 'Create new help window + Custom Help text'
+*** Tutorial to 'Create new help window + Custom Help text'
 
 #+title: Diferença entre princ, prin1 e print
 | Função | Comportamento                                                     |
@@ -235,15 +224,19 @@ Solving startup problem where buffer *warning* allways shows to declare variable
 
 *** Variables: config calandar days to PT-PT
 #+begin_src emacs-lisp
-  ;;; Definir nomes corretos para cada dia da semana (variaveis existem no emacs como Default)
-      (setq calendar-week-start-day 0
-            calendar-day-name-array ["Domingo" "Segunda" "Terca" "Quarta" 
-                                     "Quinta" "Sexta" "Sabado"]
-            calendar-month-name-array ["Janeiro" "Fevereiro" "Marco" "Abril"
-                                       "Maio" "Junho" "Julho" "Agosto"
-                                       "Setembro" "Outubro" "Novembro" "Dezembro"]
-            calendar-day-abbrev-array ["Dom" "Seg" "Ter" "Qua" "Qui" "Sex" "Sab"])
 
+  ;; Definir nomes corretos para cada dia da semana (variaveis existem no emacs como Default)
+      (setq calendar-week-start-day 0
+  	  
+  	  calendar-day-name-array   ["Domingo" "Segunda" "Terca" "Quarta" 
+  				     "Quinta" "Sexta" "Sabado"]
+  	  
+  	  calendar-month-name-array ["Janeiro" "Fevereiro" "Marco" "Abril"
+  				     "Maio" "Junho" "Julho" "Agosto"
+  				     "Setembro" "Outubro" "Novembro" "Dezembro"]
+  	  
+  	  calendar-day-abbrev-array ["Dom" "Seg" "Ter" "Qua" "Qui" "Sex" "Sab"])
+  
   #+end_src
 
 *** Disable Dialog box when executing elisp code
@@ -259,30 +252,19 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
 
 *** Teclas de atalho: termux 'Touch Keyboard'
 #+begin_src emacs-lisp
-    ;;;; Making use of Termux "Touch Keyboard" keys
-       ;; Assegurar vertical scroll no termux usando touch screen: (mouse-wheel-mode &optional ARG
-            (mouse-wheel-mode  1)  ;; To enable  scroll
-          ;;(mouse-wheel-mode -1)  ;; To disable scroll
 
-       ;; Criar horizontal scroll
-          ;; Pesquisa: If your mouse’s wheel can be tilted, or if your touchpad supports it, then you can also enable horizontal scrolling by customizing the variable mouse-wheel-tilt-scroll to a non-nil value
-          ;; source: https://www.gnu.org/software/emacs/manual/html_node/emacs/Mouse-Commands.html
-          ;;(setq mouse-wheel-tilt-scroll t)
+  ;; Making use of Termux "Touch Keyboard" keys
 
-          ;; Mouse para terminal
-             ;; source: https://www.reddit.com/r/emacs/comments/yj1wzd/mouse_mode_disables_scrolling/
-             ;;(xterm-mouse-mode t)
+  ;;; Assegurar vertical scroll no termux usando touch screen: (mouse-wheel-mode &optional ARG)
+      (mouse-wheel-mode -1)  ;; To disable scroll  ; Last line with variable is the one that is set 
+      (mouse-wheel-mode  1)  ;; To enable  scroll  ; Last line with variable is the one that is set 
 
-          ;; Usar Ctrl-Alt-MouseWheel para horizontal scroll
-             (global-set-key (kbd "C-M-<wheel-up>") (lambda () (interactive) (scroll-right 6)))
-             (global-set-key (kbd "C-M-<wheel-down>") (lambda () (interactive) (scroll-left 6)))
-
-          ;; Usando F8 e F9 nas teclas do termux (uDev: Mudar para teclas mais rebuscadas) 
-             (global-set-key (kbd "<f8>") (lambda () (interactive) (scroll-right 6)))
-             (global-set-key (kbd "<f9>") (lambda () (interactive) (scroll-left 6)))
-                ;; uDev: em vez de usar um valor constante, usar uma variavel para se poder ajustar
-                ;; uDev: criar a funcao dv-scroll-help para ensinar a alterar dv-scroll-amount
-                ;; uDev: nessa funcao dv-scroll-help pode ser tambem inserida a instrucao de como installar uma tecla no termux pra fazer isso e qual a tecla de atalho do teclado para se usar tanto no termux quanto no PC
+  ;;; Usando F8 e F9 nas teclas do termux (uDev: Mudar para teclas mais rebuscadas) 
+      (global-set-key (kbd "<f8>") (lambda () (interactive) (scroll-right 6)))
+      (global-set-key (kbd "<f9>") (lambda () (interactive) (scroll-left 6)))
+      ;; uDev: em vez de usar um valor constante, usar uma variavel para se poder ajustar
+      ;; uDev: criar a funcao dv-scroll-help para ensinar a alterar dv-scroll-amount
+      ;; uDev: nessa funcao dv-scroll-help pode ser tambem inserida a instrucao de como installar uma tecla no termux pra fazer isso e qual a tecla de atalho do teclado para se usar tanto no termux quanto no PC
 
 #+end_src
 
@@ -291,15 +273,30 @@ Teclas de atalho Termux F5, F6, F7 reservadas para 'upk' [[Termux Keys: F5, F6, 
 *** Teclas de atalho: 'Scroll Up' + 'Scroll down'
 
 #+begin_src emacs-lisp
-  ;;;; (uDev: Bug) Teclas de atalho: 'Scroll Up' + 'Scroll Down' de uma pagina inteira com 'Shift + Up' e 'Shift + Down'
-     ;; Desligar o uso de Shift para a ferramenta de selecao de texto
+
+  ;; Criar horizontal scroll
+  ;;;    Pesquisa: If your mouse’s wheel can be tilted, or if your touchpad supports it, then you can also enable horizontal scrolling by customizing the variable mouse-wheel-tilt-scroll to a non-nil value
+  ;;;    source: https://www.gnu.org/software/emacs/manual/html_node/emacs/Mouse-Commands.html
+  ;;;    (setq mouse-wheel-tilt-scroll t)
+
+  ;;;    Mouse para terminal
+  ;;;       source: https://www.reddit.com/r/emacs/comments/yj1wzd/mouse_mode_disables_scrolling/
+  ;;;       (xterm-mouse-mode t)
+
+  ;;;    Usar Ctrl-Alt-MouseWheel para horizontal scroll
+           (global-set-key (kbd "C-M-<wheel-up>") (lambda () (interactive) (scroll-right 6)))
+           (global-set-key (kbd "C-M-<wheel-down>") (lambda () (interactive) (scroll-left 6)))
+
+
+  ;; (uDev: Bug, unfinished) Teclas de atalho: 'Scroll Up' + 'Scroll Down' de uma pagina inteira com 'Shift + Up' e 'Shift + Down'
+  ;;;   Desligar o uso de Shift para a ferramenta de selecao de texto
         (setq shift-select-mode nil)  
 
-     ;; (global-set-key (kbd "S-<down>") #'scroll-up-command)
-        (global-set-key (kbd "S-<down>") (lambda () (interactive) (scroll-down-command)))
+  ;;;   (global-set-key (kbd "M-S-<down>") #'scroll-up-command)
+        (global-set-key (kbd "M-S-<down>") (lambda () (interactive) (scroll-down-command)))
 
-     ;; (global-set-key (kbd "S-<up>")   #'scroll-down-command)   
-        (global-set-key (kbd "S-<up>") (lambda () (interactive) (scroll-up-command)))
+  ;;;   (global-set-key (kbd "M-S-<up>")   #'scroll-down-command)   
+        (global-set-key (kbd "M-S-<up>") (lambda () (interactive) (scroll-up-command)))
 
   #+end_src
 
@@ -407,7 +404,7 @@ Teclas de atalho Termux F5, F6, F7 reservadas para 'upk' [[Termux Keys: F5, F6, 
      (global-set-key (kbd "C-«") (lambda () (interactive) (end-of-line)(search-backward ":PROPERTIES:")(org-cycle))) 
 
 #+end_src     
-*** Teclas de atalho: Open|Close previous block of :PROPERTIES: + :END:
+*** Teclas de atalho: Open|Close previous block of :PROPERTIES + END:
 
 #+begin_src emacs-lisp
 
@@ -756,17 +753,17 @@ Find and edit init.el @DRYa
 #+end_src
 
 *** Play sounds
+
+Sound sample: uDev
+
 #+begin_src emacs-lisp
 
-;;; Attempting to play sound
-   (defun dv-sound-test ()
-      (interactive)
-      ;; We can use Shell command M-! termux-media-player play <file>
-      ;; To play/stop music, better send a message to *Messages* buffer to help
-      (play-sound-file (concat v-home Repositories/DRYa/all/etc/example-sound.wav)))
-
-;;; Sound sample: Testing sound
-    ;; uDev
+  ;; Attempting to play sound
+     (defun dv-sound-test ()
+        (interactive)
+        ;; We can use Shell command M-! termux-media-player play <file>
+        ;; To play/stop music, better send a message to *Messages* buffer to help
+        (play-sound-file (concat v-home Repositories/DRYa/all/etc/example-sound.wav)))
 
 #+end_src
 
@@ -2437,3 +2434,4 @@ uDev: add package elisp-bug-hunter (https://github.com/Malabarba/elisp-bug-hunte
 (message "DRYa: init.el: File ended loading until the end")
 
 #+end_src
+
