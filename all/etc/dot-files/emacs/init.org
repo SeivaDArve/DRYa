@@ -145,7 +145,7 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
        ;; Usando F5 nas teclas do termux para dv-insert-new-Entry-upk (por causa de ser tao comum)
           (global-set-key (kbd "<f5>") (lambda () (interactive) (dv-insert-new-Entry-upk)))
 
-       ;; Usando F5 nas teclas do termux para dv-insert-new-Entry-upk (por causa de ser tao comum)
+       ;; Usando F6 nas teclas do termux para dv-insert-new-Entry-upk (por causa de ser tao comum)
           (global-set-key (kbd "<f6>") (lambda () (interactive) (u)))
 
        ;; Usar o F7 como drya-termux-omni-key (com simbolo do Om)
@@ -638,6 +638,67 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
     (setq org-html-doctype "html5")
   
 #+end_src
+
+*** Sobre o Siigo
+
+#+begin_src emacs-lisp
+
+;;; linhas sobre o siigo
+
+  ;; uDev: Algumas abrev tem espcos, por esse motivo, talvez seja melhor criar so 1 funcao que peça interativamente o nome da funcao desejada. Pode incluir read-completion
+
+    (defun dv-print-siigo-ot-type ()
+    (interactive)
+    "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de ot do siigo. Esse documnto que é aberto tem também links de atalho programados em elisp que ao clicar, fazem preencher o buffer anterior com o texto desejado"
+
+     ;; uDev: use either (find-file-noselect) or (find-file-read-only)   
+
+     ;; If running on windows
+     (when (eq system-type 'windows-nt)
+        (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org")))
+
+     ;; If running on Android
+     (when (eq system-type 'gnu/linux)
+        (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org"))))
+
+  ;;; Apoio ao ensaio semanal das bombas de incendio da central de bombagem
+    (defun dv-ensaio-semanal-CBI ()
+    (interactive)
+    "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de info necessario para fazer o arranque as bombas de incendio"
+
+     ;; If running on windows
+     (when (eq system-type 'windows-nt)
+        (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org")))
+
+     ;; If running on Android
+     (when (eq system-type 'gnu/linux)
+        (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org"))))
+
+
+
+
+  (defun gt ()
+      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
+    (interactive)
+    (search-backward "Tipo: ")(end-of-line)
+    (insert "(gt) Comando de iluminação/AVAC através da GTC  - Técnico"))
+
+
+  (defun reu ()
+    (interactive)
+      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
+    (search-backward "Tipo: ")(end-of-line)
+    (insert "(reu) Preparação trabalhos, reuniões de manutenção, etc - Técnico"))
+
+  (defun e-em ()
+    (interactive)
+      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
+    (search-backward "Tipo: ")(end-of-line)
+    (insert "(e-em) Apoio de empresas exteriores"))
+
+
+#+end_src
+
 *** Remainder of file
 #+begin_src emacs-lisp
 
@@ -1374,64 +1435,6 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
     (previous-line)(end-of-line)(insert ";)")
     (message "Script finished:)"))
 
-
-  ;;-----------------------------------------
-  ;; linhas sobre o siigo
-
-  ;; uDev: Algumas abrev tem espcos, por esse motivo, talvez seja melhor criar so 1 funcao que peça interativamente o nome da funcao desejada. Pode incluir read-completion
-
-    (defun dv-print-siigo-ot-type ()
-    (interactive)
-    "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de ot do siigo. Esse documnto que é aberto tem também links de atalho programados em elisp que ao clicar, fazem preencher o buffer anterior com o texto desejado"
-
-     ;; uDev: use either (find-file-noselect) or (find-file-read-only)   
-
-     ;; If running on windows
-     (when (eq system-type 'windows-nt)
-        (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org")))
-
-     ;; If running on Android
-     (when (eq system-type 'gnu/linux)
-        (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org"))))
-
-  ;;; Apoio ao ensaio semanal das bombas de incendio da central de bombagem
-    (defun dv-ensaio-semanal-CBI ()
-    (interactive)
-    "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de info necessario para fazer o arranque as bombas de incendio"
-
-     ;; If running on windows
-     (when (eq system-type 'windows-nt)
-        (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org")))
-
-     ;; If running on Android
-     (when (eq system-type 'gnu/linux)
-        (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org"))))
-
-
-
-
-  (defun gt ()
-      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
-    (interactive)
-    (search-backward "Tipo: ")(end-of-line)
-    (insert "(gt) Comando de iluminação/AVAC através da GTC  - Técnico"))
-
-
-  (defun reu ()
-    (interactive)
-      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
-    (search-backward "Tipo: ")(end-of-line)
-    (insert "(reu) Preparação trabalhos, reuniões de manutenção, etc - Técnico"))
-
-  (defun e-em ()
-    (interactive)
-      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
-    (search-backward "Tipo: ")(end-of-line)
-    (insert "(e-em) Apoio de empresas exteriores"))
-
-
-  ;; fim das linhas sobre o siigo
-  ;;-------------------------------------------------------------------
 
 
   ;; Improving the Undo Redo hotkeys:
