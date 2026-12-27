@@ -25,9 +25,8 @@
    ;;
    ;; Atenção: se iniciamos o Emacs pelo ambiente gráfico (GUI), normalmente o Bash não executa o ~/.bashrc. Nesse caso, a variável pode não estar disponível.
 
-;;; Disable Dialog box when executing elisp code:
-    (setq org-confirm-elisp-link-function nil)
-    ;; source: https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-code-execute-confirmation-dialog
+;; Disable Dialog box when executing elisp code:
+   (setq org-confirm-elisp-link-function nil)
 
 ;;;; Making use of Termux "Touch Keyboard" keys
    ;; Assegurar vertical scroll no termux usando touch screen: (mouse-wheel-mode &optional ARG
@@ -64,7 +63,6 @@
    ;; Usar o F7 como drya-termux-omni-key (com simbolo do Om)
       (global-set-key (kbd "<f7>") (lambda () (interactive)(save-buffer)(kill-emacs)))
 
-
 ;;;; (uDev: Bug) Teclas de atalho: 'Scroll Up' + 'Scroll Down' de uma pagina inteira com 'Shift + Up' e 'Shift + Down'
    ;; Desligar o uso de Shift para a ferramenta de selecao de texto
       (setq shift-select-mode nil)  
@@ -87,7 +85,6 @@
 
 ;;;; Tecla de atalho para inserir comandos do 'vim'
    ;; Alguns emacs para PC vem com 'C-.' como atalho para inserir comandos vim
-
 
 ;;; Changing emacs variable equivalent to $HOME: startup--xdg-config-home-emacs
  ;; Otherwise, it's default is: "~/.config/emacs/"
@@ -139,7 +136,6 @@
 
       ;; (getenv "HOME") ;; Gets the environment variable $HOME
 
-
 ;;; Definir nomes corretos para cada dia da semana (variaveis existem no emacs como Default)
     (setq calendar-week-start-day 0
           calendar-day-name-array ["Domingo" "Segunda" "Terca" "Quarta" 
@@ -159,7 +155,6 @@
       (interactive)
       (shell-command-to-string "am start --user 0 -a andrppoid.intent.action.MAIN -n com.google.android.keep/"))
 
-
 ;;; Attempting to play sound
    (defun dv-sound-test ()
       (interactive)
@@ -167,6 +162,8 @@
       ;; To play/stop music, better send a message to *Messages* buffer to help
       (play-sound-file (concat v-home Repositories/DRYa/all/etc/example-sound.wav)))
 
+;;; Sound sample: Testing sound
+    ;; uDev
 
 ;;; Creating blocks for source code
     (defun dv-code-block ()
@@ -174,17 +171,11 @@
       (setq v_lang (read-string "Qual é a linguagem de programação? "))
       (insert "\n#+NAME: \n#+BEGIN_SRC " v_lang "\n\n#+END_SRC \n"))
 
-
 ;; testing buttons:
    (defun wh/help-hello-world ()
      (interactive)
      (with-help-window (help-buffer)
      (princ "foo_bar is a function.\n\nIt does stuff.")))
-
-;; Note: How to Tangle init.org into init.el (from the terminal... to automate via bash
-   ;; source: https://emacs.stackexchange.com/questions/27126/is-it-possible-to-org-bable-tangle-an-org-file-from-the-command-line 
-   ;; emacs --batch --eval "(require 'org)" --eval '(org-babel-tangle-file "file-to-tangle.org")'
-
 
 ;;; Creating termux links (for example to images) inside emacs
     (defun dv-create-termux-link-w-termux-open ()
@@ -214,18 +205,11 @@
       ;; #+STARTUP: hidestars
 
 
+;; Config minibuffer for vertical auto completion
+      ;;(icomplete-vertical-mode 1)
 
-
-
-
-
-
-
-
-
-
-
-
+;;; Maximize window on startup
+    (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
 ;;; Attempting to config org-agenda
    (when (eq system-type' windows-nt)  ;; If OS type is Windows, then echo out a message
@@ -286,15 +270,6 @@
 ;;	         (interactive)
 ;;          (insert "uDev"))
 
-
-
-
-
-
-
-
-
-
 ;;;; Configure which browser is set to defaulf on startup (according to OS)
      ;; If windows is found
         (when (eq system-type' windows-nt)  ;; If OS type is Windows, then echo out a message
@@ -320,6 +295,10 @@
             (load "/data/data/com.termux/files/home/.emacs.d/libraries/upk/upk.el")
             (message "Dv: Loaded upk.el on GNU/Linux"))
 
+
+;; You can use a load command to evaluate a complete file and therefore install all the functions and variables in the file into Emacs. For example:
+;; (load "~/emacs/upk.el")
+
 ;;; Overriding 'C-c C-l' (org-insert-link) to include: termux-open-emacs-org-mode-images-on-android
     ;; uDev
 
@@ -327,9 +306,6 @@
     (defun om ()
       (interactive)      
       (switch-to-buffer (find-file-noselect "c:/Repositories/omni-log/multiplex.org")))
-
-;;; Config minibuffer for vertical auto completion
-      ;;(icomplete-vertical-mode 1)
 
 ;;; Creating a keybinding for org-agenda
     (global-set-key (kbd "C-x a") #'org-agenda)
@@ -354,69 +330,6 @@
     '((python . t)))
 
 
-
-
-
-
-
-
-;; Installing dracula-theme (From: https://draculatheme.com/emacs)
-   ;;
-   ;; uDev: If dracula-theme is not installed manually inside emacs, this fx at init.el will break the initialization and the remaining if the file will not load after these lines
-   ;;       If is better to comment broken lines than prevent remaining functions to load
-   ;;
-   ;;       (defun add-dracula
-   ;;          ;; Add these to the init file:
-   ;;             (require 'package)
-   ;;             (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
-   ;;             ;; Comment/uncomment this line to enable MELPA Stable if desired.  See `package-archive-priorities`
-   ;;             ;; and `package-pinned-packages`. Most users will not need or want to do this.
-   ;;             ;;(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
-   ;;             (package-initialize)
-   ;;             ;; Note that you'll need to run M-x package-refresh-contents or M-x package-list-packages to ensure that Emacs has fetched the MELPA package list before you can install packages with M-x package-install or similar.
-
-   ;;          ;; To install dracula-theme:
-   ;;             ;; M-x package-install <RET> dracula-theme
-
-   ;;             ;;To load a theme add the following to your init.el
-   ;;             (add-to-list 'custom-theme-load-path "~/.emacs.d/themes")
-   ;;             (load-theme 'dracula t))
-   ;;        
-   ;;       ;; Run previously defined fx:
-   ;;          ;;(add-dracula)
-
-
-
-
-
-
-
-
-
-
-;;; Adding Melpa
-;;   (add-to-list 'package-archives
-;;              '("melpa-stable" . "https://stable.melpa.org/packages/") t)
-;;
-;;    
-;;    ;;(add-to-list 'custom-theme-load-path "c:/Users/Dv-User/AppData/Roaming/.emacs.d/themes")
-;;    ;;(load-theme 'dracula t)
-;;    
-;;    ;;This variable sets every keystroke to be displayed almost immediatly in the echo area"
-;;       (setq echo-keystrokes .1
-;;          "This variable sets every keystroke to be displayed almost immediatly in the echo area"
-;;       )
-;;    
-;;    
-   ;; Config 'dired' to always hide details mode
-;;      (use-package dired
-;;        :hook (dired-mode . dired-hide-details-mode)
-;;        :config
-;;        ;; Colourful columns.
-;;        (use-package diredfl
-;;          :ensure t
-;;          :config
-;;          (diredfl-global-mode 1)))
 
 ;; Search Forward
    (defun f ()
@@ -444,11 +357,64 @@
      (search-backward v_search)
      (message "Repete o comando com: 'C-x z'"))
 
-;;; Sound sample: Testing sound
-    ;; uDev
+;; Installing dracula-theme (From: https://draculatheme.com/emacs)
+   ;;
+   ;; uDev: If dracula-theme is not installed manually inside emacs, this fx at init.el will break the initialization and the remaining if the file will not load after these lines
+   ;;       If is better to comment broken lines than prevent remaining functions to load
+   ;;
+   ;;       (defun add-dracula
+   ;;          ;; Add these to the init file:
+   ;;             (require 'package)
+   ;;             (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+   ;;             ;; Comment/uncomment this line to enable MELPA Stable if desired.  See `package-archive-priorities`
+   ;;             ;; and `package-pinned-packages`. Most users will not need or want to do this.
+   ;;             ;;(add-to-list 'package-archives '("melpa-stable" . "https://stable.melpa.org/packages/") t)
+   ;;             (package-initialize)
+   ;;             ;; Note that you'll need to run M-x package-refresh-contents or M-x package-list-packages to ensure that Emacs has fetched the MELPA package list before you can install packages with M-x package-install or similar.
 
-;;; Maximize window on startup
-    (add-to-list 'default-frame-alist '(fullscreen . maximized))
+   ;;          ;; To install dracula-theme:
+   ;;             ;; M-x package-install <RET> dracula-theme
+
+   ;;             ;;To load a theme add the following to your init.el
+   ;;             (add-to-list 'custom-theme-load-path "~/.emacs.d/themes")
+   ;;             (load-theme 'dracula t))
+   ;;        
+   ;;       ;; Run previously defined fx:
+   ;;          ;;(add-dracula)
+
+;;; Adding Melpa
+;;   (add-to-list 'package-archives
+;;              '("melpa-stable" . "https://stable.melpa.org/packages/") t)
+;;
+;;    
+;;    ;;(add-to-list 'custom-theme-load-path "c:/Users/Dv-User/AppData/Roaming/.emacs.d/themes")
+;;    ;;(load-theme 'dracula t)
+;;    
+;;    ;;This variable sets every keystroke to be displayed almost immediatly in the echo area"
+;;       (setq echo-keystrokes .1
+;;          "This variable sets every keystroke to be displayed almost immediatly in the echo area"
+;;       )
+;;    
+;;
+
+;; Config 'dired' to always hide details mode
+;;      (use-package dired
+;;        :hook (dired-mode . dired-hide-details-mode)
+;;        :config
+;;        ;; Colourful columns.
+;;        (use-package diredfl
+;;          :ensure t
+;;          :config
+;;          (diredfl-global-mode 1)))
+
+;; Funcoes para 'bug fix' do org-dispatch para wikiD.org se tornar wikiD.html e abrir correto no browser
+
+;; Fix htmlize.el (é uma biblioteca do Emacs que converte buffers com destaque de sintaxe (syntax highlighting) em HTML colorido, usado na exportação de arquivos Org para HTML e outros formatos)
+   (use-package htmlize  :ensure t) 
+
+;; Fix async (queremos HTML e nao XHTML)
+   (setq org-html-html5-fancy t)
+   (setq org-html-doctype "html5")
 
 ;;; Vim keybindings
 
@@ -1770,19 +1736,6 @@ This is used only for \"tipo:\""
 (global-set-key (kbd "C-c M-o") 'dv-copy-next-http-to-clipboard)
 
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-;;; Funcoes para 'bug fix' do org-dispatch para wikiD.org se tornar wikiD.html e abrir correto no browser
-
-;;; Fix htmlize.el:  
-;;      é uma biblioteca do Emacs que converte buffers com destaque de sintaxe (syntax highlighting) em HTML colorido, usado na exportação de arquivos Org para HTML (e outros formatos).
-(use-package htmlize  :ensure t) 
-
-;;; Fix async (queremos HTML e nao XHTML)
-(setq org-html-html5-fancy t)
-(setq org-html-doctype "html5")
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 
 
@@ -1845,10 +1798,10 @@ This is used only for \"tipo:\""
 ;;       (setq package-check-signature nil)
 ;;       
 ;;       ;; UTF-8
-       ;; (set-language-environment "UTF-8")
-       ;; (set-default-coding-systems 'utf-8)  ;; If you leave this option, the special characters like "ç" will be converted into octal like "/334"
-       ;; (set-keyboard-coding-system 'utf-8-unix)
-       ;; (set-terminal-coding-system 'utf-8-unix)
+;;       (set-language-environment "UTF-8")
+;;       (set-default-coding-systems 'utf-8)  ;; If you leave this option, the special characters like "ç" will be converted into octal like "/334"
+;;       (set-keyboard-coding-system 'utf-8-unix)
+;;       (set-terminal-coding-system 'utf-8-unix)
 ;;       
 ;;       ;; Backups
 ;;       ;; URL: https://sachachua.com/dotemacs/index.html
@@ -1965,47 +1918,39 @@ This is used only for \"tipo:\""
       ;;(global-set-key (kbd "C->") 'rofrol/tab-region)
       ;;(global-set-key (kbd "C-<") 'rofrol/untab-region)
 
-
-
-;; You can use a load command to evaluate a complete file and thereby install all the functions and variables in the file into Emacs. For example:
-;; (load "~/emacs/upk.el")
-
-
-
 ;; For omni-log:
-     (setq v-time (concat "Dia: " (format-time-string "[%Y-%m-%d %a];")))
+   (setq v-time (concat "Dia: " (format-time-string "[%Y-%m-%d %a];")))
 
-(defun om-gazol ()
-   (interactive)
+   (defun om-gazol ()
+      (interactive)
 
-   ;; uDev: Se o buffer se chamar multiplexer.org, saltar diretamente para o header correspondente com o (concat "Mes" "Ano")
+      ;; uDev: Se o buffer se chamar multiplexer.org, saltar diretamente para o header correspondente com o (concat "Mes" "Ano")
 
-   (setq v_litros (concat (read-string "Foram quantos litros?: ") " Litros;"))
-   (setq v_preco-pr-litro (concat "Preco p/Litro: " (read-string "Qual o preço por litro?: ") ";"))
-   (setq v_posto  (read-string "Posto? (Cepsa: C) (BP: B) (Prio: P) (Galp: G): "))
-                  (when (or (string-equal v_posto "c") (string-equal v_posto "C"))
-                        (setq v_posto "Cepsa;"))
+      (setq v_litros (concat (read-string "Foram quantos litros?: ") " Litros;"))
+      (setq v_preco-pr-litro (concat "Preco p/Litro: " (read-string "Qual o preço por litro?: ") ";"))
+      (setq v_posto  (read-string "Posto? (Cepsa: C) (BP: B) (Prio: P) (Galp: G): "))
+                     (when (or (string-equal v_posto "c") (string-equal v_posto "C"))
+                           (setq v_posto "Cepsa;"))
 
-                  (when (or (string-equal v_posto "p") (string-equal v_posto "P"))
-                        (setq v_posto "Prio;"))
+                     (when (or (string-equal v_posto "p") (string-equal v_posto "P"))
+                           (setq v_posto "Prio;"))
 
-                  (when (or (string-equal v_posto "b") (string-equal v_posto "B"))
-                        (setq v_posto "BP;"))
+                     (when (or (string-equal v_posto "b") (string-equal v_posto "B"))
+                           (setq v_posto "BP;"))
 
-                  (when (or (string-equal v_posto "g") (string-equal v_posto "G"))
-                        (setq v_posto "Galp;"))
+                     (when (or (string-equal v_posto "g") (string-equal v_posto "G"))
+                           (setq v_posto "Galp;"))
 
-   (setq v_preco     (concat (read-string "Qual foi o preço em euros €?: ") " €;"))
-   (setq v_tipo_comb (concat "Tipo de combst: " (read-string "Qual o tipo de combustivel? (simples: S) (aditivado: A): ") ";" ))
-   (setq v_km        (concat (read-string "Quantos KM marcava o painel?: ") " Km;"))
-   (setq v_dia       (read-string "Que dia foi? (Em Branco = Hoje): "))
-   (insert "Gazol: " v-time " " v_litros " " v_posto " " v_preco " " v_km " " v_tipo_comb " " v_preco-pr-litro " " v_dia))
+      (setq v_preco     (concat (read-string "Qual foi o preço em euros €?: ") " €;"))
+      (setq v_tipo_comb (concat "Tipo de combst: " (read-string "Qual o tipo de combustivel? (simples: S) (aditivado: A): ") ";" ))
+      (setq v_km        (concat (read-string "Quantos KM marcava o painel?: ") " Km;"))
+      (setq v_dia       (read-string "Que dia foi? (Em Branco = Hoje): "))
+      (insert "Gazol: " v-time " " v_litros " " v_posto " " v_preco " " v_km " " v_tipo_comb " " v_preco-pr-litro " " v_dia))
 
-
-;;; Fx para ativar|desativar mouse-1 (click esquerdo do rato) para que ao clicar no asterisco dos headers org-mode faca org-cycle e que o header abra|feche. Esta funcao pode ser ativada|desativada com 'C-c M-r' ou com 'M-x dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers' These click will do to the header the sabe TAB does (opens and closes)
+;; Fx para ativar|desativar mouse-1 (click esquerdo do rato) para que ao clicar no asterisco dos headers org-mode faca org-cycle e que o header abra|feche. Esta funcao pode ser ativada|desativada com 'C-c M-r' ou com 'M-x dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers' These click will do to the header the sabe TAB does (opens and closes)
    (progn
      (require 'org)
-
+ 
      ;; Função para abrir/fechar cabeçalhos com o botão central
      (defun org-middle-click-toggle-heading (event)
        (interactive "e")
@@ -2018,19 +1963,19 @@ This is used only for \"tipo:\""
                       (< position (match-end 1)))
                  (org-cycle)
                (message "Clica diretamente nos asteriscos do cabeçalho."))))))
-
+ 
      ;; Modo menor para controlar a funcionalidade
      (defvar org-middle-click-toggle-mode-map
        (let ((map (make-sparse-keymap)))
          (define-key map [mouse-1]
            #'org-middle-click-toggle-heading)
          map))
-
+ 
      (define-minor-mode org-middle-click-toggle-mode
        "Alterna cabeçalhos Org com o botão central do rato."
        :lighter " MiddleClick"
        :keymap org-middle-click-toggle-mode-map)
-
+ 
      ;; Ativação/desativação interativa
      (defun dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers ()
        (interactive)
@@ -2042,17 +1987,15 @@ This is used only for \"tipo:\""
                   (if org-middle-click-toggle-mode
                       "ATIVADO"
                     "DESATIVADO"))))
-
+ 
      ;; Atalho de teclado
      (with-eval-after-load 'org
        (define-key org-mode-map
          (kbd "C-c M-r")
          #'dv-toggle-middle-mouse-click-to-toggle-org-cycle-on-org-headers))
-
+ 
      (add-hook 'org-mode-hook #'org-middle-click-toggle-mode)
-
+ 
      (message "Org Middle Click configurado com sucesso."))
 
-
-
-(message "DRYa: init.el: File ended loading")
+(message "DRYa: init.el: File ended loading until the end")
