@@ -1,28 +1,29 @@
-;; -*- lexical-binding: t; -*-   ;;; Solving startup problem where buffer *warning* allways shows to declare variable "lexical-binding" either "t" or "nil". This must be the first line in the init.el file
+;; -*- lexical-binding: t; -*-
 
-;;;; Title: init.el (dot-files by Seiva D'Arve)
-;;   Author: David Rodrigues (Seiva D'Arve)
-;;   Description: First file of configurations loaded by emacs
+;; Title: init.el 
+;; Author: David Rodrigues (Seiva D'Arve)
+;; Description: First file of configurations loaded by emacs (but tangled from init.org)
 
-;; uDev: Para que este ficheiro seja inteiramente criado em org-mode: https://www.youtube.com/watch?v=Dkoy3NrLN9g
-;;;; Title navigation tutorial
-    ;; Press 'M-x occur ;;; ' (with a space after the 3 ; )
-    ;;   to navigate this file by titles (using emacs)
-    ;;   Otherwise, if you view this file as org-mode, just [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
-    ;;   To activate org-mode, just type "Alt-x org-mode"
-    ;; ';;; End'  Means the end of such title
+;; Title navigation tutorial
+;;
+;;    Press 'M-x occur ;;; ' (with a space after the 3 ; )
+;;      to navigate this file by titles (using emacs)
+;;      Otherwise, if you view this file as org-mode, just [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
+;;      To activate org-mode, just type "Alt-x org-mode"
+;;      ';;; End'  Means the end of such title
 
-;; uDev: quando "C-c ." é utilizado no pc e no android, um deles mensciona os dias da semana em portugue e outro em ingles. Convem colocar ambos em unisono, em yoga, em sync
+;; uDev: quando "C-c ." é utilizado no pc e no android, um deles mensciona os dias da semana em portugues e outro em ingles.
+;;       Convem colocar ambos em unisono, em yoga, em sync
 
-;;; Get environment variables from Bash
-    (defvar __RC_OS__ (getenv "__RC_OS__"))  ;; Guardar numa variavel elisp
-    ;; Nota: Como concatenar com mais info: `(concat (getenv "__R__") "/ficheiro.txt")`
-    ;;
-    ;;                                  ou: (setq minha-var "ola")
-    ;;                                      (concat minha-var "/mundo")
+;; Get environment variables from Bash
+   (defvar __RC_OS__ (getenv "__RC_OS__"))  ;; Guardar numa variavel elisp
 
-    ;; Atenção: se iniciamos o Emacs pelo ambiente gráfico (GUI), normalmente o Bash não executa o ~/.bashrc. Nesse caso, a variável pode não estar disponível.
-
+   ;; Nota: Como concatenar com mais info: `(concat (getenv "__R__") "/ficheiro.txt")`
+   ;;
+   ;;                                  ou: (setq minha-var "ola")
+   ;;                                      (concat minha-var "/mundo")
+   ;;
+   ;; Atenção: se iniciamos o Emacs pelo ambiente gráfico (GUI), normalmente o Bash não executa o ~/.bashrc. Nesse caso, a variável pode não estar disponível.
 
 ;;; Disable Dialog box when executing elisp code:
     (setq org-confirm-elisp-link-function nil)
@@ -53,7 +54,7 @@
             ;; uDev: criar a funcao dv-scroll-help para ensinar a alterar dv-scroll-amount
             ;; uDev: nessa funcao dv-scroll-help pode ser tambem inserida a instrucao de como installar uma tecla no termux pra fazer isso e qual a tecla de atalho do teclado para se usar tanto no termux quanto no PC
 
-       
+
    ;; Usando F5 nas teclas do termux para dv-insert-new-Entry-upk (por causa de ser tao comum)
       (global-set-key (kbd "<f5>") (lambda () (interactive) (dv-insert-new-Entry-upk)))
 
@@ -99,7 +100,7 @@
        (setq startup--xdg-config-home-emacs "/mnt/c/Users/Dv-User/AppData/Roaming/.emacs.d/.")
        (setq v-home "/mnt/c/Users/Dv-User/AppData/Roaming/.emacs.d/.")
        (setq ~ "/mnt/c/Users/Dv-User/AppData/Roaming/.emacs.d/."))
- 
+
     (defun win-home-dir-option-2-of-2 ()
        "Possible dependency for the set of $HOME variable on WSL2 systems."
        ;; uDev: Roaming is not a good HOME dir. Alterar para outro sitio
@@ -107,13 +108,13 @@
        (setq v-home "/mnt/c/dv-wsl-ubuntu")
        (setq HOME "/mnt/c/dv-wsl-ubuntu")
        (setq ~ "/mnt/c/dv-wsl-ubuntu"))
- 
+
     (when (eq system-type 'windows-nt)
           (message "Dv: Defining 3 home vars for: Windows WSL2")
           ;; Choose only one of these 2:
              ;;(win-home-dir-option-1-of-2)
              (win-home-dir-option-2-of-2))
-          
+
 
  ;; If running on Android
     (when (string-match-p "android" system-configuration)
@@ -121,7 +122,7 @@
           (setq startup--xdg-config-home-emacs "/data/data/com.termux/files/home/")
           (setq ~ "/data/data/com.termux/files/home/")
           (setq v-home "/data/data/com.termux/files/home/"))
- 
+
 
 
 
@@ -135,7 +136,7 @@
       ;;(setq v-repos-center (shell-command-to-string "echo $__RC_OS__"))
         (setq v-home (file-name-directory (or load-file-name user-init-file)))
         (setq v-repos-center (concat v-home "Repositories/"))
-         
+
       ;; (getenv "HOME") ;; Gets the environment variable $HOME
 
 
@@ -249,8 +250,8 @@
       (setq org-insert-heading-respect-content nil)
       (setq org-log-done nil)
       (setq org-log-into-drawer nil)
-      
-      
+
+
       (use-package org
         ;; Improving `C-c C-t` (same as `org-todo`) to keep a :logbook: of when the task was changed when Done
         :ensure nil ; do not try to install it as it is built-in
@@ -259,7 +260,7 @@
         (setq org-insert-heading-respect-content t)
         (setq org-log-done 'time)
         (setq org-log-into-drawer t)
-      
+
 
 
         ;; (setq org-directory "~/directory-X")          ;; ORIGINAL CONFIG
@@ -272,12 +273,12 @@
         ;;            "~/org"
         ;;            "~/notes/todo.org"
         ;;            "~/.code/project.org"))
-               
+
         ;; Learn about the ! and more by reading the relevant section of the
         ;; Org manual.  Evaluate: (info "(org) Tracking TODO state changes")
         (setq org-todo-keywords
               '((sequence "TODO(t)" "WAIT(w!)" "DOING(i)" "|" "CANCEL(c!)" "DONE(d!)"))))
-      
+
 
 
       ;; Creating interactive fx to add current file to org-agenda files
@@ -339,7 +340,7 @@
   (interactive)
   (message "dv: eval-buffer: configs reloaded")
   (eval-buffer (current-buffer)))
-  
+
 (defun td ()
   (interactive)
   (beginning-of-line)(insert "- [ ] "))
@@ -533,7 +534,7 @@
   (interactive)
   (message "Dv: Toggle text wrap on")
   (visual-line-mode t))
-     
+
 (defun nowrap ()
   (interactive)
   (message "Dv: Toggle text wrap off")
@@ -543,7 +544,7 @@
   (interactive)
   (global-display-line-numbers-mode)
   (message "Dv: toggled line numbers mode globaly"))
-    
+
 (defun dv-org-header-focus-current-only ()
   (interactive)
    (message "Dv: A Focar o header atual, simulando que mais nenhum header existe no buffer `C-x n s` usa `C-x n w` para sair desse modo")
@@ -554,7 +555,7 @@
   (message "Dv: A nao Focar so o header atual, mas sim todos os headers do buffer `C-x n w`. Usa `C-x n s` para focar outro header")
   (widen))
 
-   
+
 
 (defun copy-target-number-from-current-line-to-kill-ring ()
   ;; Function used at: dv-add-id-line as 'copy'
@@ -595,7 +596,7 @@
   (setq v-time-3 (format-time-string ")(Mês %m %b)(Ano %Y)(%kh:%Mmin:%Ss)")) ;; ------------ Part 3 of the time string to be printed
   ;;(setq v_id_time (format-time-string "(Dia %d %a)(Mês %m %b)(Ano %Y)(%kh:%Mmin:%Ss)")) ;; Usada se nao houver traducao
   (message (concat "Data atual: " v-time-1 v-dia v-time-3)))
-   
+
 ;; uDev: add package elisp-bug-hunter (https://github.com/Malabarba/elisp-bug-hunter)
 
 (defun u ()
@@ -712,7 +713,7 @@ Usado nas Fx:
    ;; Alternative, set the var to n number of spaces:
       ;; Source: https://www.emacswiki.org/emacs/IndentationBasics
       ;; (setq tab-width 3) ; or any other preferred value
-  
+
 
 
 
@@ -735,7 +736,7 @@ Por enquanto, se esta em vigor das 23h00 as 08h00,
 sera acrescentado +1 ao numero do dia; +1 ao dia da semana; +1 ao mes, se necessario; +1 ao ano, se necessario"
 
   ;; Fx Original: (insert (format-time-string "<%Y-%m-%d ") v-dia "> ")  ;; A variavel v-dia já substituir %a e contempla a tradução direta de EN > PT
- 
+
   (setq v-hour-num (format-time-string "%H")) ;; Preencher a variavel v-hour-num com a hora atual: %H
   ;;(setq v-dia-num  (format-time-string "%d")) ;; Preencher a variavel v-hour-num com o dia atual:  %d
   ;;(setq v-mes-num  (format-time-string "%m")) ;; Preencher a variavel v-hour-num com o mes atual:  %m
@@ -765,7 +766,7 @@ sera acrescentado +1 ao numero do dia; +1 ao dia da semana; +1 ao mes, se necess
                     (string-equal v-hour-num "23"))
                 (string-equal v_turno "N"))
            (let ((one-day-seconds (* 24 60 60)))  ;; Definido quantos segundos tem 1 dia, para se poder fazer uso da fx `time-add`
-	        (insert (format-time-string "<%Y-%m-%d" (time-add (current-time) (seconds-to-time one-day-seconds))) " (+1 Dia) > ")))  ;; Inserido o timestamp atual com horas formatadas e adicionado tempo em segundos a esse tempo atual
+                (insert (format-time-string "<%Y-%m-%d" (time-add (current-time) (seconds-to-time one-day-seconds))) " (+1 Dia) > ")))  ;; Inserido o timestamp atual com horas formatadas e adicionado tempo em segundos a esse tempo atual
        ;; Substituidas as 2 linhas de baixo pelas 2 de cima (ajuda do chat GPT)
        ;;(progn (insert (format-time-string "<%Y-%m-%d ") "(+1 Dia)" v-dia "> ")  ;; uDev: clue to fix this function: (org-insert-time-stamp (current-time) +1d )
        ;;       (message "Foi inserido uma data diferente, corrija se necessario")))
@@ -827,7 +828,7 @@ uDev: <inserir-aqui: todas as Fx das quais esta Fx depende>"
 
   ;; Quando é dia de turno (B, C, N) excluindo (Fg e outros):
      (when (or (string-equal v_turno "N") (string-equal v_turno "B") (string-equal v_turno "C"))
-         
+
          ;; Se nao é folga, perguntar quem rendi
             (setq v_rendi (read-string "Quem rendi: "))
 
@@ -848,14 +849,14 @@ uDev: <inserir-aqui: todas as Fx das quais esta Fx depende>"
          ;; Se o turno for "B", inserir rotinas:
             (when (string-equal v_turno "B")
                   (rotina-manha))
-             
+
          ;; Se o turno for "B" ao fim-de-semana, inserir tambem rotinas AVAC e legionela:
             (when (and (string-equal v_turno "B")
                        (or (string-equal v-dia "Sab")(string-equal v-dia "Dom")))
                   (rotina-avac)
                   (rotina-legionela)
                   (rotina-reuniao-bom-dia))
-             
+
          ;; Inserir mais texto neutro (Pos-requisitos + PROPERTIES)
             (insert "\n- [ ] Pos-Requisitos ")
             (insert "\n" ":PROPERTIES:\n")
@@ -919,8 +920,8 @@ uDev: <inserir-aqui: todas as Fx das quais esta Fx depende>"
 
   ;; Quando é dia de turno (B, C, N) excluindo (Fg e outros):
      (when (or (string-equal v_turno "N") (string-equal v_turno "B") (string-equal v_turno "C")))
-         
-             
+
+
 
          ;; Fechar convenientemente o texto entre :PROPERTIES: e :END: de todo o turno
             (u)
@@ -1047,9 +1048,9 @@ Notas {
 
 (defun dv-transfer-ot ()
    "Usa as funçoes 'oj' e 'dv-add-id-line' 
-    
+
 tambem usa dv-transfer-ot-ID-link-uninteractive que extrai da linha atual o ID, sobe ao inicio do buffer e pesquisa esse ID para a frente"
-   
+
    (interactive)
 
    ;; Copy current entry line
@@ -1166,7 +1167,7 @@ uDev:
    (setq v_page (read-string "Do que precisa de saber? "))
    (when (string-equal v_page "location")
          (message "Showing cheat sheet about emacs: ")  
-         
+
           ;; If this condition if found true, open file in other window ;; (switch-to-buffer) is also possible to open in same window
             (switch-to-buffer-other-window (find-file-noselect "~/location-test"))))
 
@@ -1257,13 +1258,13 @@ uDev:
    (setq increm-num 1)  ;; Number to be used to define the character to be pasted
 
    (global-set-key (kbd "C-c c")
-   		   (lambda () (interactive)
-		      (save-excursion
-		       ;; Replaces an empty checkbox [ ] with a checkbox with an "-" like [-]
-		       (beginning-of-line)
-		       (search-forward "]")
-		       (backward-char 2)
-		       (delete-char 1)
+                   (lambda () (interactive)
+                      (save-excursion
+                       ;; Replaces an empty checkbox [ ] with a checkbox with an "-" like [-]
+                       (beginning-of-line)
+                       (search-forward "]")
+                       (backward-char 2)
+                       (delete-char 1)
              (when (eq increm-num 5) (progn (insert "P")(setq increm-num 6)))  ;; P ;; Pronto para ser introduzido no siigo
              (when (eq increm-num 4) (progn (insert "X")(setq increm-num 5)))  ;; X ;; Tempos ja inseridos no siigo
              (when (eq increm-num 3) (progn (insert " ")(setq increm-num 4)))  ;;   ;; Nada feito ainda
@@ -1308,7 +1309,7 @@ uDev:
 (defun dv-del-line-link ()
   (interactive)
   (insert "[[elisp:(progn (beginning-of-line)(kill-line)(kill-line))][(del)]] "))
-  
+
 
 
 
@@ -1400,22 +1401,22 @@ uDev:
   ;; We will use 2 points to define where to start copying and stop copying. Lets define first point:
   ;; Saving cursor position as a variable v-1 (in the beggining of the line)
      (beginning-of-line)(setq v-1 (point))
-  
+
   ;; Before storing the end position of the line, lets add 2 new lines to it, so that we give new lines to the next buffer
      (end-of-line)(insert ?\n ?\n) ;; You could also use (next-line) if you were not at the bottom of the buffer already
 
   ;; Store the second (and last) point as the end of the new line we made
      (setq v-2 (point))
-   
+
   ;; Sending to new buffer the whole line we choose (from starting point to ending point)
      (append-to-buffer "*scratch*" v-1 v-2)
-     
+
   ;; Restore cursor position at the original buffer at the first line where we decided to copy 
      (previous-line)(previous-line)(end-of-line)
 
   ;; Now let's delete the unwanted 2 new lines
      (delete-forward-char 2)
-     
+
   ;; Defining a shortcut (smaller name for this function)
      (defun copy ()
        (dv-copy-line-to-scratch-buffer)))
@@ -1445,7 +1446,7 @@ uDev:
    (delete-region v-beg v-end) 
    (insert v-original-clipboard)
    (goto-char v-point))
- 
+
 (defun copy-text-from-double-colon-to-double-colon ()
    "Used to copy between :: and ::"
    (setq v-point (point))
@@ -1465,7 +1466,7 @@ uDev:
    (insert v-original-clipboard)
    ;;(goto-char v-point)
    )
- 
+
 (defun copy-text-from-double-colon-to-closed-curly-bracket ()
    "Used to copy between :: and }"
    (setq v-point (point))
@@ -1507,7 +1508,7 @@ This is used only for \"tipo:\""
   (interactive)
   (display-line-numbers-mode))
   ;; uDev: Adicionar tambem numeros relativos como no `vim`
-  
+
 
 
 (defun dv-add-ot-just-text ()
@@ -1516,7 +1517,7 @@ This is used only for \"tipo:\""
   ;;(f-more-options-dv-add-ot-just-text)
   (insert "\nOT {\n")
   ;; Note: The folowing text has a prefix :: that is used for detection of the beginnig of next line
-     
+
      (insert "   :: \n")
 
      ;; For Tipo, choose either with or without links:
@@ -1639,10 +1640,10 @@ This is used only for \"tipo:\""
   (interactive "sTable name: \nsType of query: \nsFields to get: ")
   (message "%s (%s) from %s" type field table)
 )
-      
-     
-     
-     
+
+
+
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (defun dv-1st-save-line-for-siigo-update ()
@@ -1742,7 +1743,7 @@ This is used only for \"tipo:\""
 (defun dv-copy-next-http-to-clipboard ()
   "Na linha atual, do cursor para a frente, procura pela palavra 'http'. Vai té ao proximo espaço em branco ou até ao final da linha. Se encontrar, copia o link inteiro para o clipboard. Se nao encontrar, volta ao inicio da linha e tenta de novo"
   (interactive)
-  
+
   (let ((start-point (point))
         (found nil)
         (search-start (point))
@@ -1804,7 +1805,7 @@ This is used only for \"tipo:\""
 
 ;;       ;;(setq initial-scratch-message 
 ;;               ";; Scratch-buffer\n\n")
-               
+
 ;;       
 ;;       ;; Size of the starting Window
 ;;       (setq initial-frame-alist '((top . 1)

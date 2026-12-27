@@ -44,6 +44,7 @@
       v_REPO_upk=$__RC_OS__/upk
 
      v_initEL_file="$__RC_OS__/DRYa/all/etc/dot-files/emacs/init.el"
+     v_initORG_file="$__RC_OS__/DRYa/all/etc/dot-files/emacs/init.org"
 
 
 
@@ -262,13 +263,29 @@ function f_edit_dryaGPG {
    vim $__RC_OS__/DRYa/all/bin/drya-GnuPG.sh
 }
 
-function f_edit__init_file_emacs {
+function f_edit__init_el__file_emacs {
    # Important: fluNav depends on this function
    # This edits the init file ALWAYS on the repo 'drya' first and THEN copies to ~
    # This way we know we can easily upload the file
 
    # First we edit the original/centralized file with our favourite text editor
       bash e $v_initEL_file 
+
+   # After edition, independently of the text editor (read Note*1), some changes are same. Therefore, to
+   # avoid duplication, we create a function to keep it simple and avoid spaghetti code
+      f_manage_init_and_libraries_after_mod
+
+      # Note*1: In this fluNav there are 2 options that choose 2 text editors (vim and emacs) 
+      #         to call the same function "f_manage_init_and_libraries_after_mod"
+}
+
+function f_edit__init_org__file_emacs {
+   # Important: fluNav depends on this function
+   # This edits the init file ALWAYS on the repo 'drya' first and THEN copies to ~
+   # This way we know we can easily upload the file
+
+   # First we edit the original/centralized file with our favourite text editor
+      bash e $v_initORG_file 
 
    # After edition, independently of the text editor (read Note*1), some changes are same. Therefore, to
    # avoid duplication, we create a function to keep it simple and avoid spaghetti code
@@ -670,7 +687,8 @@ function f_menu_fzf_F {
       L11='11. |      | Edit (vim)   | source-all-moedaz-files'
       L10='10. |      | Edit (vim)   | .vimrc'
        L9='9.  |      | Edit (e)     | 1st.org'
-       L6='6.  |  6   | Edit (e)     | emacs-init'
+       L6='6.  |  6   | Edit (e)     | emacs-init-el'
+       L7='7.  |  7   | Edit (e)     | emacs-init-org'
 
        L4='4.  | `ee` | Toggle text editor'
        L2='2.  | `rs` | Reload Terminal | `F 0` or `rs`'
@@ -692,7 +710,8 @@ function f_menu_fzf_F {
       [[ $v_list =~ "11. " ]] && f_edit__source_all_moedaz_files
       [[ $v_list =~ "10. " ]] && f_edit__vimrc
       [[ $v_list =~ "9.  " ]] && f_edit__1st_emacs
-      [[ $v_list =~ "6.  " ]] && f_edit__init_file_emacs
+      [[ $v_list =~ "6.  " ]] && f_edit__init_el__file_emacs
+      [[ $v_list =~ "7.  " ]] && f_edit__init_org__file_emacs
       [[ $v_list =~ "4.  " ]] && eval ee
       [[ $v_list =~ "2.  " ]] && source ~/.bashrc
       [[ $v_list =~ "5.  " ]] && f_help
@@ -1469,6 +1488,12 @@ function f_action {
       bash e $v_initEL_file 
       f_manage_init_and_libraries_after_mod 
 
+   elif [ $v_nm == "init_org" ]; then
+      f_greet
+      f_talk; echo "Opening init.org @DRYa with text editor \`e\`"
+      bash e $v_initORG_file
+      f_manage_init_and_libraries_after_mod 
+
    elif [ $v_nm == "tmux" ]; then
 
       f_greet
@@ -1700,7 +1725,8 @@ function F {
       elif [ $1 == "3"        ]; then v_nm="jarve-sentinel";         f_action; cd $__RC_OS__/DRYa/all/bin/ && vim jarve-sentinel.sh; f_up
       elif [ $1 == "4"        ]; then v_nm="traitsID";               f_action; cd $__RC_OS__/DRYa/all/boot && vim traitsID.sh; f_up
       elif [ $1 == "5"        ]; then v_nm="F5";                     f_action; # Refresh the entire terminal 
-      elif [ $1 == "6"        ]; then v_nm="init";                   f_action; # Open init.el from emacs configs
+      elif [ $1 == "6"        ]; then v_nm="init";                   f_action; # Open init.el from emacs configs @DRYa
+      elif [ $1 == "7"        ]; then v_nm="init_org";               f_action; # Open init.org for emacs configs @DRYa
       elif [ $1 == "wd"       ]; then v_nm="wikiD";                  f_action; cd $__RC_OS__/wikiD && EM wikiD.org; f_up
       elif [ $1 == "cv"       ]; then v_nm="curriculum";             f_action; echo "Opening curriculum vitae"; emacs /data/data/com.termux/files/home/Repositories/DRYa-moedaz/all/real-documents/CC/currriculo-vitae-Dv.org; f_up
       elif [ $1 == "links"    ]; then v_nm="ss_links";               f_action; echo "uDev: open shiva sutra links"; f_up
