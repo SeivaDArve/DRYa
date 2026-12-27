@@ -191,6 +191,71 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
   ;;;; Tecla de atalho para inserir comandos do 'vim'
      ;; Alguns emacs para PC vem com 'C-.' como atalho para inserir comandos vim
 
+
+
+
+  ;;; Vim keybindings
+
+      ;; Open lines
+         (global-set-key (kbd "C-o")   (lambda () (interactive)(end-of-line)(insert "\n")))
+         (global-set-key (kbd "C-M-o") (lambda () (interactive)(beginning-of-line)(insert "\n")(previous-line)))
+
+  ;; uDev: Create hotkey to mimic 'M-x' and then the vim key
+     ;; like: 'C-.' to call vim commands
+         (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
+
+  ;; Vim keys interactive prompt
+     (defun vim-key-search ()
+       (interactive)
+       (setq v-search-vim (read-string "Qual é o atalho do vim? "))
+       (when (string-equal v-search-vim "G")(end-of-buffer))
+       (when (string-equal v-search-vim "gg")(beginning-of-buffer))
+       (when (string-equal v-search-vim "zz")(zz)))
+
+  ;; Functions like vim (but needs always to call M-x)
+     (defun zz ()
+       (interactive)
+       (save-buffer)
+       (message "Dv: Buffer saved")
+       (sleep-for 2)
+       (kill-emacs))
+
+     (defun w ()
+       (interactive)
+       (save-buffer)
+       (message "Dv: Buffer Saved"))
+
+     (defun yy ()
+       ;; C-x y
+       (interactive)
+       "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
+
+        Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
+       (setq myLine
+              (buffer-substring-no-properties
+              (line-beginning-position)
+              (line-end-position)))
+
+       (beginning-of-line)(kill-line)(yank)
+       (message "yy: The entire line was copied (to var: myLine and to kill-ring)"))
+
+           (global-set-key "\C-xy" 'yy)
+
+     (defun dd ()
+       (interactive)
+       (beginning-of-line)(kill-line)(delete-char 1))
+
+     (defun p ()
+       (interactive)
+       (end-of-line)(insert "\n")(yank)
+       (message "p: Pasted one line below"))
+
+     (defun P ()
+       (interactive)
+       (beginning-of-line)(insert "\n")(previous-line)(yank)
+       (message "p: Pasted one line above"))
+
+  
 #+end_src
 
 *** Variables: $HOME
@@ -485,7 +550,7 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
 
 #+end_src
 
-*** Config Interactive functions
+*** Setting some Interactive functions
 
 #+begin_src emacs-lisp
   ;;; Creating an interactive function to open omni-log
@@ -545,8 +610,110 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
 
 
 
+  (defun view ()
+    "Shortcut for (org-overview)"
+    (interactive)
+    (org-overview))
+
+  (defun dv-truncate-lines-on ()
+    (interactive)
+    (message "Dv: Set toggle-truncate-lines to on")
+    (toggle-truncate-lines 1))
+
+  (defun dv-truncate-lines-off ()
+    (interactive)
+    (message "Dv: Set toggle-truncate-lines to off")
+    (toggle-truncate-lines -1))
+
+  (defun dv-truncate-lines-toggle ()
+    (interactive)
+    (toggle-truncate-lines))
+
+  (defun wrap ()
+    (interactive)
+    (message "Dv: Toggle text wrap on")
+    (visual-line-mode t))
+
+  (defun nowrap ()
+    (interactive)
+    (message "Dv: Toggle text wrap off")
+    (visual-line-mode -1))
+
+  (defun numbers ()
+    (interactive)
+    (global-display-line-numbers-mode)
+    (message "Dv: toggled line numbers mode globaly"))
+
+  (defun dv-org-header-focus-current-only ()
+    (interactive)
+     (message "Dv: A Focar o header atual, simulando que mais nenhum header existe no buffer `C-x n s` usa `C-x n w` para sair desse modo")
+     (org-narrow-to-subtree))
+
+  (defun dv-org-header-focus-all ()
+    (interactive)
+    (message "Dv: A nao Focar so o header atual, mas sim todos os headers do buffer `C-x n w`. Usa `C-x n s` para focar outro header")
+    (widen))
 
 
+
+
+#+end_src
+
+*** Setting Functions for UPK
+**** Preparing visualization after opening dailyLOG
+#+begin_src emacs-lisp
+
+  (defun u ()
+     "When opening dailyLOG for UPK, prepare visialization"
+     (interactive)
+     (org-overview)
+     (end-of-buffer)
+     (org-reveal)
+     (visual-line-mode)
+     ;;(global-set-key "\C-x\C-a ." 'u)
+     )
+
+  
+  (defun upk-mode ()
+    "Faz o mesmo que a função 'u' que costuma ser chamada com M-x u"
+    (interactive)
+    (u))
+
+#+end_src
+**** dv-add-id-line
+
+#+begin_src emacs-lisp
+  (defun copy-target-number-from-current-line-to-kill-ring ()
+    ;; Function used at: dv-add-id-line as 'copy'
+    ;; Suestion: ID: <<ID-18012024-113454-482622000>> (help / copy)
+    ;;    (global-set-key (kbd "C-?") (lambda () (interactive) )))
+    ;; [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
+    ;;  (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring][(copy)]]"))
+    (interactive)
+    (save-excursion
+    (beginning-of-line)
+    (search-forward "<<")
+    (setq v-beg (point))
+    (cua-set-mark)
+    (search-forward ">>")
+    (forward-char -2)
+    (setq v-end (point))
+    (kill-ring-save v-beg v-end)))
+
+  (defun dv-add-id-line ()
+    "Adds a line of text with a unique number in order to facilitate internal links. Mix of text with: ID- then adds day number, then month number, then year number, then hiphen '-', then hour number from (0-24), then, minute number, then seconds number, then hiphen '-', then nanoseconds in order for 2 functions dv-add-id-line to be different when the user wants 2 ain the same second
+    See format possibilities here: https://www.gnu.org/software/emacs/manual/html_node/elisp/Time-Parsing.html"
+    (interactive)
+    (setq v_id_time (format-time-string "ID-%d%m%Y-%k%M%S-%N"))
+
+     ;; Choose 1 of both:
+          (insert "ID: <<" v_id_time ">> ( ")
+          ;;(insert "ID-with-emacs-target { <<" v_id_time ">> } (origin)")
+
+    (insert "[[elisp:(message \"\\n\\nEste ID é onde varios links vem parar, é um numero unico que outros links procuram\")][help]]")
+    (insert " / ")
+    (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring)][copy]]")
+    (insert " ) "))
 #+end_src
 
 *** Install dracula theme
@@ -702,144 +869,6 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
 *** Remainder of file
 #+begin_src emacs-lisp
 
-  ;;; Vim keybindings
-
-      ;; Open lines
-         (global-set-key (kbd "C-o")   (lambda () (interactive)(end-of-line)(insert "\n")))
-         (global-set-key (kbd "C-M-o") (lambda () (interactive)(beginning-of-line)(insert "\n")(previous-line)))
-
-  ;; uDev: Create hotkey to mimic 'M-x' and then the vim key
-     ;; like: 'C-.' to call vim commands
-         (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
-
-  ;; Vim keys interactive prompt
-     (defun vim-key-search ()
-       (interactive)
-       (setq v-search-vim (read-string "Qual é o atalho do vim? "))
-       (when (string-equal v-search-vim "G")(end-of-buffer))
-       (when (string-equal v-search-vim "gg")(beginning-of-buffer))
-       (when (string-equal v-search-vim "zz")(zz)))
-
-  ;; Functions like vim (but needs always to call M-x)
-     (defun zz ()
-       (interactive)
-       (save-buffer)
-       (message "Dv: Buffer saved")
-       (sleep-for 2)
-       (kill-emacs))
-
-     (defun w ()
-       (interactive)
-       (save-buffer)
-       (message "Dv: Buffer Saved"))
-
-     (defun yy ()
-       ;; C-x y
-       (interactive)
-       "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
-
-        Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
-       (setq myLine
-              (buffer-substring-no-properties
-              (line-beginning-position)
-              (line-end-position)))
-
-       (beginning-of-line)(kill-line)(yank)
-       (message "yy: The entire line was copied (to var: myLine and to kill-ring)"))
-
-           (global-set-key "\C-xy" 'yy)
-
-     (defun dd ()
-       (interactive)
-       (beginning-of-line)(kill-line)(delete-char 1))
-
-     (defun p ()
-       (interactive)
-       (end-of-line)(insert "\n")(yank)
-       (message "p: Pasted one line below"))
-
-     (defun P ()
-       (interactive)
-       (beginning-of-line)(insert "\n")(previous-line)(yank)
-       (message "p: Pasted one line above"))
-
-  (defun view ()
-    "Shortcut for (org-overview)"
-    (interactive)
-    (org-overview))
-
-  (defun dv-truncate-lines-on ()
-    (interactive)
-    (message "Dv: Set toggle-truncate-lines to on")
-    (toggle-truncate-lines 1))
-
-  (defun dv-truncate-lines-off ()
-    (interactive)
-    (message "Dv: Set toggle-truncate-lines to off")
-    (toggle-truncate-lines -1))
-
-  (defun dv-truncate-lines-toggle ()
-    (interactive)
-    (toggle-truncate-lines))
-
-  (defun wrap ()
-    (interactive)
-    (message "Dv: Toggle text wrap on")
-    (visual-line-mode t))
-
-  (defun nowrap ()
-    (interactive)
-    (message "Dv: Toggle text wrap off")
-    (visual-line-mode -1))
-
-  (defun numbers ()
-    (interactive)
-    (global-display-line-numbers-mode)
-    (message "Dv: toggled line numbers mode globaly"))
-
-  (defun dv-org-header-focus-current-only ()
-    (interactive)
-     (message "Dv: A Focar o header atual, simulando que mais nenhum header existe no buffer `C-x n s` usa `C-x n w` para sair desse modo")
-     (org-narrow-to-subtree))
-
-  (defun dv-org-header-focus-all ()
-    (interactive)
-    (message "Dv: A nao Focar so o header atual, mas sim todos os headers do buffer `C-x n w`. Usa `C-x n s` para focar outro header")
-    (widen))
-
-
-
-  (defun copy-target-number-from-current-line-to-kill-ring ()
-    ;; Function used at: dv-add-id-line as 'copy'
-    ;; Suestion: ID: <<ID-18012024-113454-482622000>> (help / copy)
-    ;;    (global-set-key (kbd "C-?") (lambda () (interactive) )))
-    ;; [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
-    ;;  (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring][(copy)]]"))
-    (interactive)
-    (save-excursion
-    (beginning-of-line)
-    (search-forward "<<")
-    (setq v-beg (point))
-    (cua-set-mark)
-    (search-forward ">>")
-    (forward-char -2)
-    (setq v-end (point))
-    (kill-ring-save v-beg v-end)))
-
-  (defun dv-add-id-line ()
-    "Adds a line of text with a unique number in order to facilitate internal links. Mix of text with: ID- then adds day number, then month number, then year number, then hiphen '-', then hour number from (0-24), then, minute number, then seconds number, then hiphen '-', then nanoseconds in order for 2 functions dv-add-id-line to be different when the user wants 2 ain the same second
-    See format possibilities here: https://www.gnu.org/software/emacs/manual/html_node/elisp/Time-Parsing.html"
-    (interactive)
-    (setq v_id_time (format-time-string "ID-%d%m%Y-%k%M%S-%N"))
-
-     ;; Choose 1 of both:
-          (insert "ID: <<" v_id_time ">> ( ")
-          ;;(insert "ID-with-emacs-target { <<" v_id_time ">> } (origin)")
-
-    (insert "[[elisp:(message \"\\n\\nEste ID é onde varios links vem parar, é um numero unico que outros links procuram\")][help]]")
-    (insert " / ")
-    (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring)][copy]]")
-    (insert " ) "))
 
   (defun data ()
     (interactive)
@@ -850,21 +879,6 @@ source: [[https://stackoverflow.com/questions/45379426/orgmode-disable-elisp-cod
     (message (concat "Data atual: " v-time-1 v-dia v-time-3)))
 
   ;; uDev: add package elisp-bug-hunter (https://github.com/Malabarba/elisp-bug-hunter)
-
-  (defun u ()
-     "When opening dailyLog for UPK, prepare visialization"
-     (interactive)
-     (org-overview)
-     (end-of-buffer)
-     (org-reveal)
-     (visual-line-mode)
-     ;;(global-set-key "\C-x\C-a ." 'u)
-     )
-
-  (defun upk-mode ()
-    "Faz o mesmo que a função 'u' que costuma ser chamada com M-x u"
-    (interactive)
-    (u))
 
   (defun dv-insert-text-with-checkbox ()
     "Adding a checkbox to your next text"

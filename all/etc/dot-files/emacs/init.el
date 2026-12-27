@@ -86,6 +86,70 @@
 ;;;; Tecla de atalho para inserir comandos do 'vim'
    ;; Alguns emacs para PC vem com 'C-.' como atalho para inserir comandos vim
 
+
+
+
+;;; Vim keybindings
+
+    ;; Open lines
+       (global-set-key (kbd "C-o")   (lambda () (interactive)(end-of-line)(insert "\n")))
+       (global-set-key (kbd "C-M-o") (lambda () (interactive)(beginning-of-line)(insert "\n")(previous-line)))
+
+;; uDev: Create hotkey to mimic 'M-x' and then the vim key
+   ;; like: 'C-.' to call vim commands
+       (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
+
+;; Vim keys interactive prompt
+   (defun vim-key-search ()
+     (interactive)
+     (setq v-search-vim (read-string "Qual é o atalho do vim? "))
+     (when (string-equal v-search-vim "G")(end-of-buffer))
+     (when (string-equal v-search-vim "gg")(beginning-of-buffer))
+     (when (string-equal v-search-vim "zz")(zz)))
+
+;; Functions like vim (but needs always to call M-x)
+   (defun zz ()
+     (interactive)
+     (save-buffer)
+     (message "Dv: Buffer saved")
+     (sleep-for 2)
+     (kill-emacs))
+
+   (defun w ()
+     (interactive)
+     (save-buffer)
+     (message "Dv: Buffer Saved"))
+
+   (defun yy ()
+     ;; C-x y
+     (interactive)
+     "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
+
+      Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
+     (setq myLine
+            (buffer-substring-no-properties
+            (line-beginning-position)
+            (line-end-position)))
+
+     (beginning-of-line)(kill-line)(yank)
+     (message "yy: The entire line was copied (to var: myLine and to kill-ring)"))
+
+         (global-set-key "\C-xy" 'yy)
+
+   (defun dd ()
+     (interactive)
+     (beginning-of-line)(kill-line)(delete-char 1))
+
+   (defun p ()
+     (interactive)
+     (end-of-line)(insert "\n")(yank)
+     (message "p: Pasted one line below"))
+
+   (defun P ()
+     (interactive)
+     (beginning-of-line)(insert "\n")(previous-line)(yank)
+     (message "p: Pasted one line above"))
+
 ;;; Changing emacs variable equivalent to $HOME: startup--xdg-config-home-emacs
  ;; Otherwise, it's default is: "~/.config/emacs/"
  ;; Note: You can check the variable system-type with: C-h v system-type
@@ -171,11 +235,11 @@
       (setq v_lang (read-string "Qual é a linguagem de programação? "))
       (insert "\n#+NAME: \n#+BEGIN_SRC " v_lang "\n\n#+END_SRC \n"))
 
-;; testing buttons:
-   (defun wh/help-hello-world ()
-     (interactive)
-     (with-help-window (help-buffer)
-     (princ "foo_bar is a function.\n\nIt does stuff.")))
+;;; testing buttons:
+    (defun wh/help-hello-world ()
+      (interactive)
+      (with-help-window (help-buffer)
+      (princ "foo_bar is a function.\n\nIt does stuff.")))
 
 ;;; Creating termux links (for example to images) inside emacs
     (defun dv-create-termux-link-w-termux-open ()
@@ -357,6 +421,100 @@
      (search-backward v_search)
      (message "Repete o comando com: 'C-x z'"))
 
+
+
+(defun view ()
+  "Shortcut for (org-overview)"
+  (interactive)
+  (org-overview))
+
+(defun dv-truncate-lines-on ()
+  (interactive)
+  (message "Dv: Set toggle-truncate-lines to on")
+  (toggle-truncate-lines 1))
+
+(defun dv-truncate-lines-off ()
+  (interactive)
+  (message "Dv: Set toggle-truncate-lines to off")
+  (toggle-truncate-lines -1))
+
+(defun dv-truncate-lines-toggle ()
+  (interactive)
+  (toggle-truncate-lines))
+
+(defun wrap ()
+  (interactive)
+  (message "Dv: Toggle text wrap on")
+  (visual-line-mode t))
+
+(defun nowrap ()
+  (interactive)
+  (message "Dv: Toggle text wrap off")
+  (visual-line-mode -1))
+
+(defun numbers ()
+  (interactive)
+  (global-display-line-numbers-mode)
+  (message "Dv: toggled line numbers mode globaly"))
+
+(defun dv-org-header-focus-current-only ()
+  (interactive)
+   (message "Dv: A Focar o header atual, simulando que mais nenhum header existe no buffer `C-x n s` usa `C-x n w` para sair desse modo")
+   (org-narrow-to-subtree))
+
+(defun dv-org-header-focus-all ()
+  (interactive)
+  (message "Dv: A nao Focar so o header atual, mas sim todos os headers do buffer `C-x n w`. Usa `C-x n s` para focar outro header")
+  (widen))
+
+(defun u ()
+   "When opening dailyLOG for UPK, prepare visialization"
+   (interactive)
+   (org-overview)
+   (end-of-buffer)
+   (org-reveal)
+   (visual-line-mode)
+   ;;(global-set-key "\C-x\C-a ." 'u)
+   )
+
+
+(defun upk-mode ()
+  "Faz o mesmo que a função 'u' que costuma ser chamada com M-x u"
+  (interactive)
+  (u))
+
+(defun copy-target-number-from-current-line-to-kill-ring ()
+  ;; Function used at: dv-add-id-line as 'copy'
+  ;; Suestion: ID: <<ID-18012024-113454-482622000>> (help / copy)
+  ;;    (global-set-key (kbd "C-?") (lambda () (interactive) )))
+  ;; [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
+  ;;  (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring][(copy)]]"))
+  (interactive)
+  (save-excursion
+  (beginning-of-line)
+  (search-forward "<<")
+  (setq v-beg (point))
+  (cua-set-mark)
+  (search-forward ">>")
+  (forward-char -2)
+  (setq v-end (point))
+  (kill-ring-save v-beg v-end)))
+
+(defun dv-add-id-line ()
+  "Adds a line of text with a unique number in order to facilitate internal links. Mix of text with: ID- then adds day number, then month number, then year number, then hiphen '-', then hour number from (0-24), then, minute number, then seconds number, then hiphen '-', then nanoseconds in order for 2 functions dv-add-id-line to be different when the user wants 2 ain the same second
+  See format possibilities here: https://www.gnu.org/software/emacs/manual/html_node/elisp/Time-Parsing.html"
+  (interactive)
+  (setq v_id_time (format-time-string "ID-%d%m%Y-%k%M%S-%N"))
+
+   ;; Choose 1 of both:
+        (insert "ID: <<" v_id_time ">> ( ")
+        ;;(insert "ID-with-emacs-target { <<" v_id_time ">> } (origin)")
+
+  (insert "[[elisp:(message \"\\n\\nEste ID é onde varios links vem parar, é um numero unico que outros links procuram\")][help]]")
+  (insert " / ")
+  (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring)][copy]]")
+  (insert " ) "))
+
 ;; Installing dracula-theme (From: https://draculatheme.com/emacs)
    ;;
    ;; uDev: If dracula-theme is not installed manually inside emacs, this fx at init.el will break the initialization and the remaining if the file will not load after these lines
@@ -416,144 +574,58 @@
    (setq org-html-html5-fancy t)
    (setq org-html-doctype "html5")
 
-;;; Vim keybindings
+;;; linhas sobre o siigo
 
-    ;; Open lines
-       (global-set-key (kbd "C-o")   (lambda () (interactive)(end-of-line)(insert "\n")))
-       (global-set-key (kbd "C-M-o") (lambda () (interactive)(beginning-of-line)(insert "\n")(previous-line)))
+  ;; uDev: Algumas abrev tem espcos, por esse motivo, talvez seja melhor criar so 1 funcao que peça interativamente o nome da funcao desejada. Pode incluir read-completion
 
-;; uDev: Create hotkey to mimic 'M-x' and then the vim key
-   ;; like: 'C-.' to call vim commands
-       (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
+    (defun dv-print-siigo-ot-type ()
+    (interactive)
+    "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de ot do siigo. Esse documnto que é aberto tem também links de atalho programados em elisp que ao clicar, fazem preencher o buffer anterior com o texto desejado"
 
-;; Vim keys interactive prompt
-   (defun vim-key-search ()
-     (interactive)
-     (setq v-search-vim (read-string "Qual é o atalho do vim? "))
-     (when (string-equal v-search-vim "G")(end-of-buffer))
-     (when (string-equal v-search-vim "gg")(beginning-of-buffer))
-     (when (string-equal v-search-vim "zz")(zz)))
+     ;; uDev: use either (find-file-noselect) or (find-file-read-only)   
 
-;; Functions like vim (but needs always to call M-x)
-   (defun zz ()
-     (interactive)
-     (save-buffer)
-     (message "Dv: Buffer saved")
-     (sleep-for 2)
-     (kill-emacs))
+     ;; If running on windows
+     (when (eq system-type 'windows-nt)
+        (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org")))
 
-   (defun w ()
-     (interactive)
-     (save-buffer)
-     (message "Dv: Buffer Saved"))
+     ;; If running on Android
+     (when (eq system-type 'gnu/linux)
+        (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org"))))
 
-   (defun yy ()
-     ;; C-x y
-     (interactive)
-     "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
+  ;;; Apoio ao ensaio semanal das bombas de incendio da central de bombagem
+    (defun dv-ensaio-semanal-CBI ()
+    (interactive)
+    "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de info necessario para fazer o arranque as bombas de incendio"
 
-      Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
-     (setq myLine
-            (buffer-substring-no-properties
-            (line-beginning-position)
-            (line-end-position)))
+     ;; If running on windows
+     (when (eq system-type 'windows-nt)
+        (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org")))
 
-     (beginning-of-line)(kill-line)(yank)
-     (message "yy: The entire line was copied (to var: myLine and to kill-ring)"))
-
-         (global-set-key "\C-xy" 'yy)
-
-   (defun dd ()
-     (interactive)
-     (beginning-of-line)(kill-line)(delete-char 1))
-
-   (defun p ()
-     (interactive)
-     (end-of-line)(insert "\n")(yank)
-     (message "p: Pasted one line below"))
-
-   (defun P ()
-     (interactive)
-     (beginning-of-line)(insert "\n")(previous-line)(yank)
-     (message "p: Pasted one line above"))
-
-(defun view ()
-  "Shortcut for (org-overview)"
-  (interactive)
-  (org-overview))
-
-(defun dv-truncate-lines-on ()
-  (interactive)
-  (message "Dv: Set toggle-truncate-lines to on")
-  (toggle-truncate-lines 1))
-
-(defun dv-truncate-lines-off ()
-  (interactive)
-  (message "Dv: Set toggle-truncate-lines to off")
-  (toggle-truncate-lines -1))
-
-(defun dv-truncate-lines-toggle ()
-  (interactive)
-  (toggle-truncate-lines))
-
-(defun wrap ()
-  (interactive)
-  (message "Dv: Toggle text wrap on")
-  (visual-line-mode t))
-
-(defun nowrap ()
-  (interactive)
-  (message "Dv: Toggle text wrap off")
-  (visual-line-mode -1))
-
-(defun numbers ()
-  (interactive)
-  (global-display-line-numbers-mode)
-  (message "Dv: toggled line numbers mode globaly"))
-
-(defun dv-org-header-focus-current-only ()
-  (interactive)
-   (message "Dv: A Focar o header atual, simulando que mais nenhum header existe no buffer `C-x n s` usa `C-x n w` para sair desse modo")
-   (org-narrow-to-subtree))
-
-(defun dv-org-header-focus-all ()
-  (interactive)
-  (message "Dv: A nao Focar so o header atual, mas sim todos os headers do buffer `C-x n w`. Usa `C-x n s` para focar outro header")
-  (widen))
+     ;; If running on Android
+     (when (eq system-type 'gnu/linux)
+        (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org"))))
 
 
 
-(defun copy-target-number-from-current-line-to-kill-ring ()
-  ;; Function used at: dv-add-id-line as 'copy'
-  ;; Suestion: ID: <<ID-18012024-113454-482622000>> (help / copy)
-  ;;    (global-set-key (kbd "C-?") (lambda () (interactive) )))
-  ;; [[elisp:(funcall-interactively 'occur ";;;; ")][click here]]
-  ;;  (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring][(copy)]]"))
-  (interactive)
-  (save-excursion
-  (beginning-of-line)
-  (search-forward "<<")
-  (setq v-beg (point))
-  (cua-set-mark)
-  (search-forward ">>")
-  (forward-char -2)
-  (setq v-end (point))
-  (kill-ring-save v-beg v-end)))
 
-(defun dv-add-id-line ()
-  "Adds a line of text with a unique number in order to facilitate internal links. Mix of text with: ID- then adds day number, then month number, then year number, then hiphen '-', then hour number from (0-24), then, minute number, then seconds number, then hiphen '-', then nanoseconds in order for 2 functions dv-add-id-line to be different when the user wants 2 ain the same second
-  See format possibilities here: https://www.gnu.org/software/emacs/manual/html_node/elisp/Time-Parsing.html"
-  (interactive)
-  (setq v_id_time (format-time-string "ID-%d%m%Y-%k%M%S-%N"))
+  (defun gt ()
+      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
+    (interactive)
+    (search-backward "Tipo: ")(end-of-line)
+    (insert "(gt) Comando de iluminação/AVAC através da GTC  - Técnico"))
 
-   ;; Choose 1 of both:
-        (insert "ID: <<" v_id_time ">> ( ")
-        ;;(insert "ID-with-emacs-target { <<" v_id_time ">> } (origin)")
 
-  (insert "[[elisp:(message \"\\n\\nEste ID é onde varios links vem parar, é um numero unico que outros links procuram\")][help]]")
-  (insert " / ")
-  (insert "[[elisp:(funcall-interactively 'copy-target-number-from-current-line-to-kill-ring)][copy]]")
-  (insert " ) "))
+  (defun reu ()
+    (interactive)
+      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
+    (search-backward "Tipo: ")(end-of-line)
+    (insert "(reu) Preparação trabalhos, reuniões de manutenção, etc - Técnico"))
+
+  (defun e-em ()
+    (interactive)
+      "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
+    (search-backward "Tipo: ")(end-of-line)
+    (insert "(e-em) Apoio de empresas exteriores"))
 
 (defun data ()
   (interactive)
@@ -564,21 +636,6 @@
   (message (concat "Data atual: " v-time-1 v-dia v-time-3)))
 
 ;; uDev: add package elisp-bug-hunter (https://github.com/Malabarba/elisp-bug-hunter)
-
-(defun u ()
-   "When opening dailyLog for UPK, prepare visialization"
-   (interactive)
-   (org-overview)
-   (end-of-buffer)
-   (org-reveal)
-   (visual-line-mode)
-   ;;(global-set-key "\C-x\C-a ." 'u)
-   )
-
-(defun upk-mode ()
-  "Faz o mesmo que a função 'u' que costuma ser chamada com M-x u"
-  (interactive)
-  (u))
 
 (defun dv-insert-text-with-checkbox ()
   "Adding a checkbox to your next text"
@@ -1149,64 +1206,6 @@ uDev:
   (previous-line)(end-of-line)(insert ";)")
   (message "Script finished:)"))
 
-
-;;-----------------------------------------
-;; linhas sobre o siigo
-
-;; uDev: Algumas abrev tem espcos, por esse motivo, talvez seja melhor criar so 1 funcao que peça interativamente o nome da funcao desejada. Pode incluir read-completion
-
-  (defun dv-print-siigo-ot-type ()
-  (interactive)
-  "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de ot do siigo. Esse documnto que é aberto tem também links de atalho programados em elisp que ao clicar, fazem preencher o buffer anterior com o texto desejado"
-
-   ;; uDev: use either (find-file-noselect) or (find-file-read-only)   
-
-   ;; If running on windows
-   (when (eq system-type 'windows-nt)
-      (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org")))
-
-   ;; If running on Android
-   (when (eq system-type 'gnu/linux)
-      (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/tipos-de-ots-no-siigo.org"))))
-
-;;; Apoio ao ensaio semanal das bombas de incendio da central de bombagem
-  (defun dv-ensaio-semanal-CBI ()
-  (interactive)
-  "Abre um buffer paralelo ao buffer atual (semelhante à hotkey C-x 2) e abre lá um ficheiro de texto com todos os tipos de info necessario para fazer o arranque as bombas de incendio"
-
-   ;; If running on windows
-   (when (eq system-type 'windows-nt)
-      (switch-to-buffer-other-window (find-file-noselect "c:/dv-wsl-ubuntu/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org")))
-
-   ;; If running on Android
-   (when (eq system-type 'gnu/linux)
-      (switch-to-buffer-other-window (find-file-noselect "~/Repositories/upK/all/Documentos/apoio-ao-ensaio-semanal-bombas-de-incendio.org"))))
-
-
-
-
-(defun gt ()
-    "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
-  (interactive)
-  (search-backward "Tipo: ")(end-of-line)
-  (insert "(gt) Comando de iluminação/AVAC através da GTC  - Técnico"))
-
-
-(defun reu ()
-  (interactive)
-    "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
-  (search-backward "Tipo: ")(end-of-line)
-  (insert "(reu) Preparação trabalhos, reuniões de manutenção, etc - Técnico"))
-
-(defun e-em ()
-  (interactive)
-    "Introduz texto automaticamente. Escreve texto tal como é apresentado no siigo"
-  (search-backward "Tipo: ")(end-of-line)
-  (insert "(e-em) Apoio de empresas exteriores"))
-
-
-;; fim das linhas sobre o siigo
-;;-------------------------------------------------------------------
 
 
 ;; Improving the Undo Redo hotkeys:
