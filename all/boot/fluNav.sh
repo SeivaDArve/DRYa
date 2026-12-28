@@ -1122,7 +1122,7 @@ function V {
       # uDev: If correspondent repo does not exist, ask to clone intead of the error message
 
       elif [ $1 == "drya" ] || [ $1 == "dry" ] || [ $1 == "d" ] || [ $1 == "dd" ] || [ $1 == "D" ]; then
-         cd $__RC_OS__/DRYa 2>/dev/null && ls || f_error_cd
+         cd $__RC_OS__/DRYa 2>/dev/null && ls -p --color=auto || f_error_cd
       
 
       elif [ $1 == "moedaz" ] || [ $1 == "mo" ] || [ $1 == "m" ]; then
@@ -1132,8 +1132,8 @@ function V {
          #       3. Pedir um pin, depois clonar
          #       4. Verificar a existencia de algum dot-file (uDev) que faca o bypass as perguntas e que clone logo (uso direto)
 
-         if   [ -z $2         ]; then cd $v_REPO_moedaz 2>/dev/null && ls -p || echo "fluNav: repo moedaz nao clonado"
-         elif [    $2 == "cv" ]; then cd $v_REPO_moedaz/all/real-documents/CV 2>/dev/null && ls -p
+         if   [ -z $2         ]; then cd $v_REPO_moedaz 2>/dev/null && ls -p --color=auto || echo "fluNav: repo moedaz nao clonado"
+         elif [    $2 == "cv" ]; then cd $v_REPO_moedaz/all/real-documents/CV 2>/dev/null && ls -p --color=auto
          else f_error_cd
          fi
 
@@ -1144,11 +1144,11 @@ function V {
 
 
       elif [ $1 == "tesoro" ] || [ $1 == "T" ] || [ $1 == "t" ]; then
-         cd $__RC_OS__/Tesoro 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/Tesoro 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "jarve" ] || [ $1 == "jv" ] || [ $1 == "j" ] || [ $1 == "J" ]; then
-         cd $__RC_OS__/jarve 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/jarve 2>/dev/null && ls -p --color=auto || f_error_cd
       
 
       elif [ $1 == "trade" ]; then
@@ -1157,106 +1157,106 @@ function V {
       
 
       elif [ $1 == "ezGIT" ] || [ $1 == "G" ] || [ $1 == "g" ] || [ $1 == "ez" ] || [ $1 == "e" ]; then
-         cd $v_REPO_ezGIT 2>/dev/null && ls -p || f_error_cd
+         cd $v_REPO_ezGIT 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [ $1 == "dwiki" ] || [ $1 = "dw" ]; then
-         cd $__RC_OS__/dWiki 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/dWiki 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [ $1 == "wiki" ] || [ $1 == "wikid" ] || [ $1 == "wikiD" ] || [ $1 = "wd" ] || [ $1 == "w" ]; then
-         cd $__RC_OS__/wikiD 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/wikiD 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [ $1 == "upk" ]; then
-         cd $v_REPO_upk 2>/dev/null && ls -p || f_error_cd
+         cd $v_REPO_upk 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [ $1 == "upk-dv" ] || [ $1 == "upkd" ]; then
-         cd $v_REPO_upkd 2>/dev/null && ls -p || f_error_cd
+         cd $v_REPO_upkd 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [[ $1 == "ss" ]] || [ $1 == "112" ]; then
-         cd $__RC_OS__/112-Shiva-Sutras 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/112-Shiva-Sutras 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [[ $1 == "omni" ]] || [[ $1 == "log" ]] || [[ $1 == "om" ]]; then
-         cd $__RC_OS__/omniLOG 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/omniLOG 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [[ $1 == "gps" ]]; then
-         cd $__RC_OS__/mastering-GPS 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/mastering-GPS 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [[ $1 == "yoga" ]] || [ $1 == "Y" ] || [ $1 == "yg" ] || [ $1 == "y" ]; then
-         cd $__RC_OS__/DRYa--GUPTa-yoga 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/DRYa--GUPTa-yoga 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [[ $1 == "shamb" ]]; then
-         cd $__RC_OS__/yogaBashApp/all/all-shambavi/ 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/yogaBashApp/all/all-shambavi/ 2>/dev/null && ls -p --color=auto || f_error_cd
       
 
       elif [[ $1 == "3sab" ]] || [[ $1 == "3s" ]] || [[ $1 == "3" ]]; then
-         cd $__RC_OS__/3-sticks-alpha-bravo 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/3-sticks-alpha-bravo 2>/dev/null && ls -p --color=auto || f_error_cd
          
 
       elif [[ $1 == "one" ]] || [[ $1 == "1" ]]; then
-         cd $__RC_OS__/oneFile-bau 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/oneFile-bau 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [[ $1 == "scratch" ]] || [ $1 == "paper" ] || [ $1 = "sc" ]; then
          # uDev: `D q 1` to remove the repo
-         cd $__RC_OS__/scratch-paper 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/scratch-paper 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "game" ]; then
-         cd $__RC_OS__/DRYa-game 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/DRYa-game 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "luxam" ]; then
-         cd $__RC_OS__/luxam 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/luxam 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "patuscas" ] || [ $1 == "p" ] || [ $1 == "P" ]; then
-         cd $__RC_OS__/patuscas 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/patuscas 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "ts" ] || [ $1 == "typescript" ] || [ $1 == "typescript-berg-house" ]; then
-         cd $__RC_OS__/typescript-berg-house 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/typescript-berg-house 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "cv" ] || [ $1 == "curriculum" ] || [ $1 == "curriculum-vitae" ]; then
-         cd $__RC_OS__/Curriculum-Vitae 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/Curriculum-Vitae 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "subeat" ] || [ $1 == "S" ] || [ $1 == "s" ] || [ $1 == "calendar" ]; then
-         cd $__RC_OS__/subeat 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/subeat 2>/dev/null && ls -p --color=auto || f_error_cd
 
       elif [ $1 == "tmp" ]; then
          mkdir -p ~/.tmp
-         cd ~/.tmp/ && ls -p
+         cd ~/.tmp/ && ls -p --color=auto
 
 
       elif [ $1 == "code" ]; then
          mkdir -p ~/.code
-         cd ~/.code/ && ls -p
+         cd ~/.code/ && ls -p --color=auto
 
 
       elif [ $1 == "center" ]; then
-         cd $__RC_OS__ && ls -p
+         cd $__RC_OS__ && ls -p --color=auto
 
 
       elif [ $1 == "l" ] || [ $1 == "L" ] || [ $1 == "luxam" ]; then
-         cd $__RC_OS__/luxam 2>/dev/null && ls -p || f_error_cd
+         cd $__RC_OS__/luxam 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "wsl" ] || [ $1 == "win" ] || [ $1 == "W" ]; then
-         cd /mnt/c/ 2>/dev/null && ls -p || f_error_cd
+         cd /mnt/c/ 2>/dev/null && ls -p --color=auto || f_error_cd
 
 
       elif [ $1 == "ln" ]; then
          # Se a pasta ~/ls/ existir, navega para ela e lista os seus conteudos
-         [[ -d ~/ln/ ]] && cd ~/ln/ && ls -p
+         [[ -d ~/ln/ ]] && cd ~/ln/ && ls -p --color=auto
 
 
       elif [ $1 == "mb" ] || [ $1 == "mobile-android" ]; then
