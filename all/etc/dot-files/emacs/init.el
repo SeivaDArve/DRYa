@@ -180,73 +180,6 @@
    ;;   (global-set-key (kbd "C-c-<right>") (lambda () (interactive) (org-promote-subtree)))
    ;;   (global-set-key (kbd "C-c-<left>")  (lambda () (interactive) (org-demote-subtree)))
 
-;;;; Tecla de atalho para inserir comandos do 'vim'
-   ;; Alguns emacs para PC vem com 'C-.' como atalho para inserir comandos vim
-
-
-
-
-;;; Vim keybindings
-
-    ;; Open lines
-       (global-set-key (kbd "C-o")   (lambda () (interactive)(end-of-line)(insert "\n")))
-       (global-set-key (kbd "C-M-o") (lambda () (interactive)(beginning-of-line)(insert "\n")(previous-line)))
-
-;; uDev: Create hotkey to mimic 'M-x' and then the vim key
-   ;; like: 'C-.' to call vim commands
-       (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
-
-;; Vim keys interactive prompt
-   (defun vim-key-search ()
-     (interactive)
-     (setq v-search-vim (read-string "Qual é o atalho do vim? "))
-     (when (string-equal v-search-vim "G")(end-of-buffer))
-     (when (string-equal v-search-vim "gg")(beginning-of-buffer))
-     (when (string-equal v-search-vim "zz")(zz)))
-
-;; Functions like vim (but needs always to call M-x)
-   (defun zz ()
-     (interactive)
-     (save-buffer)
-     (message "Dv: Buffer saved")
-     (sleep-for 2)
-     (kill-emacs))
-
-   (defun w ()
-     (interactive)
-     (save-buffer)
-     (message "Dv: Buffer Saved"))
-
-   (defun yy ()
-     ;; C-x y
-     (interactive)
-     "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
-
-      Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
-     (setq myLine
-            (buffer-substring-no-properties
-            (line-beginning-position)
-            (line-end-position)))
-
-     (beginning-of-line)(kill-line)(yank)
-     (message "yy: The entire line was copied (to var: myLine and to kill-ring)"))
-
-         (global-set-key "\C-xy" 'yy)
-
-   (defun dd ()
-     (interactive)
-     (beginning-of-line)(kill-line)(delete-char 1))
-
-   (defun p ()
-     (interactive)
-     (end-of-line)(insert "\n")(yank)
-     (message "p: Pasted one line below"))
-
-   (defun P ()
-     (interactive)
-     (beginning-of-line)(insert "\n")(previous-line)(yank)
-     (message "p: Pasted one line above"))
-
 ;; Improving the Undo Redo hotkeys:
    (global-set-key (kbd "C-x M-u") 'undo-redo)
    (global-set-key (kbd "C-x u") 'undo)
@@ -331,6 +264,73 @@
      (add-hook 'org-mode-hook #'org-middle-click-toggle-mode)
  
      (message "Org Middle Click configurado com sucesso."))
+
+;;;; Tecla de atalho para inserir comandos do 'vim'
+   ;; Alguns emacs para PC vem com 'C-.' como atalho para inserir comandos vim
+
+
+
+
+;;; Vim keybindings
+
+    ;; Open lines
+       (global-set-key (kbd "C-o")   (lambda () (interactive)(end-of-line)(insert "\n")))
+       (global-set-key (kbd "C-M-o") (lambda () (interactive)(beginning-of-line)(insert "\n")(previous-line)))
+
+;; uDev: Create hotkey to mimic 'M-x' and then the vim key
+   ;; like: 'C-.' to call vim commands
+       (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
+
+;; Vim keys interactive prompt
+   (defun vim-key-search ()
+     (interactive)
+     (setq v-search-vim (read-string "Qual é o atalho do vim? "))
+     (when (string-equal v-search-vim "G")(end-of-buffer))
+     (when (string-equal v-search-vim "gg")(beginning-of-buffer))
+     (when (string-equal v-search-vim "zz")(zz)))
+
+;; Functions like vim (but needs always to call M-x)
+   (defun zz ()
+     (interactive)
+     (save-buffer)
+     (message "Dv: Buffer saved")
+     (sleep-for 2)
+     (kill-emacs))
+
+   (defun w ()
+     (interactive)
+     (save-buffer)
+     (message "Dv: Buffer Saved"))
+
+   (defun yy ()
+     ;; C-x y
+     (interactive)
+     "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
+
+      Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
+     (setq myLine
+            (buffer-substring-no-properties
+            (line-beginning-position)
+            (line-end-position)))
+
+     (beginning-of-line)(kill-line)(yank)
+     (message "Dv-message: `yy`: The entire line was copied into variable \"myLine\" and into kill-ring"))
+
+         (global-set-key "\C-x y" 'yy)
+
+   (defun dd ()
+     (interactive)
+     (beginning-of-line)(kill-line)(delete-char 1))
+
+   (defun p ()
+     (interactive)
+     (end-of-line)(insert "\n")(yank)
+     (message "p: Pasted one line below"))
+
+   (defun P ()
+     (interactive)
+     (beginning-of-line)(insert "\n")(previous-line)(yank)
+     (message "p: Pasted one line above"))
 
 ;;; Creating an interactive function to open omni-log
     (defun om ()
