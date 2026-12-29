@@ -40,6 +40,18 @@
       (with-help-window (help-buffer)
       (princ "foo_bar is a function.\n\nIt does more stuff.")))
 
+(defun dv-example-create-minibuffer ()
+  (interactive)
+  (let ((buffer (get-buffer-create "*Meu Menu*")))
+    (with-current-buffer buffer
+      (erase-buffer)
+      (insert "Ola mundo\n")
+      (special-mode))
+    (display-buffer
+     buffer
+     '((display-buffer-at-bottom)
+       (window-height . 3)))))
+
 ;; uDev: quando "C-c ." é utilizado no pc e no android, um deles mensciona os dias da semana em portugues e outro em ingles.
 ;;       Convem colocar ambos em unisono, em yoga, em sync
 
@@ -303,9 +315,8 @@
      (message "Dv: Buffer Saved"))
 
    (defun yy ()
-     ;; C-x y
      (interactive)
-     "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
+     "Copies the entire line in 2 ways: to kill-ring and to variable: myLine
 
       Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
      (setq myLine
@@ -316,7 +327,7 @@
      (beginning-of-line)(kill-line)(yank)
      (message "Dv-message: `yy`: The entire line was copied into variable \"myLine\" and into kill-ring"))
 
-         (global-set-key "\C-xy" 'yy)
+     (global-set-key (kbd "C-x y") 'yy)
 
    (defun dd ()
      (interactive)
@@ -572,11 +583,6 @@
 
 
 
-
-  
-    ;; Fill with ? or X the previous checkbox
-       (global-set-key (kbd "C-?") (lambda () (interactive) (save-excursion (search-backward "- [")(forward-char 3)(delete-char 1)(insert "?"))))
-       (global-set-key (kbd "C-M-?") (lambda () (interactive) (save-excursion (search-backward "- [")(forward-char 3)(delete-char 1)(insert "X"))))
 
     ;; From checkbox [ ] to [-] or [X] or [?] 
        (setq increm-num 1)  ;; Number to be used to define the character to be pasted

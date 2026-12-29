@@ -132,6 +132,21 @@ Solving startup problem where buffer *warning* allways shows to declare variable
         (princ "foo_bar is a function.\n\nIt does more stuff.")))
 
 #+end_src        
+
+Create mini buffer
+#+begin_src emacs-lisp
+(defun dv-example-create-minibuffer ()
+  (interactive)
+  (let ((buffer (get-buffer-create "*Meu Menu*")))
+    (with-current-buffer buffer
+      (erase-buffer)
+      (insert "Ola mundo\n")
+      (special-mode))
+    (display-buffer
+     buffer
+     '((display-buffer-at-bottom)
+       (window-height . 3)))))
+#+end_src        
 *** uDev list
 #+begin_src emacs-lisp
 
@@ -494,9 +509,8 @@ Dica: para reproduzir o comportamento do Vim, podes adicionar este binding ao te
        (message "Dv: Buffer Saved"))
 
      (defun yy ()
-       ;; C-x y
        (interactive)
-       "Copies the entire line in 2 ways: to kill-ring and to variable: myVar
+       "Copies the entire line in 2 ways: to kill-ring and to variable: myLine
 
         Source: http://xahlee.info/emacs/emacs/elisp_all_about_lines.html"
        (setq myLine
@@ -507,7 +521,7 @@ Dica: para reproduzir o comportamento do Vim, podes adicionar este binding ao te
        (beginning-of-line)(kill-line)(yank)
        (message "Dv-message: `yy`: The entire line was copied into variable \"myLine\" and into kill-ring"))
 
-           (global-set-key "\C-xy" 'yy)
+       (global-set-key (kbd "C-x y") 'yy)
 
      (defun dd ()
        (interactive)
@@ -523,7 +537,7 @@ Dica: para reproduzir o comportamento do Vim, podes adicionar este binding ao te
        (beginning-of-line)(insert "\n")(previous-line)(yank)
        (message "p: Pasted one line above"))
 
-  
+
 #+end_src
 
 *** Interactive General functions
@@ -802,51 +816,47 @@ Sound sample: uDev
 #+end_src
 
 **** Creating blocks of: Checkbox
-  
+
+***** General
 #+begin_src emacs-lisp
 
-;; Insert new checkbox
-  (defun dv-insert-text-with-checkbox ()
-    "Adding a checkbox to your next text"
-    (interactive)
-    (setq v_checkbox_text (read-string "- [ ] "))
-    (insert "- [ ] ")
-    (insert v_checkbox_text))
-
-
-
-
-  
-    ;; Fill with ? or X the previous checkbox
-       (global-set-key (kbd "C-?") (lambda () (interactive) (save-excursion (search-backward "- [")(forward-char 3)(delete-char 1)(insert "?"))))
-       (global-set-key (kbd "C-M-?") (lambda () (interactive) (save-excursion (search-backward "- [")(forward-char 3)(delete-char 1)(insert "X"))))
-
-    ;; From checkbox [ ] to [-] or [X] or [?] 
-       (setq increm-num 1)  ;; Number to be used to define the character to be pasted
-
-       (global-set-key (kbd "C-c c")
-                       (lambda () (interactive)
-                          (save-excursion
-                           ;; Replaces an empty checkbox [ ] with a checkbox with an "-" like [-]
-                           (beginning-of-line)
-                           (search-forward "]")
-                           (backward-char 2)
-                           (delete-char 1)
-                 (when (eq increm-num 5) (progn (insert "P")(setq increm-num 6)))  ;; P ;; Pronto para ser introduzido no siigo
-                 (when (eq increm-num 4) (progn (insert "X")(setq increm-num 5)))  ;; X ;; Tempos ja inseridos no siigo
-                 (when (eq increm-num 3) (progn (insert " ")(setq increm-num 4)))  ;;   ;; Nada feito ainda
-                 (when (eq increm-num 2) (progn (insert "?")(setq increm-num 3)))  ;; ? ;; Ja inserdido no siigo, estamos so a espera que o siigo nos dê o numero da OT (vai ser necessario refresh da pagina)
-                 (when (eq increm-num 1) (progn (insert "-")(setq increm-num 2)))  ;; - ;; Tempos propositadamente nao inseridos no siigo
-                 (when (eq increm-num 6) (setq increm-num 1)))))                   ;;      A contagem tem de ser um numero a mais para facilitar a programação, que ao ser encontrado é convertido no primeiro numero
-
-
-    (defun dv-search-undone-checkbox ()
+  ;; Insert new checkbox
+    (defun dv-insert-text-with-checkbox ()
+      "Adding a checkbox to your next text"
       (interactive)
-      (search-backward "- [ ]"))
+      (setq v_checkbox_text (read-string "- [ ] "))
+      (insert "- [ ] ")
+      (insert v_checkbox_text))
 
-    (defun dv-search-previous-doc ()
-      (interactive)
-      (search-backward "- [Doc]"))
+
+
+
+      ;; From checkbox [ ] to [-] or [X] or [?] 
+         (setq increm-num 1)  ;; Number to be used to define the character to be pasted
+
+         (global-set-key (kbd "C-c c")
+                         (lambda () (interactive)
+                            (save-excursion
+                             ;; Replaces an empty checkbox [ ] with a checkbox with an "-" like [-]
+                             (beginning-of-line)
+                             (search-forward "]")
+                             (backward-char 2)
+                             (delete-char 1)
+                   (when (eq increm-num 5) (progn (insert "P")(setq increm-num 6)))  ;; P ;; Pronto para ser introduzido no siigo
+                   (when (eq increm-num 4) (progn (insert "X")(setq increm-num 5)))  ;; X ;; Tempos ja inseridos no siigo
+                   (when (eq increm-num 3) (progn (insert " ")(setq increm-num 4)))  ;;   ;; Nada feito ainda
+                   (when (eq increm-num 2) (progn (insert "?")(setq increm-num 3)))  ;; ? ;; Ja inserdido no siigo, estamos so a espera que o siigo nos dê o numero da OT (vai ser necessario refresh da pagina)
+                   (when (eq increm-num 1) (progn (insert "-")(setq increm-num 2)))  ;; - ;; Tempos propositadamente nao inseridos no siigo
+                   (when (eq increm-num 6) (setq increm-num 1)))))                   ;;      A contagem tem de ser um numero a mais para facilitar a programação, que ao ser encontrado é convertido no primeiro numero
+
+
+      (defun dv-search-undone-checkbox ()
+        (interactive)
+        (search-backward "- [ ]"))
+
+      (defun dv-search-previous-doc ()
+        (interactive)
+        (search-backward "- [Doc]"))
 
 #+end_src
 
@@ -859,7 +869,66 @@ Text found after this last fx:
   ;;      (beginning-of-line)
   ;;      (insert "- [ ] "))
   ;;
-  
+
+***** uDev: Robust menu for checkboxes
+
+(defvar meu-menu-opcoes
+  '(("i" "Insert")
+    ("o" "Open")
+    ("u" "Update")
+    ("p" "Print")
+    ("l" "Listdfg")))
+
+(defun meu-menu-fechar ()
+  (when-let ((window (get-buffer-window "*Meu Menu*")))
+    (quit-window nil window)))
+
+(defun meu-menu-dispatch (funcao)
+  (meu-menu-fechar)
+  (call-interactively funcao))
+
+(defun meu-menu ()
+  (interactive)
+  (meu-menu-mostrar)
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd "i")
+      (lambda () (interactive)
+        (meu-menu-dispatch #'minha-funcao-i)))
+    (define-key map (kbd "o")
+      (lambda () (interactive)
+        (meu-menu-dispatch #'minha-funcao-o)))
+    (define-key map (kbd "u")
+      (lambda () (interactive)
+        (meu-menu-dispatch #'minha-funcao-u)))
+    (define-key map (kbd "p")
+      (lambda () (interactive)
+        (meu-menu-dispatch #'minha-funcao-p)))
+    (define-key map (kbd "l")
+      (lambda () (interactive)
+        (meu-menu-dispatch #'minha-funcao-l)))
+    (set-transient-map map t)))
+
+(defun meu-menu-mostrar ()
+  (let ((buffer (get-buffer-create "*Meu Menu*")))
+    (with-current-buffer buffer
+      (let ((inhibit-read-only t))
+        (erase-buffer)
+        (insert "Escolhe uma opção:\n\n")
+        (dolist (opcao meu-menu-opcoes)
+          (insert (format "  [%s]  %s\n"
+                          (car opcao)
+                          (cadr opcao))))
+	(special-mode)
+	(goto-char (point-min))))
+    
+    (let ((window
+	   (display-buffer
+            buffer
+            '((display-buffer-at-bottom)))))
+      (fit-window-to-buffer window nil 1 nil)
+      (set-window-start window (point-min)))))
+
+(global-set-key (kbd "C-c c") #'meu-menu)
 *** Creating termux links (for example to images) inside emacs
 
 #+begin_src emacs-lisp
