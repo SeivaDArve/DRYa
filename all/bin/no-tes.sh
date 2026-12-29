@@ -1,8 +1,8 @@
 #/bin/bash
 # Title: no-tes.sh
-__name__="no-tes.sh"  # Change to the name of the script. Example: DRYa.sh, ezGIT.sh, Patuscas.sh (Set this variable at the head of the file, next to title)
 # Description: Helper to write notes
 
+__name__="no-tes.sh"  # Change to the name of the script. Example: DRYa.sh, ezGIT.sh, Patuscas.sh (Set this variable at the head of the file, next to title)
 
 # Sourcing DRYa Lib 1: Color schemes, f_greet, f_greet2, f_talk, f_done, f_anyK, f_Hline, f_horizlina, f_verticline, etc... [From the repo at: "https://github.com/SeivaDArve/DRYa.git"]
    v_lib1=$__RC_OS__/DRYa/all/lib/libraries/drya-lib-1-colors-greets.sh
@@ -268,6 +268,8 @@ elif [ $1 == "td" ] || [ $1 == "t" ]; then
    #           - td (from expressa/td)
    #           - from no-tes.sh (that writes on Heteronimos
 
+    f_talk; echo "td"
+            echo
    
    # Ensuring omniLOG with drya-lib-4
       f_ensure_omniLOG
