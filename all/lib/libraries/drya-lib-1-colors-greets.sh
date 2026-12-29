@@ -608,6 +608,44 @@ function f_prsYN {
       echo 
 }
 
+function f_prsYN_fzf {
+
+
+
+
+
+
+
+
+
+   echo
+
+
+   # Lista de opcoes para o menu `fzf`
+      L2='2. Yes'
+      L1='1. No'
+
+      Lh=$(echo -e "\nDescricao:\n -apagar texto introduzido da busca: \`Ctrl-U\` \n ")
+      L0="Continuar? ' ... ' "
+      
+   # Ordem de Saida das opcoes durante run-time
+      v_list=$(echo -e "$L1 \n$L2" | fzf --height=10 --layout=reverse --border --no-info --pointer=">" --cycle --header="$Lh" --prompt="$L0")
+
+   # Atuar de acordo com as instrucoes introduzidas pelo utilizador
+      [[    $v_list =~ "2. " ]] && echo "uDev: $L2" 
+      [[    $v_list =~ "1. " ]] && echo "uDev: $L1" 
+      [[ -z $v_list          ]] && echo "ESC detected (doing nithing)" 
+      unset  v_list
+
+
+
+
+
+
+
+
+}
+
 function f_hzl {
    # Prints an horizontal line according to the amount to line existent in the current terminal
    # This fx exists also at .../boot/horizontal-line.sh
@@ -623,7 +661,7 @@ function f_hzl {
    v_cols=$(tput cols)
    printf "%*s" $v_cols | tr " " "$v_hzl"
 
-   unset v_hzl  # Obrigar a que as fx externas tenham sempre de configurar esta variavel para que ela saia do padrao default
+   #unset v_hzl  # Obrigar a que as fx externas tenham sempre de configurar esta variavel para que ela saia do padrao default
 }
 
 function f_horizline {
