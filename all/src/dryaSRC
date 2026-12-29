@@ -440,6 +440,7 @@ function f_alias_to_enforce {
        alias D.="cd $DRYa && ls"
 
    # Open THE FIRST file to read in this Project
+      # uDev: mv this to an fx and everytime this cmd runs, copies DRYa/RTFM.org into DRYa/../ 
       alias RTFM="[[ -f $__RC_OS__/omniLOG/all/RTFM/RTFM.org ]] && bash e $__RC_OS__/omniLOG/all/RTFM/RTFM.org || bash e $__dryaROOT__/RTFM.org"
 
    function drya {
