@@ -316,7 +316,7 @@
      (beginning-of-line)(kill-line)(yank)
      (message "Dv-message: `yy`: The entire line was copied into variable \"myLine\" and into kill-ring"))
 
-         (global-set-key "\C-x y" 'yy)
+         (global-set-key "\C-xy" 'yy)
 
    (defun dd ()
      (interactive)
@@ -475,10 +475,11 @@
   (defun data ()
     (interactive)
     (setq v-time-1 (format-time-string "(Dia %d "))  ;; -------------------------------------- Part 1 of the time string to be printed
-    (dv-translate-weak-days) ;; -------‐---‐-------------------------------------------------- Part 2 of the time string to be printed
+    (dv-translate-weak-days) ;; -------------------------------------------------------------- Part 2 of the time string to be printed
     (setq v-time-3 (format-time-string ")(Mês %m %b)(Ano %Y)(%kh:%Mmin:%Ss)")) ;; ------------ Part 3 of the time string to be printed
     ;;(setq v_id_time (format-time-string "(Dia %d %a)(Mês %m %b)(Ano %Y)(%kh:%Mmin:%Ss)")) ;; Usada se nao houver traducao
-    (message (concat "Data atual: " v-time-1 v-dia v-time-3)))
+    (setq v-data (concat "Data atual: " v-time-1 v-dia v-time-3))
+    (message "%s" v-data))
 
 ;; This function copies the text of the entire current line of
 ;; the current buffer and pastes it to another buffer called *scratch*

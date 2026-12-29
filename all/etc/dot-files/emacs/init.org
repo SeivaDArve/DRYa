@@ -1,7 +1,7 @@
 #+Title: init.org
 #+Description: An org-mode file that contains all "source code blocks" to tangle into init.el
 
-[[elisp:(org-babel-tangle)][[Export|Tangle init.org into init.el @DRYa]​]] + [[elisp:(save-buffers-kill-emacs)][Exit emacs]]
+[[elisp:(progn (org-babel-tangle)(save-buffers-kill-emacs))][[Export|Tangle init.org into init.el @DRYa]​+ [exit emacs]​]] 
 
 - Settings
 :PROPERTIES:
@@ -507,7 +507,7 @@ Dica: para reproduzir o comportamento do Vim, podes adicionar este binding ao te
        (beginning-of-line)(kill-line)(yank)
        (message "Dv-message: `yy`: The entire line was copied into variable \"myLine\" and into kill-ring"))
 
-           (global-set-key "\C-x y" 'yy)
+           (global-set-key "\C-xy" 'yy)
 
      (defun dd ()
        (interactive)
@@ -669,14 +669,15 @@ General
 
 
 
-  
+
     (defun data ()
       (interactive)
       (setq v-time-1 (format-time-string "(Dia %d "))  ;; -------------------------------------- Part 1 of the time string to be printed
-      (dv-translate-weak-days) ;; -------‐---‐-------------------------------------------------- Part 2 of the time string to be printed
+      (dv-translate-weak-days) ;; -------------------------------------------------------------- Part 2 of the time string to be printed
       (setq v-time-3 (format-time-string ")(Mês %m %b)(Ano %Y)(%kh:%Mmin:%Ss)")) ;; ------------ Part 3 of the time string to be printed
       ;;(setq v_id_time (format-time-string "(Dia %d %a)(Mês %m %b)(Ano %Y)(%kh:%Mmin:%Ss)")) ;; Usada se nao houver traducao
-      (message (concat "Data atual: " v-time-1 v-dia v-time-3)))
+      (setq v-data (concat "Data atual: " v-time-1 v-dia v-time-3))
+      (message "%s" v-data))
 
 
 #+end_src
