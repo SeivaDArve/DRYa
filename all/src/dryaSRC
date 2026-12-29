@@ -440,7 +440,7 @@ function f_alias_to_enforce {
        alias D.="cd $DRYa && ls"
 
    # Open THE FIRST file to read in this Project
-      alias RTFM="bash e $__dryaROOT__/RTFM.org"
+      alias RTFM="[[ -f $__RC_OS__/omniLOG/all/RTFM/RTFM.org ]] && bash e $__RC_OS__/omniLOG/all/RTFM/RTFM.org || bash e $__dryaROOT__/RTFM.org"
 
    function drya {
       # Forced to use fx instead of alias to allowing `cd` in sub-shells (for safety in encryption/decryption of files)
