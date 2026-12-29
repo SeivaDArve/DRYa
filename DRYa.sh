@@ -687,7 +687,8 @@ function f_init_clone_repos {
       v_pwd=$(pwd)  ## After cloning any repo, we will come back to this place
 
    # Before doing any cloning, change to the correct place for cloning
-      cd $__RC_OS__
+      v_place_of_cloning=$__RC_OS__
+      cd $v_place_of_cloning
       f_stroken
 }
 
@@ -723,39 +724,48 @@ function f_clone_repos {
 
       function f_refresh_terminal_after_clone {
          # Some repositories have files to be sourced (like: source-all-moedaz-files) so, after cloning, DRYa must reload everything sourcing ~/.bashrc
+
+         # uDev: This next question should be asked only if it is defined that way at $__dryaHOOKS__ because the variable can also be define to refresh automatically
          echo
          v_txt="Refresh entire Terminal?"; f_anyK
          source ~/.bashrc
       }
 
       function f_clone_repos_upk {
-         echo "cloning: upk"; git clone https://github.com/SeivaDArve/upk.git
+         echo "cloning: upk"; echo " > to: $v_place_of_cloning"; git clone https://github.com/SeivaDArve/upk.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_upk_dv {
          echo "cloning: $v_REPO_upkd__name"; git clone $v_REPO_upkd_gh 
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_shiva {
          echo "cloning: 112-Shiva-Sutras"; git clone https://github.com/SeivaDArve/112-Shiva-Sutras.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_omni {
          #f_drya_mail_box__check_mail
          echo "cloning: omniLOG"; git clone https://github.com/SeivaDArve/omniLOG.git
          #f_drya_mail_box__append_mail
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_dWiki {
          echo "cloning: dWiki"; git clone https://github.com/SeivaDArve/dWiki.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_wikiD {
          echo "cloning: wikiD"; git clone https://github.com/SeivaDArve/wikiD.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_yoga {
          echo "cloning: DRYa--GUTPa-yoga"; git clone https://github.com/SeivaDArve/DRYa--GUPTa-yoga.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_moedaz {
@@ -770,18 +780,22 @@ function f_clone_repos {
 
       function f_clone_repos_Tesoro {
          echo "cloning: Tesoro"; git clone https://github.com/SeivaDArve/Tesoro.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_ezGIT {
          echo "cloning: ezGIT"; git clone https://github.com/SeivaDArve/ezGIT.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_calc_extention {
          echo "cloning: calc-extention-ROM-APK"; git clone https://github.com/SeivaDArve/calc-extention-ROM-APK.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_3_sticks_alpha_bravo {
          echo "cloning: 3-sticks-alpha-bravo"; git clone https://github.com/SeivaDArve/3-sticks-alpha-bravo.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_scratch_paper {
@@ -791,18 +805,22 @@ function f_clone_repos {
          #mkdir -p $v_cwd
          echo -e "cloning: scratch-paper \n > $v_git"
          git clone $v_git $v_cwd
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_patuscas {
          echo "cloning: patuscas"; git clone https://github.com/SeivaDArve/patuscas.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_typescript {
          echo "cloning: typescript"; git clone https://github.com/SeivaDArve/typescript-berg-house.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_curriculum_vitae {
          echo "cloning: Curriculum-Vitae"; git clone https://github.com/SeivaDArve/Curriculum-Vitae.git
+         #f_refresh_terminal_after_clone
       }
 
       function f_clone_repos_public_repos {
@@ -1211,6 +1229,11 @@ function f_dot_files_install_git {
 
    # Inform process finished
       f_talk; echo "Done! "
+}
+
+function f_dot_files_install_init_el {
+   echo "uDev: Tangle init.el from init.org, then install"
+
 }
 
 function f_dot_files_install_vimrc {
@@ -4426,6 +4449,7 @@ elif [ $1 == "install.uninstall" ] || [ $1 == "install" ] || [ $1 == "uninstall"
          [[    $4 == "netrc" ]] && f_dot_files_install_netrc
          [[    $4 == "vim"   ]] && f_dot_files_install_vimrc
          [[    $4 == "vimrc" ]] && f_dot_files_install_vimrc
+         [[    $4 == "init"  ]] && f_dot_files_install_init_el
       fi
 
    elif [[ $2 == "xrandr" ]] || [ $2 == "xrr" ]; then 
