@@ -199,9 +199,6 @@
 ;; Open|Close previous block of :PROPERTIES: + :END:
    (global-set-key (kbd "C-«") (lambda () (interactive) (end-of-line)(search-backward ":PROPERTIES:")(org-cycle)))
 
-;; Atalho para recalcular todas as tabelas do buffer org-mode como valores e com formulas de calculo. Assin esta hotkey faz org-mode quase como excel
-(global-set-key (kbd "C-c r") 'org-table-recalculate-buffer-tables)
-
 (defun k ()
   "Kills line from cursor position until the end of the line in order to store it in the clipboard and then paste the line again in the same place"
   (interactive)
@@ -294,7 +291,7 @@
        (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
 
 ;; Vim keys interactive prompt
-   (defun vim-key-search ()
+   (defun dv/vim/key-search ()
      (interactive)
      (setq v-search-vim (read-string "Qual é o atalho do vim? "))
      (when (string-equal v-search-vim "G")(end-of-buffer))
@@ -302,12 +299,16 @@
      (when (string-equal v-search-vim "zz")(zz)))
 
 ;; Functions like vim (but needs always to call M-x)
-   (defun zz ()
+   (defun dv/vim/zz ()
      (interactive)
      (save-buffer)
      (message "Dv: Buffer saved")
      (sleep-for 2)
      (kill-emacs))
+
+    (defun zz ()
+      (interactive)
+      (dv/vim/zz))
 
    (defun w ()
      (interactive)
@@ -409,6 +410,8 @@
   (interactive)
   (message "Dv: Set toggle-truncate-lines to on")
   (toggle-truncate-lines 1))
+
+(setq-default truncate-lines t) ; Default on startup: On (lines do not break)
 
 (defun dv-truncate-lines-off ()
   (interactive)
@@ -557,6 +560,8 @@
       (setq v_lang (read-string "Qual é a linguagem de programação? "))
       (insert "\n#+NAME: \n#+BEGIN_SRC " v_lang "\n\n#+END_SRC \n"))
 
+(setq org-hide-block-startup t)
+
 ;;; dv-properties/end/properties-end
    (defun dv-add-properties ()
      (interactive)
@@ -572,6 +577,9 @@
      (interactive)
      "Escreve um titulo. Apos o titulo, sem mudar de linha, invoca esta funcao e ela abre :PROPERTIES: :END:"
      (end-of-line)(insert "\n:PROPERTIES:\n\n:END:\n")(previous-line)(previous-line))
+
+;; Atalho para recalcular todas as tabelas do buffer org-mode como valores e com formulas de calculo. Assin esta hotkey faz org-mode quase como excel
+(global-set-key (kbd "C-c r") 'org-table-recalculate-buffer-tables)
 
 ;; Insert new checkbox
   (defun dv-insert-text-with-checkbox ()

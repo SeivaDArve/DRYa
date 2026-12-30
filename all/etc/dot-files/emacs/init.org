@@ -1,7 +1,7 @@
 #+Title: init.org
 #+Description: An org-mode file that contains all "source code blocks" to tangle into init.el
 
-[[elisp:(progn (org-babel-tangle)(save-buffers-kill-emacs))][[Export|Tangle init.org into init.el @DRYa]​+ [exit emacs]​]] 
+[[elisp:(progn (org-babel-tangle)(save-buffers-kill-emacs))][[Export|Tangle init.org into init.el @DRYa]​ + [exit emacs]​]]  
 
 - Settings
 :PROPERTIES:
@@ -171,6 +171,7 @@ Create mini buffer
    ;; Atenção: se iniciamos o Emacs pelo ambiente gráfico (GUI), normalmente o Bash não executa o ~/.bashrc. Nesse caso, a variável pode não estar disponível.
 
 #+end_src
+
 *** Variables: $HOME
 #+begin_src emacs-lisp
   ;;; Changing emacs variable equivalent to $HOME: startup--xdg-config-home-emacs
@@ -347,15 +348,6 @@ Teclas de atalho Termux F5, F6, F7 reservadas para 'upk' [[Termux Keys: F5, F6, 
      (global-set-key (kbd "C-«") (lambda () (interactive) (end-of-line)(search-backward ":PROPERTIES:")(org-cycle))) 
 
 #+end_src     
-*** Teclas de atalho: Open|Close previous block of :PROPERTIES + END:
-
-#+begin_src emacs-lisp
-
-  ;; Atalho para recalcular todas as tabelas do buffer org-mode como valores e com formulas de calculo. Assin esta hotkey faz org-mode quase como excel
-  (global-set-key (kbd "C-c r") 'org-table-recalculate-buffer-tables)
-
-#+end_src
-
 *** Teclas de atalho: Recalculate all org tables on current buffer
 *** Teclas de atalho: C-M-k para cortar desde o cursor ate ao fim da linha (para o clipboard)
 
@@ -488,7 +480,7 @@ Dica: para reproduzir o comportamento do Vim, podes adicionar este binding ao te
          (global-set-key (kbd "C-.") (lambda () (interactive) (vim-key-search)))
 
   ;; Vim keys interactive prompt
-     (defun vim-key-search ()
+     (defun dv/vim/key-search ()
        (interactive)
        (setq v-search-vim (read-string "Qual é o atalho do vim? "))
        (when (string-equal v-search-vim "G")(end-of-buffer))
@@ -496,12 +488,16 @@ Dica: para reproduzir o comportamento do Vim, podes adicionar este binding ao te
        (when (string-equal v-search-vim "zz")(zz)))
 
   ;; Functions like vim (but needs always to call M-x)
-     (defun zz ()
+     (defun dv/vim/zz ()
        (interactive)
        (save-buffer)
        (message "Dv: Buffer saved")
        (sleep-for 2)
        (kill-emacs))
+
+      (defun zz ()
+        (interactive)
+        (dv/vim/zz))
 
      (defun w ()
        (interactive)
@@ -610,6 +606,8 @@ General
     (interactive)
     (message "Dv: Set toggle-truncate-lines to on")
     (toggle-truncate-lines 1))
+
+  (setq-default truncate-lines t) ; Default on startup: On (lines do not break)
 
   (defun dv-truncate-lines-off ()
     (interactive)
@@ -783,7 +781,9 @@ Sound sample: uDev
 #+end_src
 
 *** Managing blocks of "SRC" + "PROPERTIES" + Checkbox
-**** Creating blocks of: Source Code
+**** Managing blocks of: Source Code
+
+Creating blocks of Source Code
 #+begin_src emacs-lisp
   ;;; Creating blocks for source code
       (defun dv-code-block ()
@@ -793,8 +793,14 @@ Sound sample: uDev
 
 #+end_src
 
-**** Creating blocks of: PROPERTIES + END
+Pedir ao emacs para iniciar os ficheiros de org-mode com os blocos "#+begin_src emacs-lisp" todos fechados
+#+begin_src emacs-lisp
+(setq org-hide-block-startup t)
+#+end_src
 
+**** Managing blocks of: PROPERTIES + END
+
+Criar blocos de "PROPERTIES"; "END"; "PROPERTIES + END"
 #+begin_src emacs-lisp
 
   ;;; dv-properties/end/properties-end
@@ -812,6 +818,14 @@ Sound sample: uDev
        (interactive)
        "Escreve um titulo. Apos o titulo, sem mudar de linha, invoca esta funcao e ela abre :PROPERTIES: :END:"
        (end-of-line)(insert "\n:PROPERTIES:\n\n:END:\n")(previous-line)(previous-line))
+
+#+end_src
+
+Teclas de atalho: Open|Close previous block of :PROPERTIES + END:
+#+begin_src emacs-lisp
+
+  ;; Atalho para recalcular todas as tabelas do buffer org-mode como valores e com formulas de calculo. Assin esta hotkey faz org-mode quase como excel
+  (global-set-key (kbd "C-c r") 'org-table-recalculate-buffer-tables)
 
 #+end_src
 
