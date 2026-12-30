@@ -1,5 +1,6 @@
-autoCloneRepo=false
-autoCloneRepo_confirmation=yes
-always_check_and_allways_verbose_testing_missing_hard_dependencies=yes
+autoCloneRepo=false  # When moving into directory|repository (or when executing any commands from a repository not yet cloned), this var allows immediate cloning and proceed to what ever was about to be done before (without the script to stop)
+autoCloneRepo_confirmation=yes  # Improves last variable, before each repository yet to be cloned, ask if it is realy necessary or wanted. Always ask the user first
+always_check_and_allways_verbose_testing_missing_hard_dependencies=yes  # Everytime DRYa runs, one function will check or avoid checking for DRYa's dependencies  # Improves last variable, before each repository yet to be cloned, ask if it is realy necessary or wanted. Always ask the user first
 always_check_and_allways_verbose_testing_presence_of_Private_repos_on_Public_devices=yes
 always_create_directories_to_mount_exactly_according_to_lsblk=false
+always_CLEAN_private_repositories_and_sensible_data_from_the_project_at_terminal_startup=no
