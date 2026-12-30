@@ -101,6 +101,17 @@ function f_default_variables {
 
    # Binaries .../DRYa/all/bin/*
       v_drya_zip_unzip=$__repo__/all/bin/drya-zip-unzip.sh
+
+    
+
+   # Project tree structure:
+      v_proj_tree_00="00-Author"
+      v_proj_tree_01="01-RTFM"
+      v_proj_tree_02="02-Repositories"      # Contains: All repos from gitbug, ezGIT scans here
+      v_proj_tree_03="03-Sys-Extention"     # Contains: "mounting points"; "temporary (curent session) .netrc";
+      v_proj_tree_04="04-Gupta"             # Contains: "Temporary Gupta"; "Encrypted Gupta"
+      v_proj_tree_05="05-Cloud-Connections"
+      v_proj_tree_06="06-Sys-Notifications"
 }
 
 
@@ -3500,6 +3511,17 @@ function f_gr_hard_dependencies {
    f_clone_fzf_like_original_devs
 }  
 
+function f_recreate_project_tree {
+  # Everytime this fx runs, ask and act on re-creating always the same directory structure for our project
+  echo "uDev: Recreate project tree structure"
+  mkdir -p $__RC_OS__/$v_proj_tree_00
+  mkdir -p $__RC_OS__/$v_proj_tree_01
+  mkdir -p $__RC_OS__/$v_proj_tree_02
+  mkdir -p $__RC_OS__/$v_proj_tree_03
+  mkdir -p $__RC_OS__/$v_proj_tree_04
+  mkdir -p $__RC_OS__/$v_proj_tree_05
+  mkdir -p $__RC_OS__/$v_proj_tree_06
+}
 
 
 
@@ -3787,26 +3809,61 @@ elif [ $1 == "p" ] || [ $1 == "presentation" ] || [ $1 == "logo" ]; then
 elif [ $1 == "ls" ] || [ $1 == "ls-OS" ]; then 
    # List storage specifically about this Project
 
-   v_secs=3  # Time interal for the loop to cycle
+   v_secs=5  # Time interal for the loop to cycle
+   v_tree_lvl=3
+   v_arg1="0"
+   v_arg2="0"
+
+   v_tmp=~/.tmp/drya-ls-tree.txt; mkdir -p ~/.tmp/; touch $v_tmp
+
+   f_recreate_project_tree
 
    while true; do
       if [ -z $2 ]; then
          clear 
          figlet "Yaksha-OS"
          echo -n 'Parent directory: '
-         tree $__REPOS_CENTER__ -aL 2 --dirsfirst      \
-            | sed   -e 's/DRYa/\x1b[1;31m&\x1b[0m/g'   \
-                    -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' 
-         echo
-         echo 'uDev: use \`watch\` here to help track changes to files'
-      
 
+         tree $__REPOS_CENTER__ -aL $v_tree_lvl --dirsfirst --noreport -I .git           > $v_tmp
+              [[ $v_arg1 == 0 ]] && cat $v_tmp | sed -i -e 's/DRYa/\x1b[1;31m&\x1b[0m/g'   $v_tmp
+              [[ $v_arg1 == 0 ]] && cat $v_tmp | sed -i -e 's/moedaz/\x1b[1;33m&\x1b[0m/g' $v_tmp
+         cat $v_tmp
+         echo
+         
+         #echo 'uDev: use \`watch\` here to help track changes to files'
 
       else
          echo "uDev: help"
-
       fi
-      sleep $v_secs
+
+      read -sn1 -t $v_secs v_ans
+      
+      if [[ -n $v_ans ]]; then
+
+         if [[ $v_ans == "0" ]]; then
+            v_tree_lvl=1
+
+         elif [[ $v_ans == "+" ]]; then
+          ((v_tree_lvl++))
+        
+         elif [[ $v_ans == "-" ]]; then
+          ((v_tree_lvl--))
+          [[ $v_tree_lvl -lt 1 ]] && v_tree_lvl=1
+
+         elif [[ $v_ans == "d" ]]; then
+            v_arg1="1"
+            v_arg2="1"
+
+         elif [[ $v_ans == "D" ]]; then
+            v_arg1="0"
+            v_arg2="0"
+
+         elif [[ $v_ans == "." ]]; then
+            break
+         fi
+      fi  
+
+      unset v_ans
    done
 
 elif [ $1 == "edit" ] || [ $1 == "e" ]; then 
