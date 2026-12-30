@@ -214,14 +214,14 @@ function f_greet2 {
 function f_tk {
    # This fx avoids `f_talk; echo "text"` and behaves more direct like `f_tk "text"`
 
-   if [ -z $1 ]; then
+   if [[ -z $1 ]]; then
       # If previously no script gave the variable $v_tk, then, assign "DRYa-lib-1" to it
          [[ -z $v_tk ]] && v_tk="< v_tk > "
 
       f_c2; echo -n "$v_tk"
       f_rc
 
-   elif [ -n $1 ]; then 
+   elif [[ -n $1 ]]; then 
       # If any argument is given, use that text instead of v_tk
 
       f_c2; echo -n "$1"
