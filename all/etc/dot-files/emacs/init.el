@@ -5,27 +5,31 @@
 ;; Description: First file of configurations loaded by emacs (but tangled from init.org)
 
 ;;  Example of interactive "Hello World"
-(defun dv-say-hello ()
-  "Hello World and you can call it via M-x hello."
-  (interactive)
-  (message "Hello World!"))
+ (defun dv-say-hello ()
+   "Hello World and you can call it via M-x hello.
 
-;; Example of valid function name
-(defun hw/valid/Hello-World-name ()
-  "Hello World and you can call it via M-x hello."
-  (interactive)
-  (message "Hello World!"))
+Contains this documentation which is set after the function's name
 
-;; This is a comment 
-  (defun my-hello-world-function ()
-  "This is an example of self documentation"
-    (interactive)
-    (setq var_name (read-string "What is your name? "))
-    (insert "Hello World\n")
-    (insert "and Hello to you ")(insert var_name)
-    ;; adding a smile at the end of "world" word:
-    (previous-line)(end-of-line)(insert ";)")
-    (message "Script finished:)"))
+    Also should contain `highlighted' text"
+   (interactive)
+   (message "Hello World!"))
+
+ ;; Example of valid function name
+ (defun hw/valid/Hello-World-name ()
+   "Hello World and you can call it via M-x hello."
+   (interactive)
+   (message "Hello World!"))
+
+ ;; This is a comment 
+   (defun my-hello-world-function ()
+   "This is an example of self documentation"
+     (interactive)
+     (setq var_name (read-string "What is your name? "))
+     (insert "Hello World\n")
+     (insert "and Hello to you ")(insert var_name)
+     ;; adding a smile at the end of "world" word:
+     (previous-line)(end-of-line)(insert ";)")
+     (message "Script finished:)"))
 
 ;;; testing buttons 1:
     (defun wh/help-hello-world ()
@@ -196,8 +200,7 @@
    (global-set-key (kbd "C-x M-u") 'undo-redo)
    (global-set-key (kbd "C-x u") 'undo)
 
-;; Open|Close previous block of :PROPERTIES: + :END:
-   (global-set-key (kbd "C-«") (lambda () (interactive) (end-of-line)(search-backward ":PROPERTIES:")(org-cycle)))
+(repeat-mode 1)
 
 (defun k ()
   "Kills line from cursor position until the end of the line in order to store it in the clipboard and then paste the line again in the same place"
@@ -344,13 +347,21 @@
      (beginning-of-line)(insert "\n")(previous-line)(yank)
      (message "p: Pasted one line above"))
 
-;;; Creating an interactive function to open omni-log
-    (defun om ()
-      (interactive)      
-      (switch-to-buffer (find-file-noselect "c:/Repositories/omni-log/multiplex.org")))
+(defun dv-execute/dv-commands ()
+  "Show commands beginning with dv-"
+  (interactive)
+  (minibuffer-with-setup-hook
+      (lambda ()
+        (insert "dv-"))
+    (call-interactively #'execute-extended-command)))
 
-;;; Creating a keybinding for org-agenda
-    (global-set-key (kbd "C-x a") #'org-agenda)
+;; Creating an interactive function to open omni-log
+(defun om ()
+  (interactive)      
+  (switch-to-buffer (find-file-noselect "c:/Repositories/omni-log/multiplex.org")))
+
+;; Creating a keybinding for org-agenda
+(global-set-key (kbd "C-x a") #'org-agenda)
 
 
 (defun dv-f5 ()
@@ -422,17 +433,17 @@
   (interactive)
   (toggle-truncate-lines))
 
-(defun wrap ()
+(defun dv-wrap-lines-on ()
   (interactive)
   (message "Dv: Toggle text wrap on")
   (visual-line-mode t))
 
-(defun nowrap ()
+(defun dv-wrap-lines-off ()
   (interactive)
   (message "Dv: Toggle text wrap off")
   (visual-line-mode -1))
 
-(defun numbers ()
+(defun dv-absolute-line-numbers-on ()
   (interactive)
   (global-display-line-numbers-mode)
   (message "Dv: toggled line numbers mode globaly"))
@@ -554,11 +565,11 @@
       ;; To play/stop music, better send a message to *Messages* buffer to help
       (play-sound-file (concat v-home Repositories/DRYa/all/etc/example-sound.wav)))
 
-;;; Creating blocks for source code
-    (defun dv-code-block ()
-      (interactive)
-      (setq v_lang (read-string "Qual é a linguagem de programação? "))
-      (insert "\n#+NAME: \n#+BEGIN_SRC " v_lang "\n\n#+END_SRC \n"))
+;; Creating blocks for source code
+(defun dv-code-block ()
+  (interactive)
+  (setq v_lang (read-string "Qual é a linguagem de programação? "))
+  (insert "\n#+NAME: \n#+BEGIN_SRC " v_lang "\n\n#+END_SRC \n"))
 
 (setq org-hide-block-startup t)
 
@@ -580,6 +591,9 @@
 
 ;; Atalho para recalcular todas as tabelas do buffer org-mode como valores e com formulas de calculo. Assin esta hotkey faz org-mode quase como excel
 (global-set-key (kbd "C-c r") 'org-table-recalculate-buffer-tables)
+
+;; Open|Close previous block of :PROPERTIES: + :END:
+   (global-set-key (kbd "C-«") (lambda () (interactive) (end-of-line)(search-backward ":PROPERTIES:")(org-cycle)))
 
 ;; Insert new checkbox
   (defun dv-insert-text-with-checkbox ()
