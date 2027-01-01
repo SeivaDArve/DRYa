@@ -688,6 +688,9 @@ Contains this documentation which is set after the function's name
      ;; (transient-mark-mode 1) ;; No region when it is not highlighted
      ;; (setq cua-keep-region-after-copy t) ;; Standard Windows behaviour
 
+(setq display-line-numbers-type 'relative)
+(global-display-line-numbers-mode 1)
+
 ;;; Attempting to config org-agenda
    (when (eq system-type' windows-nt)  ;; If OS type is Windows, then echo out a message
          (setq org-agenda-files '("c:/Repositories/moedaz/all/")))

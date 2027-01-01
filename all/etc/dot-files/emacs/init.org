@@ -1059,6 +1059,11 @@ Text found after this last fx:
 
 #+end_src
 
+*** Config Line Numbers Absolute|Relative
+#+begin_src emacs-lisp
+(setq display-line-numbers-type 'relative)
+(global-display-line-numbers-mode 1)
+#+end_src
 *** Config org-agenda
 
 #+begin_src emacs-lisp
